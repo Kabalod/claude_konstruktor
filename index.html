@@ -99,6 +99,20 @@ canvas{display:block;width:100%;height:auto;aspect-ratio:4/3}
 .dgrp{font-size:10.5px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--ink-3);padding:8px 8px 4px}
 .dempty{font-size:13px;color:var(--ink-3);padding:10px}
 .set li i.th{background-color:#ddd;background-image:url(t/thumbs.webp);background-size:520px auto;border-radius:50%}
+.quick{position:relative}
+.share-wrap{position:relative}
+.share-pop{position:absolute;left:0;top:calc(100% + 8px);z-index:8;width:340px;max-width:calc(100vw - 28px);background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:14px 16px 16px;display:none;box-shadow:0 18px 44px -12px #03182b66,0 2px 6px #03182b22}
+.share-pop.on{display:block;animation:popin .14s ease-out}
+.share-h{display:flex;align-items:center;font-size:13px;font-weight:800;text-transform:uppercase;letter-spacing:.08em;margin-bottom:10px}
+.share-h .x{margin-left:auto;border:0;background:transparent;color:var(--ink-3);font-size:22px;line-height:1;width:28px;height:28px;border-radius:50%;cursor:pointer}
+.share-link{display:flex;gap:6px}
+.share-link input{flex:1;min-width:0;font:inherit;font-size:12.5px;color:var(--ink-2);background:#F7F8F9;border:1px solid var(--line);border-radius:10px;padding:8px 10px}
+.share-btns{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}
+.sbtn{flex:1;display:inline-flex;align-items:center;justify-content:center;gap:7px;font:inherit;font-size:13px;font-weight:700;text-decoration:none;border:0;border-radius:10px;padding:10px 12px;cursor:pointer;color:#fff}
+.sbtn.tg{background:#229ED9}.sbtn.tg:hover{background:#1C8BC0}
+.sbtn.max{background:linear-gradient(135deg,#3D7BFF,#8A3DFF)}.sbtn.max:hover{filter:brightness(.93)}
+.sbtn.more{background:#EEF0F2;color:var(--ink)}.sbtn.more:hover{background:#E3E7EB}
+.share-ok{font-size:12px;color:#2E7D4F;font-weight:600;min-height:16px;margin-top:8px}
 @media (max-width:960px){
   main{padding:14px}
   .hdr .ttl{display:none}
@@ -175,6 +189,23 @@ canvas{display:block;width:100%;height:auto;aspect-ratio:4/3}
       <button class="btn" id="toggle-hs" aria-pressed="false">Скрыть плюсы</button>
       <button class="btn" id="download">Скачать фото</button>
       <button class="btn" id="reset">Сбросить</button>
+      <div class="share-wrap">
+        <button class="btn" id="share" aria-expanded="false" aria-controls="share-pop">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-2px;margin-right:6px"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.6 13.5l6.8 4M15.4 6.5l-6.8 4"/></svg>Поделиться</button>
+        <div class="share-pop" id="share-pop" role="dialog" aria-label="Поделиться подборкой">
+          <div class="share-h">Поделиться подборкой<button type="button" class="x" id="share-x" aria-label="Закрыть">×</button></div>
+          <div class="share-link"><input id="share-url" readonly aria-label="Ссылка на подборку"><button type="button" class="btn pri" id="share-copy">Копировать</button></div>
+          <div class="share-btns">
+            <a class="sbtn tg" id="share-tg" target="_blank" rel="noopener">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M21.9 4.3 18.7 19.4c-.2 1-.9 1.3-1.8.8l-4.9-3.6-2.4 2.3c-.3.3-.5.5-1 .5l.4-5 9.1-8.2c.4-.4-.1-.6-.6-.2L6.3 13 1.5 11.5c-1-.3-1.1-1 .2-1.5L20.6 2.7c.9-.3 1.6.2 1.3 1.6z"/></svg>Telegram</a>
+            <a class="sbtn max" id="share-max" target="_blank" rel="noopener">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19V6l7 8 7-8v13"/></svg>MAX</a>
+            <button type="button" class="sbtn more hide" id="share-more">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><circle cx="5" cy="12" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="19" cy="12" r="2"/></svg>Ещё…</button>
+          </div>
+          <div class="share-ok" id="share-ok" aria-live="polite"></div>
+        </div>
+      </div>
     </div>
 
     <div class="set">
@@ -415,7 +446,7 @@ async function render(){
   put(im.fshadow); put(im.dshadow);
   put(im.faucet); put(im.dispenser);
   put(im.front);
-  renderSet(); placeHs(); markHs(); syncSwatches();
+  renderSet(); placeHs(); markHs(); syncSwatches(); writeLink();
 }
 
 /* ---------- состав комплекта ---------- */
@@ -533,6 +564,63 @@ $('download').addEventListener('click', () => {
 });
 window.addEventListener('resize', closePops);
 
+/* ---------- ссылка на подборку ---------- */
+// Вся подборка хранится в адресе после «#»: d=декор, s=мойка, sc=цвет мойки, f/fc=смеситель, j/jc=дозатор, r/rc=ролл-мат, w/wc=слив. «-» = без предмета
+const LINK = { d:'decor', s:'sink', sc:'sinkColor', f:'faucet', fc:'faucetColor', j:'dispenser', jc:'dispenserColor', r:'rollmat', rc:'rollmatColor', w:'drain', wc:'drainColor' };
+function linkParams(){
+  const p = new URLSearchParams();
+  Object.entries(LINK).forEach(([k, f]) => p.set(k, S[f] || '-'));
+  return p.toString();
+}
+function shareUrl(){ return location.href.split('#')[0] + '#' + linkParams(); }
+function writeLink(){ try { history.replaceState(null, '', '#' + linkParams()); } catch (e) {} }
+function readLink(){
+  const p = new URLSearchParams(location.hash.slice(1));
+  if (!p.has('d')) return;
+  const v = k => { const x = p.get(k); return x === '-' ? '' : x; };
+  if (DATA.decors.some(d => d.id === v('d'))) S.decor = v('d');
+  const sm = allSinks().find(m => m.id === v('s'));
+  if (sm){ S.sink = sm.id; if (sm.colors.includes(v('sc'))) S.sinkColor = v('sc'); }
+  if (p.has('f')){ const fm = allFaucets().find(m => m.id === v('f')); S.faucet = fm ? fm.id : '';
+    if (fm && fm.colors.includes(v('fc'))) S.faucetColor = v('fc'); }
+  [['j','dispenser'], ['r','rollmat'], ['w','drain']].forEach(([k, t]) => {
+    if (!p.has(k)) return;
+    const m = ACC[t].find(x => x.id === v(k)); S[t] = m ? m.id : '';
+    if (m && m.colors.includes(v(k + 'c'))) S[t + 'Color'] = v(k + 'c');
+  });
+}
+function shareText(){
+  const d = DATA.decors.find(x => x.id === S.decor), sm = sinkM(), fm = faucetM();
+  let t = `Мой комплект GRANDEX AQUA: мойка ${sm.name} ${COLORS[S.sinkColor][0]}`;
+  if (fm) t += `, смеситель ${fm.name} ${COLORS[S.faucetColor][0]}`;
+  return t + `, столешница ${brandName(d.b)} ${d.code} «${d.name}»`;
+}
+function openShare(){
+  const url = shareUrl(), text = shareText();
+  $('share-url').value = url; $('share-ok').textContent = '';
+  $('share-tg').href = 'https://t.me/share/url?url=' + encodeURIComponent(url) + '&text=' + encodeURIComponent(text);
+  $('share-max').href = 'https://max.ru/:share?text=' + encodeURIComponent(text + '\n' + url);
+  $('share-more').classList.toggle('hide', !navigator.share);
+  $('share-pop').classList.add('on'); $('share').setAttribute('aria-expanded', 'true');
+}
+function closeShare(){ $('share-pop').classList.remove('on'); $('share').setAttribute('aria-expanded', 'false'); }
+async function copyText(t){
+  try { await navigator.clipboard.writeText(t); return true; } catch (e) {}
+  const i = $('share-url'); i.focus(); i.select();
+  try { return document.execCommand('copy'); } catch (e) { return false; }
+}
+$('share').addEventListener('click', e => { e.stopPropagation(); closePops(); $('share-pop').classList.contains('on') ? closeShare() : openShare(); });
+$('share-pop').addEventListener('click', e => e.stopPropagation());
+$('share-x').addEventListener('click', closeShare);
+document.addEventListener('click', closeShare);
+$('share-copy').addEventListener('click', async () => {
+  $('share-ok').textContent = await copyText($('share-url').value) ? 'Ссылка скопирована' : 'Выделите ссылку и скопируйте вручную';
+});
+$('share-more').addEventListener('click', () => {
+  navigator.share({ title: 'Комплект GRANDEX AQUA', text: shareText(), url: shareUrl() }).catch(() => {});
+});
+window.addEventListener('hashchange', () => { const before = linkParams(); readLink(); if (linkParams() !== before){ fillAll(); render(); } });
+
 /* ---------- события ---------- */
 function on(id, fn){ $(id).addEventListener('change', e => { fn(e.target.value); render(); }); }
 on('top-brand', v => { S.brand = v; fillTop(); });
@@ -571,7 +659,7 @@ $('reset').addEventListener('click', () => { Object.assign(S, DEFAULT); fillAll(
 $('zoom').addEventListener('click', () => { $('lb-img').src = cv.toDataURL('image/jpeg', .92); $('lb').classList.add('on'); });
 $('lb-x').addEventListener('click', () => $('lb').classList.remove('on'));
 $('lb').addEventListener('click', e => { if (e.target.id === 'lb') $('lb').classList.remove('on'); });
-document.addEventListener('keydown', e => { if (e.key === 'Escape'){ $('lb').classList.remove('on'); closePops(); } });
+document.addEventListener('keydown', e => { if (e.key === 'Escape'){ $('lb').classList.remove('on'); closePops(); closeShare(); } });
 
 // фоновая подгрузка слоёв текущей мойки, чтобы переключение цветов было мгновенным
 function preload(){
@@ -586,6 +674,7 @@ function preload(){
 
 DATA.decors.forEach(d => TIDX[d.id] = d.n);
 Object.assign(S, DEFAULT);
+readLink();
 fillAll(); render(); preload();
 
 </script>
