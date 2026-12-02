@@ -1,0 +1,427 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Конструктор кухонной зоны GRANDEX AQUA — демо</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --navy:#03182B; --navy-2:#0B2A45; --ink:#14212E; --ink-2:#4E5B68; --ink-3:#8A95A0;
+  --line:#E3E7EB; --bg:#F4F5F6; --card:#FFFFFF; --accent:#B08D57; --accent-2:#8E6F3E;
+  --r:14px;
+}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--ink);font-family:Manrope,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;-webkit-font-smoothing:antialiased}
+header{background:var(--navy);color:#fff}
+.hdr{max-width:1480px;margin:0 auto;padding:14px 24px;display:flex;align-items:center;gap:16px}
+.logo{font-weight:800;letter-spacing:.14em;font-size:15px}
+.logo small{display:block;font-weight:600;letter-spacing:.32em;font-size:9px;opacity:.7;margin-top:2px}
+.hdr .ttl{font-size:14px;opacity:.85;border-left:1px solid #ffffff2e;padding-left:16px}
+.badge{margin-left:auto;font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;background:#ffffff14;border:1px solid #ffffff2a;border-radius:99px;padding:5px 11px}
+main{max-width:1480px;margin:0 auto;padding:24px;display:grid;grid-template-columns:340px 1fr;gap:24px;align-items:start}
+aside{display:flex;flex-direction:column;gap:12px;position:sticky;top:16px;max-height:calc(100vh - 32px);overflow:auto;padding-right:2px;scrollbar-width:thin}
+.grp{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:14px 16px 16px}
+.grp h3{margin:0 0 10px;font-size:13px;font-weight:800;text-transform:uppercase;letter-spacing:.08em;display:flex;align-items:center;gap:8px}
+.grp h3 .n{width:22px;height:22px;border-radius:50%;background:var(--navy);color:#fff;display:grid;place-items:center;font-size:11px;letter-spacing:0}
+.grp.off h3 .n{background:#C9D0D6}
+.row{display:grid;gap:4px;margin-top:8px}
+.row label{font-size:11.5px;color:var(--ink-3);font-weight:600}
+.sel{position:relative;display:flex;align-items:center}
+select{appearance:none;-webkit-appearance:none;width:100%;font:inherit;font-size:14px;font-weight:600;color:var(--ink);background:#F7F8F9;border:1px solid var(--line);border-radius:10px;padding:10px 34px 10px 12px;cursor:pointer;transition:border-color .15s,background .15s}
+select:hover{border-color:#C5CDD4;background:#fff}
+select:focus-visible{outline:2px solid var(--accent);outline-offset:1px}
+select:disabled{opacity:.45;cursor:default}
+.sel::after{content:"";position:absolute;right:13px;top:50%;width:7px;height:7px;border-right:2px solid var(--ink-2);border-bottom:2px solid var(--ink-2);transform:translateY(-70%) rotate(45deg);pointer-events:none}
+.sel.sw select{padding-left:40px}
+.sel.sw i{position:absolute;left:11px;width:20px;height:20px;border-radius:50%;border:1px solid #0002;box-shadow:inset 0 0 0 2px #fff6;pointer-events:none;background-size:cover;background-position:center}
+.hide{display:none!important}
+.stage{display:flex;flex-direction:column;gap:14px;min-width:0}
+.frame{position:relative;background:#DDD9D4;border-radius:18px;overflow:hidden;box-shadow:0 1px 0 #0000000a,0 18px 50px -20px #03182b55}
+canvas{display:block;width:100%;height:auto;aspect-ratio:4/3}
+.loading{position:absolute;right:14px;top:14px;background:#03182BCC;color:#fff;font-size:12px;font-weight:600;border-radius:99px;padding:6px 12px;opacity:0;transition:opacity .2s;pointer-events:none}
+.loading.on{opacity:1}
+.zoom{position:absolute;right:14px;bottom:14px;border:0;background:#03182BB3;color:#fff;width:40px;height:40px;border-radius:50%;cursor:pointer;display:grid;place-items:center}
+.zoom:hover{background:#03182B}
+.set{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:16px 18px}
+.set h4{margin:0 0 10px;font-size:13px;font-weight:800;text-transform:uppercase;letter-spacing:.08em}
+.set ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:8px 18px}
+.set li{display:flex;align-items:center;gap:10px;font-size:13.5px;padding:6px 0;border-bottom:1px dashed var(--line)}
+.set li b{font-weight:700}
+.set li span{color:var(--ink-3);font-size:12px;display:block}
+.set li i{flex:none;width:26px;height:26px;border-radius:8px;border:1px solid #0001;background-size:cover;background-position:center}
+.note{font-size:12px;color:var(--ink-3);line-height:1.5}
+.quick{display:flex;gap:8px;flex-wrap:wrap}
+.btn{font:inherit;font-size:12.5px;font-weight:700;border:1px solid var(--line);background:#fff;color:var(--ink);border-radius:99px;padding:8px 13px;cursor:pointer}
+.btn:hover{border-color:var(--ink-3)}
+.btn.pri{background:var(--navy);color:#fff;border-color:var(--navy)}
+.lb{position:fixed;inset:0;background:#03182BF2;display:none;align-items:center;justify-content:center;z-index:10;padding:24px}
+.lb.on{display:flex}
+.lb img{max-width:100%;max-height:100%;border-radius:12px;box-shadow:0 30px 80px #0009}
+.lb button{position:absolute;top:18px;right:18px;width:44px;height:44px;border-radius:50%;border:0;background:#ffffff22;color:#fff;font-size:24px;cursor:pointer}
+@media (max-width:960px){
+  main{grid-template-columns:1fr;padding:14px;gap:14px}
+  aside{position:static;max-height:none;order:2}
+  .stage{order:1}
+  .hdr .ttl{display:none}
+}
+</style>
+</head>
+<body>
+<header><div class="hdr">
+  <div class="logo">GRANDEX<small>AQUA</small></div>
+  <div class="ttl">Конструктор кухонной зоны: столешница, мойка и аксессуары</div>
+  <div class="badge">Демо-версия</div>
+</div></header>
+
+<main>
+  <aside id="panel">
+    <section class="grp" id="g-top">
+      <h3><span class="n">1</span>Столешница</h3>
+      <div class="row"><label for="top-brand">Бренд</label><div class="sel"><select id="top-brand"></select></div></div>
+      <div class="row"><label for="top-decor">Декор</label><div class="sel sw"><i id="sw-top"></i><select id="top-decor"></select></div></div>
+    </section>
+
+    <section class="grp" id="g-sink">
+      <h3><span class="n">2</span>Мойка</h3>
+      <div class="row"><label for="sink-series">Серия</label><div class="sel"><select id="sink-series"></select></div></div>
+      <div class="row"><label for="sink-model">Модель</label><div class="sel"><select id="sink-model"></select></div></div>
+      <div class="row"><label for="sink-color">Цвет</label><div class="sel sw"><i id="sw-sink"></i><select id="sink-color"></select></div></div>
+    </section>
+
+    <section class="grp" id="g-faucet">
+      <h3><span class="n">3</span>Смеситель</h3>
+      <div class="row"><label for="faucet-series">Серия</label><div class="sel"><select id="faucet-series"></select></div></div>
+      <div class="row" id="r-faucet-model"><label for="faucet-model">Модель</label><div class="sel"><select id="faucet-model"></select></div></div>
+      <div class="row" id="r-faucet-color"><label for="faucet-color">Цвет</label><div class="sel sw"><i id="sw-faucet"></i><select id="faucet-color"></select></div></div>
+    </section>
+
+    <section class="grp" id="g-dispenser">
+      <h3><span class="n">4</span>Дозатор</h3>
+      <div class="row"><label for="dispenser-model">Модель</label><div class="sel"><select id="dispenser-model"></select></div></div>
+      <div class="row" id="r-dispenser-color"><label for="dispenser-color">Цвет</label><div class="sel sw"><i id="sw-dispenser"></i><select id="dispenser-color"></select></div></div>
+    </section>
+
+    <section class="grp" id="g-rollmat">
+      <h3><span class="n">5</span>Ролл-мат</h3>
+      <div class="row"><label for="rollmat-model">Модель</label><div class="sel"><select id="rollmat-model"></select></div></div>
+      <div class="row" id="r-rollmat-color"><label for="rollmat-color">Цвет</label><div class="sel sw"><i id="sw-rollmat"></i><select id="rollmat-color"></select></div></div>
+    </section>
+
+    <section class="grp" id="g-overflow">
+      <h3><span class="n">6</span>Сифон · перелив</h3>
+      <div class="row"><label for="overflow-model">Модель</label><div class="sel"><select id="overflow-model"></select></div></div>
+      <div class="row" id="r-overflow-color"><label for="overflow-color">Цвет</label><div class="sel sw"><i id="sw-overflow"></i><select id="overflow-color"></select></div></div>
+    </section>
+
+    <section class="grp">
+      <div class="quick">
+        <button class="btn pri" id="match">Аксессуары в цвет мойки</button>
+        <button class="btn" id="reset">Сбросить</button>
+      </div>
+    </section>
+  </aside>
+
+  <div class="stage">
+    <div class="frame">
+      <canvas id="cv" width="2000" height="1500" aria-label="Визуализация выбранного комплекта"></canvas>
+      <div class="loading" id="loading">Загружаем декор…</div>
+      <button class="zoom" id="zoom" aria-label="Открыть крупно" title="Открыть крупно">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg>
+      </button>
+    </div>
+    <div class="set">
+      <h4>Ваш комплект</h4>
+      <ul id="set"></ul>
+    </div>
+    <p class="note">Демо собрано на одной модели мойки (COMFORT 73U), одном смесителе (Handy-P) и одном дозаторе. Новые модели добавляются отдельными PNG в том же ракурсе, перерисовывать сцену не нужно. Столешница и фартук строятся из текстуры декора с перспективой под ракурс камеры.</p>
+  </div>
+</main>
+
+<div class="lb" id="lb"><img id="lb-img" alt="Комплект крупно"><button id="lb-x" aria-label="Закрыть">×</button></div>
+
+<script>
+const DATA = {"cfg":{"W":2000,"H":1500,"inner":[[477.5,727.5],[460.6,731.2],[455.0,735.0],[452.5,738.8],[450.6,742.5],[448.8,746.2],[446.9,750.0],[445.0,753.8],[443.1,757.5],[441.2,761.2],[440.0,765.0],[438.1,768.8],[436.2,772.5],[434.4,776.2],[433.1,780.0],[431.2,783.8],[429.4,787.5],[427.5,791.2],[425.6,795.0],[423.8,798.8],[422.5,802.5],[420.6,806.2],[418.8,810.0],[416.9,813.8],[415.0,817.5],[413.8,821.2],[411.9,825.0],[410.0,828.8],[408.1,832.5],[406.2,836.2],[404.4,840.0],[403.1,843.8],[401.2,847.5],[399.4,851.2],[397.5,855.0],[395.6,858.8],[393.8,862.5],[392.5,866.2],[390.6,870.0],[388.8,873.8],[386.9,877.5],[385.6,881.2],[383.8,885.0],[381.9,888.8],[380.0,892.5],[378.1,896.2],[376.2,900.0],[374.4,903.8],[373.1,907.5],[371.2,911.2],[369.4,915.0],[367.5,918.8],[365.6,922.5],[364.4,926.2],[362.5,930.0],[360.6,933.8],[358.8,937.5],[356.9,941.2],[355.6,945.0],[353.8,948.8],[351.9,952.5],[350.0,956.2],[348.1,960.0],[346.2,963.8],[345.0,967.5],[343.1,971.2],[341.2,975.0],[339.4,978.8],[337.5,982.5],[335.6,986.2],[334.4,990.0],[332.5,993.8],[330.6,997.5],[328.8,1001.2],[326.9,1005.0],[325.6,1008.8],[323.8,1012.5],[321.9,1016.2],[320.0,1020.0],[318.1,1023.8],[316.2,1027.5],[315.0,1031.2],[313.1,1035.0],[311.2,1038.8],[309.4,1042.5],[307.5,1046.2],[306.2,1050.0],[308.8,1052.5],[1701.9,1052.5],[1713.1,1050.0],[1719.4,1046.2],[1721.2,1042.5],[1720.6,1038.8],[1719.4,1035.0],[1718.1,1031.2],[1716.2,1027.5],[1715.0,1023.8],[1713.1,1020.0],[1711.2,1016.2],[1709.4,1012.5],[1707.5,1008.8],[1705.6,1005.0],[1703.8,1001.2],[1701.9,997.5],[1700.0,993.8],[1698.1,990.0],[1696.2,986.2],[1695.0,982.5],[1692.5,978.8],[1691.2,975.0],[1689.4,971.2],[1686.9,967.5],[1685.6,963.8],[1683.8,960.0],[1681.9,956.2],[1680.0,952.5],[1678.1,948.8],[1676.2,945.0],[1674.4,941.2],[1672.5,937.5],[1670.6,933.8],[1668.8,930.0],[1666.9,926.2],[1665.0,922.5],[1663.1,918.8],[1661.2,915.0],[1659.4,911.2],[1657.5,907.5],[1655.6,903.8],[1653.8,900.0],[1651.9,896.2],[1650.0,892.5],[1648.1,888.8],[1646.2,885.0],[1644.4,881.2],[1643.1,877.5],[1641.2,873.8],[1639.4,870.0],[1637.5,866.2],[1635.6,862.5],[1633.8,858.8],[1631.9,855.0],[1630.0,851.2],[1628.1,847.5],[1626.2,843.8],[1624.4,840.0],[1622.5,836.2],[1620.6,832.5],[1618.8,828.8],[1616.9,825.0],[1615.0,821.2],[1613.1,817.5],[1611.2,813.8],[1609.4,810.0],[1607.5,806.2],[1605.6,802.5],[1604.4,798.8],[1601.9,795.0],[1600.6,791.2],[1598.8,787.5],[1596.2,783.8],[1595.0,780.0],[1593.1,776.2],[1591.2,772.5],[1589.4,768.8],[1587.5,765.0],[1585.6,761.2],[1583.8,757.5],[1581.9,753.8],[1580.0,750.0],[1578.1,746.2],[1575.6,742.5],[1574.4,738.8],[1572.5,735.0],[1570.6,731.2],[1568.8,727.5]],"bevel":{"top":697.5,"inTop":727.5,"bottom":1053.75,"lk":-0.4698613786673339,"lb":799.3239489121794,"rk":0.49151438636207007,"rb":1211.4751825731105,"side":16.25,"F":0.625},"geo":{"yWall":527.5,"yFront":1184.375,"yEdge":1218.75,"vpY":-488.75,"vpX":1038.75},"shadow":{"faucet":[1006.875,682.5,75.0,13.75],"dispenser":[1290.0,686.25,43.75,8.75]},"layers":{"sink":{"x":276.875,"y":656.25},"faucet":{"anthracite":{"x":876.2,"y":139.4},"arctic":{"x":874.9,"y":139.4},"beige":{"x":875.7,"y":139.4},"black-metallic":{"x":876.3,"y":139.4},"carbon":{"x":876.6,"y":139.4},"concrete":{"x":874.7,"y":139.4},"copper":{"x":873.1,"y":139.4},"gold":{"x":874.8,"y":139.4},"montane":{"x":870.0,"y":139.4},"sat":{"x":874.7,"y":139.4},"snow-white":{"x":877.1,"y":139.4},"urban-grey":{"x":874.4,"y":139.4}},"dispenser":{"anthracite":{"x":1258.1,"y":563.8},"arctic":{"x":1258.1,"y":563.8},"beige":{"x":1258.1,"y":563.8},"black-metallic":{"x":1256.7,"y":563.8},"carbon":{"x":1258.1,"y":563.8},"concrete":{"x":1258.1,"y":563.8},"copper":{"x":1258.1,"y":563.8},"gold":{"x":1258.1,"y":563.8},"montane":{"x":1258.1,"y":563.8},"sat":{"x":1258.1,"y":563.8},"snow-white":{"x":1258.1,"y":563.8},"urban-grey":{"x":1258.1,"y":563.8}},"rollmat":{"x":229.30000000000007,"y":638.9},"overflow":{"x":1224.115,"y":765.73}}},"brands":[{"key":"avarus","name":"Аварус"},{"key":"avant","name":"AVANT"},{"key":"formax","name":"Formax"},{"key":"grandex","name":"Grandex"},{"key":"neomarm","name":"Neomarm"},{"key":"noblle","name":"Noblle"}],"decors":[{"b":"avarus","id":"avarus-R104","code":"R104","name":"Белая Тайга","coll":"Моноколор","n":0},{"b":"avarus","id":"avarus-R112","code":"R112","name":"Соль Каспия","coll":"Гранитная коллекция","n":1},{"b":"avarus","id":"avarus-R122","code":"R122","name":"Алмазы Якутии","coll":"Гранитная коллекция","n":2},{"b":"avarus","id":"avarus-R403","code":"R403/RM403","name":"Скалы Карелии","coll":"Гранитная коллекция","n":3},{"b":"avarus","id":"avarus-R444","code":"R444/RM444","name":"Ай-Петри","coll":"Мраморная коллекция","n":4},{"b":"avarus","id":"avarus-R500","code":"R500","name":"Жемчуг Приморья","coll":"Мраморная коллекция","n":5},{"b":"avarus","id":"avarus-R503","code":"R503","name":"Уральские горы","coll":"Гранитная коллекция","n":6},{"b":"avarus","id":"avarus-R510","code":"R510/RM510","name":"Черное Море","coll":"Мраморная коллекция","n":7},{"b":"avarus","id":"avarus-R511","code":"R511/RM511","name":"Лёд Байкала","coll":"Мраморная коллекция","n":8},{"b":"avarus","id":"avarus-R515","code":"R515","name":"Вулканы Камчатки","coll":"Мраморная коллекция","n":9},{"b":"avarus","id":"avarus-R520","code":"R520/RM520","name":"Астраханские пески","coll":"Гранитная коллекция","n":10},{"b":"avarus","id":"avarus-R522","code":"R522","name":"Золотое Кольцо","coll":"Мраморная коллекция","n":11},{"b":"avarus","id":"avarus-R531","code":"R531","name":"Донская степь","coll":"Гранитная коллекция","n":12},{"b":"avarus","id":"avarus-R538","code":"R538","name":"Горы Кавказа","coll":"Гранитная коллекция","n":13},{"b":"avarus","id":"avarus-R541","code":"R541","name":"Снега Сибири","coll":"Мраморная коллекция","n":14},{"b":"avarus","id":"avarus-R543","code":"R543/RM543","name":"Пик Эльбруса","coll":"Мраморная коллекция","n":15},{"b":"avarus","id":"avarus-R555","code":"R555","name":"Балтийский берег","coll":"Гранитная коллекция","n":16},{"b":"avarus","id":"avarus-R558","code":"R558","name":"Просторы Поволжья","coll":"Гранитная коллекция","n":17},{"b":"avarus","id":"avarus-RM560","code":"RM560","name":"Золотые ворота","coll":"Мраморная коллекция","n":18},{"b":"avarus","id":"avarus-R575","code":"R575","name":"Красная Поляна","coll":"Мраморная коллекция","n":19},{"b":"avarus","id":"avarus-R590","code":"R590","name":"Северное сияние","coll":"Мраморная коллекция","n":20},{"b":"avarus","id":"avarus-R677","code":"R677","name":"Московская Ночь","coll":"Мраморная коллекция","n":21},{"b":"avarus","id":"avarus-R711","code":"R711/RM711","name":"Белое море","coll":"Калакатта","n":22},{"b":"avarus","id":"avarus-R716","code":"R716","name":"Жемчужина Казани","coll":"Калакатта","n":23},{"b":"avarus","id":"avarus-R723","code":"R723","name":"Солнечный Сочи","coll":"Калакатта","n":24},{"b":"avarus","id":"avarus-R727","code":"R727/RM727","name":"Амурские волны","coll":"Калакатта","n":25},{"b":"avarus","id":"avarus-R760","code":"R760/RM760","name":"Крымские грозы","coll":"Калакатта","n":26},{"b":"avarus","id":"avarus-R777","code":"R777","name":"Москва Белокаменная","coll":"Калакатта","n":27},{"b":"avarus","id":"avarus-R797","code":"R797/RM797","name":"Янтарный пляж","coll":"Калакатта","n":28},{"b":"avant","id":"avant-1111","code":"1111","name":"Аваллон","coll":"AVANT Quartz","n":29},{"b":"avant","id":"avant-9005","code":"9005","name":"Бурбонне","coll":"AVANT Quartz","n":30},{"b":"avant","id":"avant-9006","code":"9006","name":"Лимузен","coll":"AVANT Quartz","n":31},{"b":"avant","id":"avant-9010","code":"9010","name":"Корсика","coll":"AVANT Quartz","n":32},{"b":"avant","id":"avant-9212","code":"9212","name":"Сен-Тропе","coll":"AVANT Quartz","n":33},{"b":"avant","id":"avant-9023","code":"9023","name":"Лотарингия","coll":"AVANT Quartz","n":34},{"b":"avant","id":"avant-9050","code":"9050","name":"Грис Фонсе","coll":"AVANT Quartz","n":35},{"b":"avant","id":"avant-9133","code":"9133","name":"Авиньон Грис","coll":"AVANT Quartz","n":36},{"b":"avant","id":"avant-9172","code":"9172","name":"Блаве","coll":"AVANT Quartz","n":37},{"b":"avant","id":"avant-9173","code":"9173","name":"Вилен","coll":"AVANT Quartz","n":38},{"b":"avant","id":"avant-9603","code":"9603","name":"Сен-Мало","coll":"AVANT Quartz","n":39},{"b":"avant","id":"avant-8011","code":"8011","name":"Нант","coll":"AVANT Quartz","n":40},{"b":"avant","id":"avant-8033","code":"8033","name":"Каркассон","coll":"AVANT Quartz","n":41},{"b":"avant","id":"avant-8046","code":"8046","name":"Эсон","coll":"AVANT Quartz","n":42},{"b":"avant","id":"avant-8059","code":"8059","name":"Лаваль","coll":"AVANT Quartz","n":43},{"b":"avant","id":"avant-8100","code":"8100","name":"Мулен","coll":"AVANT Quartz","n":44},{"b":"avant","id":"avant-8580","code":"8580","name":"Тарн","coll":"AVANT Quartz","n":45},{"b":"avant","id":"avant-8800","code":"8800","name":"Кассис","coll":"AVANT Quartz","n":46},{"b":"avant","id":"avant-8810","code":"8810","name":"Ренн Тэмпл","coll":"AVANT Quartz","n":47},{"b":"avant","id":"avant-8811","code":"8811","name":"Резе","coll":"AVANT Quartz","n":48},{"b":"avant","id":"avant-5700","code":"5700","name":"Калакатта Амели","coll":"AVANT Quartz","n":49},{"b":"avant","id":"avant-5750","code":"5750","name":"Калакатта Шери","coll":"AVANT Quartz","n":50},{"b":"avant","id":"avant-5751","code":"5751","name":"Калакатта Бессон","coll":"AVANT Quartz","n":51},{"b":"avant","id":"avant-5752","code":"5752","name":"Калакатта Креспен","coll":"AVANT Quartz","n":52},{"b":"avant","id":"avant-5753","code":"5753","name":"Калакатта Аверон","coll":"AVANT Quartz","n":53},{"b":"avant","id":"avant-5754","code":"5754","name":"Калакатта Вивье","coll":"AVANT Quartz","n":54},{"b":"avant","id":"avant-5800","code":"5800","name":"Травертин Супп","coll":"AVANT Quartz","n":55},{"b":"avant","id":"avant-7000","code":"7000","name":"Калакатта Эно Джамбо","coll":"AVANT Quartz","n":56},{"b":"avant","id":"avant-7030","code":"7030","name":"Калакатта Шенонсо","coll":"AVANT Quartz","n":57},{"b":"avant","id":"avant-7060","code":"7060","name":"Калакатта Мон-Сен-Мишель","coll":"AVANT Quartz","n":58},{"b":"avant","id":"avant-7070","code":"7070","name":"Калакатта Версаль","coll":"AVANT Quartz","n":59},{"b":"avant","id":"avant-7080","code":"7080","name":"Калакатта Пьерфон","coll":"AVANT Quartz","n":60},{"b":"avant","id":"avant-7100","code":"7100","name":"Статуарио Лиль","coll":"AVANT Quartz","n":61},{"b":"avant","id":"avant-7200","code":"7200","name":"Аквитания Бланка","coll":"AVANT Quartz","n":62},{"b":"avant","id":"avant-7400","code":"7400","name":"Калакатта Дофине","coll":"AVANT Quartz","n":63},{"b":"avant","id":"avant-7470","code":"7470","name":"Калакатта Берн","coll":"AVANT Quartz","n":64},{"b":"avant","id":"avant-7500","code":"7500","name":"Калакатта Аррас","coll":"AVANT Quartz","n":65},{"b":"avant","id":"avant-7550","code":"7550","name":"Калакатта Канны Голд","coll":"AVANT Quartz","n":66},{"b":"avant","id":"avant-7560","code":"7560","name":"Калакатта Альби","coll":"AVANT Quartz","n":67},{"b":"avant","id":"avant-7570","code":"7570","name":"Калакатта Таланс","coll":"AVANT Quartz","n":68},{"b":"avant","id":"avant-7630","code":"7630","name":"Калакатта Венсен","coll":"AVANT Quartz","n":69},{"b":"avant","id":"avant-7670","code":"7670","name":"Калакатта Кассель","coll":"AVANT Quartz","n":70},{"b":"avant","id":"avant-7700","code":"7700","name":"Калакатта Марсель","coll":"AVANT Quartz","n":71},{"b":"avant","id":"avant-7810","code":"7810","name":"Калакатта Модан","coll":"AVANT Quartz","n":72},{"b":"avant","id":"avant-7888","code":"7888","name":"Калакатта Динан","coll":"AVANT Quartz","n":73},{"b":"avant","id":"avant-7970","code":"7970","name":"Калакатта Труа","coll":"AVANT Quartz","n":74},{"b":"avant","id":"avant-7980","code":"7980","name":"Ницца Бланк","coll":"AVANT Quartz","n":75},{"b":"avant","id":"avant-7985","code":"7985","name":"Ницца Ноир","coll":"AVANT Quartz","n":76},{"b":"avant","id":"avant-1220","code":"1220","name":"Клермон","coll":"AVANT Quartz","n":77},{"b":"avant","id":"avant-7090","code":"7090","name":"Калакатта Рона-Альпы","coll":"AVANT Quartz","n":78},{"b":"avant","id":"avant-7830","code":"7830","name":"Калакатта Шарите","coll":"AVANT Quartz","n":79},{"b":"avant","id":"avant-7840","code":"7840","name":"Калакатта Лаура","coll":"AVANT Quartz","n":80},{"b":"avant","id":"avant-5755","code":"5755","name":"Калакатта Виола","coll":"AVANT Quartz","n":81},{"b":"avant","id":"avant-8585","code":"8585","name":"Эльзас","coll":"AVANT Quartz","n":82},{"b":"avant","id":"avant-5900","code":"5900","name":"Патагония Брив","coll":"AVANT Quartz","n":83},{"b":"formax","id":"formax-F-2109","code":"F-2109","name":"Golden Plain","coll":"F-series","n":84},{"b":"formax","id":"formax-F-2110","code":"F-2110","name":"Cloud Grown","coll":"F-series","n":85},{"b":"formax","id":"formax-F-2111","code":"F-2111","name":"Soft Mocha","coll":"F-series","n":86},{"b":"formax","id":"formax-F-2113","code":"F-2113","name":"Iceberg","coll":"F-series","n":87},{"b":"formax","id":"formax-F-2401","code":"F-2401","name":"Stone Tale","coll":"F-series","n":88},{"b":"formax","id":"formax-F-2422","code":"F-2422","name":"Lunar Grain","coll":"F-series","n":89},{"b":"formax","id":"formax-F-2423","code":"F-2423","name":"Snow Concrete","coll":"F-series","n":90},{"b":"formax","id":"formax-F-2425","code":"F-2425","name":"City Symphony","coll":"F-series","n":91},{"b":"formax","id":"formax-F-2811","code":"F-2811","name":"Galactic Granite","coll":"F-series","n":92},{"b":"formax","id":"formax-H-1001","code":"H-1001","name":"Starry Sand","coll":"H-series","n":93},{"b":"formax","id":"formax-H-1002","code":"H-1002","name":"Poppy Seeds","coll":"H-series","n":94},{"b":"formax","id":"formax-H-1007","code":"H-1007","name":"Stone Whirl","coll":"H-series","n":95},{"b":"formax","id":"formax-H-1101","code":"H-1101","name":"Cream Star","coll":"H-series","n":96},{"b":"formax","id":"formax-H-1108","code":"H-1108","name":"Polar Silk","coll":"H-series","n":97},{"b":"formax","id":"formax-H-1194","code":"H-1194","name":"Soft Ocean","coll":"H-series","n":98},{"b":"formax","id":"formax-H-1203","code":"H-1203","name":"Starry Sand","coll":"H-series","n":99},{"b":"formax","id":"formax-H-1204","code":"H-1204","name":"Cream Velvet","coll":"H-series","n":100},{"b":"formax","id":"formax-H-1205","code":"H-1205","name":"Summer Breeze","coll":"H-series","n":101},{"b":"formax","id":"formax-H-1207","code":"H-1207","name":"Arctic Breath","coll":"H-series","n":102},{"b":"formax","id":"formax-H-1209","code":"H-1209","name":"Dune","coll":"H-series","n":103},{"b":"formax","id":"formax-H-1211","code":"H-1211","name":"Cosmic Darkness","coll":"H-series","n":104},{"b":"formax","id":"formax-H-1215","code":"H-1215","name":"Stone Wind","coll":"H-series","n":105},{"b":"formax","id":"formax-H-1218","code":"H-1218","name":"Moon Sand","coll":"H-series","n":106},{"b":"formax","id":"formax-H-1301","code":"H-1301","name":"Winter Grain","coll":"H-series","n":107},{"b":"formax","id":"formax-H-1312","code":"H-1312","name":"Ghostly Stone","coll":"H-series","n":108},{"b":"formax","id":"formax-H-1313","code":"H-1313","name":"Crystal Sky","coll":"H-series","n":109},{"b":"formax","id":"formax-H-1632","code":"H-1632","name":"Grainy Caramel","coll":"H-series","n":110},{"b":"formax","id":"formax-J-1102","code":"J-1102","name":"Milky Haze","coll":"J-series (Solid)","n":111},{"b":"formax","id":"formax-J-1104","code":"J-1104","name":"White","coll":"J-series (Solid)","n":112},{"b":"formax","id":"formax-J-1105","code":"J-1105","name":"Black","coll":"J-series (Solid)","n":113},{"b":"formax","id":"formax-J-1110","code":"J-1110","name":"Grey","coll":"J-series (Solid)","n":114},{"b":"formax","id":"formax-J-1119","code":"J-1119","name":"Ghostly White","coll":"J-series (Solid)","n":115},{"b":"formax","id":"formax-K-110","code":"K-110","name":"Frost Light","coll":"K-series","n":116},{"b":"formax","id":"formax-K-172","code":"K-172","name":"Eternal Breath","coll":"K-series","n":117},{"b":"formax","id":"formax-K-527","code":"K-527","name":"Night Lightning","coll":"K-series","n":118},{"b":"formax","id":"formax-K-537","code":"K-537","name":"Golden Breeze","coll":"K-series","n":119},{"b":"formax","id":"formax-K-614","code":"K-614","name":"Silent Wind","coll":"K-series","n":120},{"b":"formax","id":"formax-K-615","code":"K-615","name":"Silent Wave","coll":"K-series","n":121},{"b":"formax","id":"formax-O-901","code":"O-901","name":"Carrara Charm","coll":"O-series","n":122},{"b":"formax","id":"formax-O-902","code":"O-902","name":"White Cascade","coll":"O-series","n":123},{"b":"formax","id":"formax-O-903","code":"O-903","name":"Misty Lines","coll":"O-series","n":124},{"b":"formax","id":"formax-O-906","code":"O-906","name":"Warm Shore","coll":"O-series","n":125},{"b":"formax","id":"formax-O-907","code":"O-907","name":"Sandy Surf","coll":"O-series","n":126},{"b":"formax","id":"formax-O-912","code":"O-912","name":"Dark Fog","coll":"O-series","n":127},{"b":"formax","id":"formax-V-8008","code":"V-8008","name":"Ivory Glow","coll":"V-series","n":128},{"b":"formax","id":"formax-V-8016","code":"V-8016","name":"White Stream","coll":"V-series","n":129},{"b":"formax","id":"formax-V-8021","code":"V-8021","name":"Morning Dust","coll":"V-series","n":130},{"b":"formax","id":"formax-V-8034","code":"V-8034","name":"Ghostly White","coll":"V-series","n":131},{"b":"formax","id":"formax-V-8062","code":"V-8062","name":"Terracotta","coll":"V-series","n":132},{"b":"formax","id":"formax-V-8063","code":"V-8063","name":"Mountain Air","coll":"V-series","n":133},{"b":"formax","id":"formax-V-8065","code":"V-8065","name":"Creamy Serenity","coll":"V-series","n":134},{"b":"formax","id":"formax-V-8066","code":"V-8066","name":"Moon Symphony","coll":"V-series","n":135},{"b":"formax","id":"formax-V-8067","code":"V-8067","name":"Heavenly Feather","coll":"V-series","n":136},{"b":"formax","id":"formax-V-8068","code":"V-8068","name":"Northern Dawn","coll":"V-series","n":137},{"b":"grandex","id":"grandex-A-401","code":"A-401","name":"Cloudy Mount","coll":"Acrylic (A-series)","n":138},{"b":"grandex","id":"grandex-A-403","code":"A-403","name":"Asphalt Material","coll":"Acrylic (A-series)","n":139},{"b":"grandex","id":"grandex-A-405","code":"A-405","name":"Peach Fruit","coll":"Acrylic (A-series)","n":140},{"b":"grandex","id":"grandex-A-406","code":"A-406","name":"Space Galaxy","coll":"Acrylic (A-series)","n":141},{"b":"grandex","id":"grandex-A-408","code":"A-408","name":"Cacao Tree","coll":"Acrylic (A-series)","n":142},{"b":"grandex","id":"grandex-A-409","code":"A-409","name":"South Coast","coll":"Acrylic (A-series)","n":143},{"b":"grandex","id":"grandex-A-410","code":"A-410","name":"Cotton Wool","coll":"Acrylic (A-series)","n":144},{"b":"grandex","id":"grandex-A-411","code":"A-411","name":"Precious Stone","coll":"Acrylic (A-series)","n":145},{"b":"grandex","id":"grandex-A-412","code":"A-412","name":"Citron Blossom","coll":"Acrylic (A-series)","n":146},{"b":"grandex","id":"grandex-A-414","code":"A-414","name":"Historical Spot","coll":"Acrylic (A-series)","n":147},{"b":"grandex","id":"grandex-A-415","code":"A-415","name":"Endless Desert","coll":"Acrylic (A-series)","n":148},{"b":"grandex","id":"grandex-A-416","code":"A-416","name":"Visible Horizon","coll":"Acrylic (A-series)","n":149},{"b":"grandex","id":"grandex-A-417","code":"A-417","name":"Global Cruise","coll":"Acrylic (A-series)","n":150},{"b":"grandex","id":"grandex-A-418","code":"A-418","name":"Oak Wood","coll":"Acrylic (A-series)","n":151},{"b":"grandex","id":"grandex-A-419","code":"A-419","name":"Cromium Atom","coll":"Acrylic (A-series)","n":152},{"b":"grandex","id":"grandex-A-421","code":"A-421","name":"Coal Mine","coll":"Acrylic (A-series)","n":153},{"b":"grandex","id":"grandex-A-422","code":"A-422","name":"Snow Pile","coll":"Acrylic (A-series)","n":154},{"b":"grandex","id":"grandex-A-423","code":"A-423","name":"Industrial Draft","coll":"Acrylic (A-series)","n":155},{"b":"grandex","id":"grandex-A-424","code":"A-424","name":"Loft Design","coll":"Acrylic (A-series)","n":156},{"b":"grandex","id":"grandex-A-425","code":"A-425","name":"Urban Project","coll":"Acrylic (A-series)","n":157},{"b":"grandex","id":"grandex-A-426","code":"A-426","name":"Onyx gravel","coll":"Acrylic (A-series)","n":158},{"b":"grandex","id":"grandex-A-427","code":"A-427","name":"Primo","coll":"Acrylic (A-series)","n":159},{"b":"grandex","id":"grandex-A-428","code":"A-428","name":"Andes","coll":"Acrylic (A-series)","n":160},{"b":"grandex","id":"grandex-A-429","code":"A-429","name":"Conrete Quartz","coll":"Acrylic (A-series)","n":161},{"b":"grandex","id":"grandex-A-495","code":"A-495","name":"Milkshake","coll":"Acrylic (A-series)","n":162},{"b":"grandex","id":"grandex-C-801","code":"C-801","name":"Arezzol","coll":"Classic (C-series)","n":163},{"b":"grandex","id":"grandex-C-802","code":"C-802","name":"Piacenzal","coll":"Classic (C-series)","n":164},{"b":"grandex","id":"grandex-C-803","code":"C-803","name":"Salernol","coll":"Classic (C-series)","n":165},{"b":"grandex","id":"grandex-C-808","code":"C-808","name":"Rossano","coll":"Classic (C-series)","n":166},{"b":"grandex","id":"grandex-C-809","code":"C-809","name":"Angiari","coll":"Classic (C-series)","n":167},{"b":"grandex","id":"grandex-D-301","code":"D-301","name":"Poppy Seed","coll":"Dessert (D-series)","n":168},{"b":"grandex","id":"grandex-D-302","code":"D-302","name":"Morning Coffee","coll":"Dessert (D-series)","n":169},{"b":"grandex","id":"grandex-D-303","code":"D-303","name":"Raisined Chocolate","coll":"Dessert (D-series)","n":170},{"b":"grandex","id":"grandex-D-304","code":"D-304","name":"Ice Cream","coll":"Dessert (D-series)","n":171},{"b":"grandex","id":"grandex-D-305","code":"D-305","name":"Melted Butter","coll":"Dessert (D-series)","n":172},{"b":"grandex","id":"grandex-D-307","code":"D-307","name":"Aspen Pie","coll":"Dessert (D-series)","n":173},{"b":"grandex","id":"grandex-D-308","code":"D-308","name":"Cubic Mint","coll":"Dessert (D-series)","n":174},{"b":"grandex","id":"grandex-D-309","code":"D-309","name":"Mushroom Soup","coll":"Dessert (D-series)","n":175},{"b":"grandex","id":"grandex-D-310","code":"D-310","name":"Herbal Ash","coll":"Dessert (D-series)","n":176},{"b":"grandex","id":"grandex-D-312","code":"D-312","name":"Pietra Absorb","coll":"Dessert (D-series)","n":177},{"b":"grandex","id":"grandex-D-313","code":"D-313","name":"Milky Way","coll":"Dessert (D-series)","n":178},{"b":"grandex","id":"grandex-D-314","code":"D-314","name":"Arctic Ice","coll":"Dessert (D-series)","n":179},{"b":"grandex","id":"grandex-D-315","code":"D-315","name":"Spacemen Food","coll":"Dessert (D-series)","n":180},{"b":"grandex","id":"grandex-D-318","code":"D-318","name":"Velvet Bean","coll":"Dessert (D-series)","n":181},{"b":"grandex","id":"grandex-D-320","code":"D-320","name":"Soil","coll":"Dessert (D-series)","n":182},{"b":"grandex","id":"grandex-E-603","code":"E-603","name":"Snowy Moscow","coll":"Elite (E-series)","n":183},{"b":"grandex","id":"grandex-E-605","code":"E-605","name":"Indian Mantra","coll":"Elite (E-series)","n":184},{"b":"grandex","id":"grandex-E-609","code":"E-609","name":"Business Tokio","coll":"Elite (E-series)","n":185},{"b":"grandex","id":"grandex-E-613","code":"E-613","name":"English Tea","coll":"Elite (E-series)","n":186},{"b":"grandex","id":"grandex-E-614","code":"E-614","name":"Marrakesh Plaza","coll":"Elite (E-series)","n":187},{"b":"grandex","id":"grandex-E-618","code":"E-618","name":"Saturn Ring","coll":"Elite (E-series)","n":188},{"b":"grandex","id":"grandex-J-504","code":"J-504","name":"Cut Diamond","coll":"Jewel (J-series)","n":189},{"b":"grandex","id":"grandex-J-505","code":"J-505","name":"Pearl Necklace","coll":"Jewel (J-series)","n":190},{"b":"grandex","id":"grandex-J-509","code":"J-509","name":"American Obsidian","coll":"Jewel (J-series)","n":191},{"b":"grandex","id":"grandex-J-510","code":"J-510","name":"Terazzo Bianco","coll":"Jewel (J-series)","n":192},{"b":"grandex","id":"grandex-M-605","code":"M-605","name":"Notte Bianca","coll":"Marble effect (M-series)","n":193},{"b":"grandex","id":"grandex-M-606","code":"M-606","name":"Grigio Bianca","coll":"Marble effect (M-series)","n":194},{"b":"grandex","id":"grandex-M-607","code":"M-607","name":"Neve Bianca","coll":"Marble effect (M-series)","n":195},{"b":"grandex","id":"grandex-M-610","code":"M-610","name":"Amiata Bianca","coll":"Marble effect (M-series)","n":196},{"b":"grandex","id":"grandex-M-701","code":"M-701","name":"Hazel Flow","coll":"Marble effect (M-series)","n":197},{"b":"grandex","id":"grandex-M-703","code":"M-703","name":"Water Weed","coll":"Marble effect (M-series)","n":198},{"b":"grandex","id":"grandex-M-705","code":"M-705","name":"Lake Coast","coll":"Marble effect (M-series)","n":199},{"b":"grandex","id":"grandex-M-706","code":"M-706","name":"Stormy Sea","coll":"Marble effect (M-series)","n":200},{"b":"grandex","id":"grandex-M-707","code":"M-707","name":"Noble Pearl","coll":"Marble effect (M-series)","n":201},{"b":"grandex","id":"grandex-M-708","code":"M-708","name":"Deep Water","coll":"Marble effect (M-series)","n":202},{"b":"grandex","id":"grandex-M-710","code":"M-710","name":"Float Rock","coll":"Marble effect (M-series)","n":203},{"b":"grandex","id":"grandex-M-711","code":"M-711","name":"Sparkling Wave","coll":"Marble effect (M-series)","n":204},{"b":"grandex","id":"grandex-M-712","code":"M-712","name":"Stylish Moon","coll":"Marble effect (M-series)","n":205},{"b":"grandex","id":"grandex-M-713","code":"M-713","name":"Whitesand Beach","coll":"Marble effect (M-series)","n":206},{"b":"grandex","id":"grandex-M-715","code":"M-715","name":"Beton Bridge","coll":"Marble effect (M-series)","n":207},{"b":"grandex","id":"grandex-M-718","code":"M-718","name":"Neptun Trident","coll":"Marble effect (M-series)","n":208},{"b":"grandex","id":"grandex-M-719","code":"M-719","name":"Octopus Ink","coll":"Marble effect (M-series)","n":209},{"b":"grandex","id":"grandex-M-720","code":"M-720","name":"Carrara Lunar","coll":"Marble effect (M-series)","n":210},{"b":"grandex","id":"grandex-M-723","code":"M-723","name":"Timber Wolf","coll":"Marble effect (M-series)","n":211},{"b":"grandex","id":"grandex-M-724","code":"M-724","name":"Cloud Concrete","coll":"Marble effect (M-series)","n":212},{"b":"grandex","id":"grandex-M-726","code":"M-726","name":"Ethen Mist","coll":"Marble effect (M-series)","n":213},{"b":"grandex","id":"grandex-M-727","code":"M-727","name":"Venice","coll":"Marble effect (M-series)","n":214},{"b":"grandex","id":"grandex-M-728","code":"M-728","name":"Obsidian Soil","coll":"Marble effect (M-series)","n":215},{"b":"grandex","id":"grandex-M-731","code":"M-731","name":"Moon Coast","coll":"Marble effect (M-series)","n":216},{"b":"grandex","id":"grandex-M-732","code":"M-732","name":"Marble Mirage","coll":"Marble effect (M-series)","n":217},{"b":"grandex","id":"grandex-M-733","code":"M-733","name":"Stellar Depth","coll":"Marble effect (M-series)","n":218},{"b":"grandex","id":"grandex-M-798","code":"M-798","name":"Black Pearl","coll":"Marble effect (M-series)","n":219},{"b":"grandex","id":"grandex-S-201","code":"S-201","name":"Dirty Sand","coll":"Solid (S-series)","n":220},{"b":"grandex","id":"grandex-S-202","code":"S-202","name":"Peaceful Night","coll":"Solid (S-series)","n":221},{"b":"grandex","id":"grandex-S-203","code":"S-203","name":"Sparkling Sand","coll":"Solid (S-series)","n":222},{"b":"grandex","id":"grandex-S-204","code":"S-204","name":"Creamy Sand","coll":"Solid (S-series)","n":223},{"b":"grandex","id":"grandex-S-205","code":"S-205","name":"Fair Sky","coll":"Solid (S-series)","n":224},{"b":"grandex","id":"grandex-S-206","code":"S-206","name":"Wet Sand","coll":"Solid (S-series)","n":225},{"b":"grandex","id":"grandex-S-207","code":"S-207","name":"Clear Sky","coll":"Solid (S-series)","n":226},{"b":"grandex","id":"grandex-S-208","code":"S-208","name":"Natural Sand","coll":"Solid (S-series)","n":227},{"b":"grandex","id":"grandex-S-209","code":"S-209","name":"Light Sand","coll":"Solid (S-series)","n":228},{"b":"grandex","id":"grandex-S-210","code":"S-210","name":"Hot Sand","coll":"Solid (S-series)","n":229},{"b":"grandex","id":"grandex-S-211","code":"S-211","name":"Romantic Night","coll":"Solid (S-series)","n":230},{"b":"grandex","id":"grandex-S-212","code":"S-212","name":"Thunder Sky","coll":"Solid (S-series)","n":231},{"b":"grandex","id":"grandex-S-214","code":"S-214","name":"Sanded Brown","coll":"Solid (S-series)","n":232},{"b":"grandex","id":"grandex-S-215","code":"S-215","name":"Sanded Alps","coll":"Solid (S-series)","n":233},{"b":"grandex","id":"grandex-S-217","code":"S-217","name":"Midnight Sky","coll":"Solid (S-series)","n":234},{"b":"grandex","id":"grandex-S-218","code":"S-218","name":"Crispy Beige","coll":"Solid (S-series)","n":235},{"b":"grandex","id":"grandex-S-220","code":"S-220","name":"Crystal snowflake","coll":"Solid (S-series)","n":236},{"b":"grandex","id":"grandex-S-223","code":"S-223","name":"Silver Pearl","coll":"Solid (S-series)","n":237},{"b":"grandex","id":"grandex-S-229","code":"S-229","name":"Tempest Grey","coll":"Solid (S-series)","n":238},{"b":"grandex","id":"grandex-P-101","code":"P-101","name":"Pure Vanilla","coll":"Pure (P-series)","n":239},{"b":"grandex","id":"grandex-P-102","code":"P-102","name":"Pure Beige","coll":"Pure (P-series)","n":240},{"b":"grandex","id":"grandex-P-103","code":"P-103","name":"Pure Translucent","coll":"Pure (P-series)","n":241},{"b":"grandex","id":"grandex-P-104","code":"P-104","name":"Pure White","coll":"Pure (P-series)","n":242},{"b":"grandex","id":"grandex-P-105","code":"P-105","name":"Pure Black","coll":"Pure (P-series)","n":243},{"b":"grandex","id":"grandex-P-107","code":"P-107","name":"Pure Red","coll":"Pure (P-series)","n":244},{"b":"grandex","id":"grandex-P-108","code":"P-108","name":"Pure Grey","coll":"Pure (P-series)","n":245},{"b":"grandex","id":"grandex-P-109","code":"P-109","name":"Light Grey","coll":"Pure (P-series)","n":246},{"b":"grandex","id":"grandex-P-110","code":"P-110","name":"Iron","coll":"Pure (P-series)","n":247},{"b":"grandex","id":"grandex-P-118","code":"P-118","name":"Natural White","coll":"Pure (P-series)","n":248},{"b":"grandex","id":"grandex-P-119","code":"P-119","name":"Whale White","coll":"Pure (P-series)","n":249},{"b":"grandex","id":"grandex-P-197","code":"P-197","name":"Deep Sea","coll":"Pure (P-series)","n":250},{"b":"grandex","id":"grandex-P-198","code":"P-198","name":"Mango","coll":"Pure (P-series)","n":251},{"b":"grandex","id":"grandex-P-199","code":"P-199","name":"Pure Orange","coll":"Pure (P-series)","n":252},{"b":"neomarm","id":"neomarm-N-010","code":"N 010","name":"White","coll":"N-series (моноколор/гранит)","n":253},{"b":"neomarm","id":"neomarm-N-101","code":"N 101","name":"Crystal Beige","coll":"N-series (моноколор/гранит)","n":254},{"b":"neomarm","id":"neomarm-N-103","code":"N 103","name":"Gray Onix","coll":"N-series (моноколор/гранит)","n":255},{"b":"neomarm","id":"neomarm-N-159","code":"N 159","name":"Sanded Grizzle","coll":"N-series (моноколор/гранит)","n":256},{"b":"neomarm","id":"neomarm-N-218","code":"N 218","name":"Clay","coll":"N-series (моноколор/гранит)","n":257},{"b":"neomarm","id":"neomarm-N-420","code":"N 420","name":"Sanded Grey","coll":"N-series (моноколор/гранит)","n":258},{"b":"neomarm","id":"neomarm-N-421","code":"N 421","name":"Sanded Cream","coll":"N-series (моноколор/гранит)","n":259},{"b":"neomarm","id":"neomarm-N-423","code":"N 423","name":"Sanded Night","coll":"N-series (моноколор/гранит)","n":260},{"b":"neomarm","id":"neomarm-N-430","code":"N 430","name":"Sanded Dust","coll":"N-series (моноколор/гранит)","n":261},{"b":"neomarm","id":"neomarm-N-440","code":"N 440","name":"Sahara","coll":"N-series (моноколор/гранит)","n":262},{"b":"neomarm","id":"neomarm-N-510","code":"N 510","name":"Mettalic White","coll":"N-series (моноколор/гранит)","n":263},{"b":"neomarm","id":"neomarm-N-539","code":"N 539","name":"Earl Grey","coll":"N-series (моноколор/гранит)","n":264},{"b":"neomarm","id":"neomarm-N-610","code":"N 610","name":"Milk Snow","coll":"N-series (моноколор/гранит)","n":265},{"b":"neomarm","id":"neomarm-N-612","code":"N 612","name":"White Glacier","coll":"N-series (моноколор/гранит)","n":266},{"b":"neomarm","id":"neomarm-N-642","code":"N 642","name":"Aspen Seashell","coll":"N-series (моноколор/гранит)","n":267},{"b":"neomarm","id":"neomarm-N-810","code":"N 810","name":"Cobble Grey","coll":"N-series (моноколор/гранит)","n":268},{"b":"neomarm","id":"neomarm-N-811","code":"N 811","name":"Cobble Ice","coll":"N-series (моноколор/гранит)","n":269},{"b":"neomarm","id":"neomarm-N-820","code":"N 820","name":"Cobble Quartz","coll":"N-series (моноколор/гранит)","n":270},{"b":"neomarm","id":"neomarm-N-840","code":"N 840","name":"Cobble Gold","coll":"N-series (моноколор/гранит)","n":271},{"b":"neomarm","id":"neomarm-N-857","code":"N 857","name":"Cobble Brown","coll":"N-series (моноколор/гранит)","n":272},{"b":"neomarm","id":"neomarm-NM-101","code":"NM 101","name":"Snow Queen","coll":"NM-series (мрамор/калакатта)","n":273},{"b":"neomarm","id":"neomarm-NM-102","code":"NM 102","name":"Desert blow","coll":"NM-series (мрамор/калакатта)","n":274},{"b":"neomarm","id":"neomarm-NM-104","code":"NM 104","name":"Pearl drop","coll":"NM-series (мрамор/калакатта)","n":275},{"b":"neomarm","id":"neomarm-NM-107","code":"NM 107","name":"Polar light","coll":"NM-series (мрамор/калакатта)","n":276},{"b":"neomarm","id":"neomarm-NM-108","code":"NM 108","name":"Petro bloom","coll":"NM-series (мрамор/калакатта)","n":277},{"b":"neomarm","id":"neomarm-NM-109","code":"NM 109","name":"Magic dust","coll":"NM-series (мрамор/калакатта)","n":278},{"b":"neomarm","id":"neomarm-NM-110","code":"NM 110","name":"Foggy shell","coll":"NM-series (мрамор/калакатта)","n":279},{"b":"neomarm","id":"neomarm-NM-111","code":"NM 111","name":"Flower cloud","coll":"NM-series (мрамор/калакатта)","n":280},{"b":"neomarm","id":"neomarm-NM-112","code":"NM 112","name":"Granit Land","coll":"NM-series (мрамор/калакатта)","n":281},{"b":"neomarm","id":"neomarm-NM-115","code":"NM 115","name":"Gold Beach","coll":"NM-series (мрамор/калакатта)","n":282},{"b":"neomarm","id":"neomarm-NM-122","code":"NM 122","name":"Silver Cloud","coll":"NM-series (мрамор/калакатта)","n":283},{"b":"neomarm","id":"neomarm-NM-201","code":"NM 201","name":"Calacatta Bianco","coll":"NM-series (мрамор/калакатта)","n":284},{"b":"neomarm","id":"neomarm-NM-205","code":"NM 205","name":"Calacatta Grigio","coll":"NM-series (мрамор/калакатта)","n":285},{"b":"neomarm","id":"neomarm-NM-206","code":"NM 206","name":"Calacatta Kassel","coll":"NM-series (мрамор/калакатта)","n":286},{"b":"neomarm","id":"neomarm-NM-207","code":"NM 207","name":"Statuario Lille","coll":"NM-series (мрамор/калакатта)","n":287},{"b":"neomarm","id":"neomarm-NM-208","code":"NM 208","name":"Calacatta Blanca","coll":"NM-series (мрамор/калакатта)","n":288},{"b":"neomarm","id":"neomarm-NM-220","code":"NM 220","name":"White Mist","coll":"NM-series (мрамор/калакатта)","n":289},{"b":"noblle","id":"noblle-Q117","code":"Q117","name":"Белый нефрит","coll":"Noblle Quartz","n":290},{"b":"noblle","id":"noblle-Q131","code":"Q131","name":"Черный песок","coll":"Noblle Quartz","n":291},{"b":"noblle","id":"noblle-Q650","code":"Q650","name":"Pietra Grigia","coll":"Noblle Quartz","n":292},{"b":"noblle","id":"noblle-Q703","code":"Q703","name":"Калакатта Борджини","coll":"Noblle Quartz","n":293},{"b":"noblle","id":"noblle-Q707","code":"Q707","name":"Черная Сахара","coll":"Noblle Quartz","n":294},{"b":"noblle","id":"noblle-Q715","code":"Q715","name":"Carrara","coll":"Noblle Quartz","n":295},{"b":"noblle","id":"noblle-Q716","code":"Q716","name":"Солнечная Каррара","coll":"Noblle Quartz","n":296},{"b":"noblle","id":"noblle-Q717","code":"Q717","name":"Белая Джойя","coll":"Noblle Quartz","n":297},{"b":"noblle","id":"noblle-Q718","code":"Q718","name":"Лунная Каррара","coll":"Noblle Quartz","n":298},{"b":"noblle","id":"noblle-Q719","code":"Q719","name":"Черная Каррара","coll":"Noblle Quartz","n":299},{"b":"noblle","id":"noblle-Q735","code":"Q735","name":"Белый Венато","coll":"Noblle Quartz","n":300},{"b":"noblle","id":"noblle-Q740","code":"Q740","name":"Калакатта Венато","coll":"Noblle Quartz","n":301},{"b":"noblle","id":"noblle-Q744","code":"Q744","name":"Калакатта Белая","coll":"Noblle Quartz","n":302},{"b":"noblle","id":"noblle-Q750","code":"Q750","name":"Statuario Classic","coll":"Noblle Quartz","n":303},{"b":"noblle","id":"noblle-Q755","code":"Q755","name":"Calacatta Classic","coll":"Noblle Quartz","n":304},{"b":"noblle","id":"noblle-Q757","code":"Q757","name":"Калакатта Золото","coll":"Noblle Quartz","n":305},{"b":"noblle","id":"noblle-Q765","code":"Q765","name":"Марквина Черная","coll":"Noblle Quartz","n":306},{"b":"noblle","id":"noblle-Q785","code":"Q785","name":"Калакатта Золотая","coll":"Noblle Quartz","n":307},{"b":"noblle","id":"noblle-Q790","code":"Q790","name":"Venato Royal","coll":"Noblle Quartz","n":308},{"b":"noblle","id":"noblle-Q795","code":"Q795","name":"Темная волшебная калакатта","coll":"Noblle Quartz","n":309},{"b":"noblle","id":"noblle-Q796","code":"Q796","name":"Белая волшебная калакатта","coll":"Noblle Quartz","n":310},{"b":"noblle","id":"noblle-Q797","code":"Q797","name":"Калакатта истинный свет","coll":"Noblle Quartz","n":311},{"b":"noblle","id":"noblle-Q798","code":"Q798","name":"Элегантная калакатта","coll":"Noblle Quartz","n":312},{"b":"noblle","id":"noblle-Q799","code":"Q799","name":"Теплая Калакатта","coll":"Noblle Quartz","n":313},{"b":"noblle","id":"noblle-Q801","code":"Q801","name":"Марквина Бетон","coll":"Noblle Quartz","n":314},{"b":"noblle","id":"noblle-Q810","code":"Q810","name":"Серое свечение","coll":"Noblle Quartz","n":315},{"b":"noblle","id":"noblle-Q811","code":"Q811","name":"Белый бетон","coll":"Noblle Quartz","n":316},{"b":"noblle","id":"noblle-Q840","code":"Q840","name":"Белая Тайна","coll":"Noblle Quartz","n":317},{"b":"noblle","id":"noblle-Q850","code":"Q850","name":"Городской Серый","coll":"Noblle Quartz","n":318},{"b":"noblle","id":"noblle-Q859","code":"Q859","name":"Бронзовый бетон","coll":"Noblle Quartz","n":319},{"b":"noblle","id":"noblle-Q880","code":"Q880","name":"Серый бетон","coll":"Noblle Quartz","n":320},{"b":"noblle","id":"noblle-Q901","code":"Q901","name":"Золотая патагония","coll":"Noblle Quartz","n":321},{"b":"noblle","id":"noblle-Q902","code":"Q902","name":"Платиновая Патагония","coll":"Noblle Quartz","n":322},{"b":"noblle","id":"noblle-Q913","code":"Q913","name":"Белая луна","coll":"Noblle Quartz","n":323},{"b":"noblle","id":"noblle-Q921","code":"Q921","name":"Черная Арабескато","coll":"Noblle Quartz","n":324},{"b":"noblle","id":"noblle-Q922","code":"Q922","name":"Белая Арабескато","coll":"Noblle Quartz","n":325},{"b":"noblle","id":"noblle-Q923","code":"Q923","name":"Арабескато Корхия","coll":"Noblle Quartz","n":326},{"b":"noblle","id":"noblle-Q930","code":"Q930","name":"Королевский бежевый","coll":"Noblle Quartz","n":327},{"b":"noblle","id":"noblle-Q931","code":"Q931","name":"Ореховый","coll":"Noblle Quartz","n":328},{"b":"noblle","id":"noblle-Q950","code":"Q950","name":"Ледяной Океан","coll":"Noblle Quartz","n":329},{"b":"noblle","id":"noblle-Q951","code":"Q951","name":"Морская Лазурь","coll":"Noblle Quartz","n":330}]};
+const CFG = DATA.cfg;
+
+
+/* ---------- каталог (демо) ---------- */
+const COLORS = {
+  'arctic':['Arctic','#E9E6DF'], 'snow-white':['Snow White','#F6F6F4'], 'beige':['Beige','#CBB9A0'],
+  'black-metallic':['Black Metalic','#1B1B1D'], 'carbon':['Carbon','#242424'], 'anthracite':['Anthracite','#3A3B3D'],
+  'concrete':['Concrete','#8E9294'], 'urban-grey':['Urban Grey','#6E7276'], 'montane':['Montane','#4A3528'],
+  'gold':['Gold','#C9A45C'], 'copper':['Copper','#B87455'], 'sat':['SAT','#B9BBBD']
+};
+const CATALOG = {
+  sink: [{ series:'COMFORT', models:[{ id:'73u', name:'COMFORT 73U', layer:'sink-73u-',
+           colors:['arctic','snow-white','beige','carbon','black-metallic','concrete','urban-grey','montane'] }]}],
+  faucet: [{ series:'Handy', models:[{ id:'handy-p', name:'Handy-P', layer:'faucet-handy-',
+           colors:['carbon','anthracite','black-metallic','sat','gold','copper','arctic','snow-white','beige','concrete','urban-grey','montane'] }]}],
+  dispenser: [{ id:'disp', name:'Дозатор встраиваемый', layer:'dispenser-',
+           colors:['carbon','anthracite','black-metallic','sat','gold','copper','arctic','snow-white','beige','concrete','urban-grey','montane'] }],
+  rollmat: [{ id:'roll', name:'Ролл-мат', layer:'rollmat-', colors:['sat','anthracite','gold','copper'] }],
+  overflow: [{ id:'ovf', name:'Перелив GRANDEX AQUA', layer:'overflow-', colors:['sat','anthracite','gold','copper'] }]
+};
+const DEFAULT = { brand:'avarus', decor:'avarus-R444', sinkColor:'carbon', faucet:'handy-p', faucetColor:'carbon',
+  dispenser:'disp', dispenserColor:'carbon', rollmat:'roll', rollmatColor:'sat', overflow:'ovf', overflowColor:'sat' };
+
+const $ = id => document.getElementById(id);
+const S = {};
+const opt = (v, t, sel) => `<option value="${v}"${sel?' selected':''}>${t}</option>`;
+const swatch = (el, key) => { el.style.background = COLORS[key] ? COLORS[key][1] : 'transparent'; el.style.backgroundImage=''; };
+
+/* ---------- изображения ---------- */
+const IMG = {};
+function loadImg(src){
+  if (IMG[src]) return IMG[src];
+  IMG[src] = new Promise((res, rej) => { const i = new Image(); i.onload = () => res(i); i.onerror = () => rej(src); i.src = src; });
+  return IMG[src];
+}
+const layer = n => loadImg('l/' + n + '.webp');
+const TIDX = {}; 
+const tsrc = id => 't/' + TIDX[id] + '.jpg';
+const tex = id => loadImg(tsrc(id));
+
+/* ---------- заполнение фильтров ---------- */
+function fillBrands(){
+  $('top-brand').innerHTML = DATA.brands.map(b => opt(b.key, b.name, b.key===S.brand)).join('');
+}
+function fillDecors(){
+  const list = DATA.decors.filter(d => d.b === S.brand);
+  const colls = [...new Set(list.map(d => d.coll))];
+  if (!list.some(d => d.id === S.decor)) S.decor = list[0].id;
+  $('top-decor').innerHTML = colls.map(c => `<optgroup label="${c}">` +
+     list.filter(d => d.coll===c).map(d => opt(d.id, `${d.code} · ${d.name}`, d.id===S.decor)).join('') + '</optgroup>').join('');
+  $('sw-top').style.background = `url(${tsrc(S.decor)}) center/cover`;
+}
+function colorOpts(colors, cur){ return colors.map(c => opt(c, COLORS[c][0], c===cur)).join(''); }
+function fillSink(){
+  $('sink-series').innerHTML = CATALOG.sink.map(s => opt(s.series, s.series, true)).join('');
+  const m = CATALOG.sink[0].models;
+  $('sink-model').innerHTML = m.map(x => opt(x.id, x.name, true)).join('');
+  $('sink-color').innerHTML = colorOpts(m[0].colors, S.sinkColor); swatch($('sw-sink'), S.sinkColor);
+}
+function fillFaucet(){
+  $('faucet-series').innerHTML = opt('', 'Без смесителя', !S.faucet) + CATALOG.faucet.map(s => opt(s.series, s.series, !!S.faucet)).join('');
+  const on = !!S.faucet;
+  $('r-faucet-model').classList.toggle('hide', !on); $('r-faucet-color').classList.toggle('hide', !on);
+  $('g-faucet').classList.toggle('off', !on);
+  if (!on) return;
+  const m = CATALOG.faucet[0].models;
+  $('faucet-model').innerHTML = m.map(x => opt(x.id, x.name, x.id===S.faucet)).join('');
+  $('faucet-color').innerHTML = colorOpts(m[0].colors, S.faucetColor); swatch($('sw-faucet'), S.faucetColor);
+}
+function fillAcc(type, noneLabel){
+  const key = type, list = CATALOG[type];
+  $(type+'-model').innerHTML = opt('', noneLabel, !S[key]) + list.map(x => opt(x.id, x.name, x.id===S[key])).join('');
+  const on = !!S[key];
+  $('r-'+type+'-color').classList.toggle('hide', !on); $('g-'+type).classList.toggle('off', !on);
+  if (!on) return;
+  const m = list.find(x => x.id===S[key]);
+  if (!m.colors.includes(S[type+'Color'])) S[type+'Color'] = m.colors[0];
+  $(type+'-color').innerHTML = colorOpts(m.colors, S[type+'Color']); swatch($('sw-'+type), S[type+'Color']);
+}
+function fillAll(){ fillBrands(); fillDecors(); fillSink(); fillFaucet();
+  fillAcc('dispenser','Без дозатора'); fillAcc('rollmat','Без ролл-мата'); fillAcc('overflow','Без перелива'); }
+
+/* ---------- рендер сцены ---------- */
+const cv = $('cv'), ctx = cv.getContext('2d');
+const W = CFG.W, H = CFG.H, G = CFG.geo;
+const K = 3.34 * CFG.bevel.F;      // px на мм у переднего края
+const MM = 1.71;                   // мм на тексель текстуры декора
+const C = 1407;                    // глубина перспективы, мм
+const off = document.createElement('canvas'); off.width = W; off.height = H; const octx = off.getContext('2d');
+
+function drawCountertop(t){
+  const tw = t.naturalWidth, th = t.naturalHeight, cu = tw/2;
+  ctx.imageSmoothingQuality = 'high';
+  // фартук: фронтальная плоскость у стены, зеркальная часть текстуры
+  const sb = (G.yWall - G.vpY) / (G.yFront - G.vpY);
+  const ppm = K * sb;
+  const u0 = cu + (0 - G.vpX) / (ppm * MM), u1 = cu + (W - G.vpX) / (ppm * MM);
+  const vh = G.yWall / (ppm * MM);
+  ctx.save(); ctx.translate(W, 0); ctx.scale(-1, 1);
+  ctx.drawImage(t, tw - u1, 0, u1 - u0, Math.min(vh, th), 0, 0, W, G.yWall);
+  ctx.restore();
+  // столешница: каждая строка экрана = одна строка глубины
+  const y0 = Math.floor(G.yWall), y1 = Math.ceil(G.yFront);
+  for (let y = y0; y < y1; y++){
+    const s = (y + 0.5 - G.vpY) / (G.yFront - G.vpY);
+    const D = C * (1/s - 1);
+    const v = th - 1 - D / MM;
+    const ds = 1 / (G.yFront - G.vpY);
+    const dv = C * ds / (s*s) / MM;
+    const k = K * s * MM;
+    const a = cu + (0 - G.vpX) / k, b = cu + (W - G.vpX) / k;
+    ctx.drawImage(t, a, Math.max(0, v - dv/2), b - a, Math.max(dv, 0.6), 0, y, W, 1.02);
+  }
+  // торец
+  const a = cu + (0 - G.vpX) / (K*MM), b = cu + (W - G.vpX) / (K*MM);
+  const eh = (G.yEdge - G.yFront) / (K*MM);
+  ctx.drawImage(t, a, th - eh - 2, b - a, eh, 0, G.yFront, W, G.yEdge - G.yFront);
+}
+
+function shade(){
+  ctx.save();
+  // фартук: чуть темнее к столешнице
+  let g = ctx.createLinearGradient(0, 0, 0, G.yWall);
+  g.addColorStop(0, 'rgba(255,255,255,0.04)'); g.addColorStop(1, 'rgba(0,0,0,0.10)');
+  ctx.fillStyle = g; ctx.fillRect(0, 0, W, G.yWall);
+  // стык стены и столешницы
+  ctx.fillStyle = 'rgba(0,0,0,0.35)'; ctx.fillRect(0, G.yWall - 1, W, 2);
+  g = ctx.createLinearGradient(0, G.yWall, 0, G.yWall + 34);
+  g.addColorStop(0, 'rgba(0,0,0,0.16)'); g.addColorStop(1, 'rgba(0,0,0,0)');
+  ctx.fillStyle = g; ctx.fillRect(0, G.yWall, W, 34);
+  // столешница: к стене чуть темнее
+  g = ctx.createLinearGradient(0, G.yWall, 0, G.yFront);
+  g.addColorStop(0, 'rgba(0,0,0,0.07)'); g.addColorStop(1, 'rgba(255,255,255,0.03)');
+  ctx.fillStyle = g; ctx.fillRect(0, G.yWall, W, G.yFront - G.yWall);
+  // скруглённая передняя кромка
+  g = ctx.createLinearGradient(0, G.yFront - 10, 0, G.yFront + 2);
+  g.addColorStop(0, 'rgba(255,255,255,0)'); g.addColorStop(.7, 'rgba(255,255,255,0.28)'); g.addColorStop(1, 'rgba(255,255,255,0.05)');
+  ctx.fillStyle = g; ctx.fillRect(0, G.yFront - 10, W, 12);
+  // торец
+  g = ctx.createLinearGradient(0, G.yFront, 0, G.yEdge);
+  g.addColorStop(0, 'rgba(0,0,0,0.06)'); g.addColorStop(1, 'rgba(0,0,0,0.22)');
+  ctx.fillStyle = g; ctx.fillRect(0, G.yFront, W, G.yEdge - G.yFront);
+  ctx.restore();
+}
+
+function bevelPath(c){
+  const B = CFG.bevel, r = 16;
+  const L = y => B.lk * y + B.lb - B.side, R = y => B.rk * y + B.rb + B.side;
+  const t = B.top, bt = B.bottom;
+  c.beginPath();
+  c.moveTo(L(t) + r, t); c.lineTo(R(t) - r, t);
+  c.quadraticCurveTo(R(t), t, R(t + r), t + r);
+  c.lineTo(R(bt), bt); c.lineTo(L(bt), bt); c.lineTo(L(t + r), t + r);
+  c.quadraticCurveTo(L(t), t, L(t) + r, t);
+  c.closePath();
+}
+function innerPath(c){
+  c.beginPath(); CFG.inner.forEach((p, i) => i ? c.lineTo(p[0], p[1]) : c.moveTo(p[0], p[1])); c.closePath();
+}
+function drawBevel(){
+  ctx.save();
+  bevelPath(ctx); ctx.fillStyle = 'rgba(30,25,20,0.16)'; ctx.fill();
+  ctx.clip();
+  const B = CFG.bevel;
+  const g = ctx.createLinearGradient(0, B.top, 0, B.inTop);
+  g.addColorStop(0, 'rgba(255,255,255,0.22)'); g.addColorStop(1, 'rgba(255,255,255,0.02)');
+  ctx.fillStyle = g; ctx.fillRect(0, B.top, W, B.inTop - B.top);
+  ctx.restore();
+  ctx.save(); bevelPath(ctx); ctx.strokeStyle = 'rgba(255,255,255,0.45)'; ctx.lineWidth = 1.6; ctx.stroke(); ctx.restore();
+}
+
+function contactShadow(x, y, rx, ry, a){
+  ctx.save(); ctx.translate(x, y); ctx.scale(1, ry/rx);
+  const g = ctx.createRadialGradient(0, 0, 0, 0, 0, rx);
+  g.addColorStop(0, `rgba(0,0,0,${a})`); g.addColorStop(.55, `rgba(0,0,0,${a*0.45})`); g.addColorStop(1, 'rgba(0,0,0,0)');
+  ctx.fillStyle = g; ctx.beginPath(); ctx.arc(0, 0, rx, 0, Math.PI*2); ctx.fill(); ctx.restore();
+}
+
+let renderId = 0;
+async function render(){
+  const id = ++renderId;
+  const L = CFG.layers;
+  const loadingTimer = setTimeout(() => $('loading').classList.add('on'), 150);
+  const jobs = {
+    t: tex(S.decor),
+    sink: layer('sink-73u-' + S.sinkColor),
+    faucet: S.faucet ? layer('faucet-handy-' + S.faucetColor) : null,
+    dispenser: S.dispenser ? layer('dispenser-' + S.dispenserColor) : null,
+    rollmat: S.rollmat ? layer('rollmat-' + S.rollmatColor) : null,
+    overflow: S.overflow ? layer('overflow-' + S.overflowColor) : null,
+    cab: loadImg('l/cabinets.jpg')
+  };
+  const keys = Object.keys(jobs), vals = await Promise.all(keys.map(k => jobs[k]).map(p => p ? p.catch(() => null) : null));
+  clearTimeout(loadingTimer); $('loading').classList.remove('on');
+  if (id !== renderId) return;
+  const im = Object.fromEntries(keys.map((k, i) => [k, vals[i]]));
+
+  ctx.clearRect(0, 0, W, H);
+  if (im.t) drawCountertop(im.t);
+  shade();
+  if (im.cab) ctx.drawImage(im.cab, 0, G.yEdge, W, H - G.yEdge);
+  drawBevel();
+
+  // мойка + ролл-мат + перелив, обрезаны по проёму столешницы
+  octx.clearRect(0, 0, W, H);
+  octx.globalCompositeOperation = 'source-over';
+  octx.drawImage(im.sink, L.sink.x, L.sink.y);
+  if (im.overflow) octx.drawImage(im.overflow, L.overflow.x, L.overflow.y);
+  if (im.rollmat){ octx.globalCompositeOperation = 'source-atop'; octx.drawImage(im.rollmat, L.rollmat.x, L.rollmat.y); }
+  octx.globalCompositeOperation = 'source-atop';
+  const B = CFG.bevel;
+  const g = octx.createLinearGradient(0, B.inTop, 0, B.inTop + 42);
+  g.addColorStop(0, 'rgba(0,0,0,0.38)'); g.addColorStop(1, 'rgba(0,0,0,0)');
+  octx.fillStyle = g; octx.fillRect(0, B.inTop - 10, W, 60);
+  octx.globalCompositeOperation = 'source-over';
+  ctx.save(); innerPath(ctx); ctx.clip(); ctx.drawImage(off, 0, 0); ctx.restore();
+
+  const sh = CFG.shadow;
+  if (im.faucet){ contactShadow(sh.faucet[0], sh.faucet[1], sh.faucet[2]*1.25, sh.faucet[3]*1.6, .30);
+    const p = L.faucet[S.faucetColor]; ctx.drawImage(im.faucet, p.x, p.y); }
+  if (im.dispenser){ contactShadow(sh.dispenser[0], sh.dispenser[1], sh.dispenser[2]*1.3, sh.dispenser[3]*1.7, .28);
+    const p = L.dispenser[S.dispenserColor]; ctx.drawImage(im.dispenser, p.x, p.y); }
+  renderSet();
+}
+
+/* ---------- состав комплекта ---------- */
+function renderSet(){
+  const d = DATA.decors.find(x => x.id === S.decor), b = DATA.brands.find(x => x.key === S.brand);
+  const items = [
+    [`url(${tsrc(d.id)}) center/cover`, 'Столешница', `${b.name} ${d.code} «${d.name}»`],
+    [COLORS[S.sinkColor][1], 'Мойка', `GRANDEX AQUA COMFORT 73U ${COLORS[S.sinkColor][0]}`]
+  ];
+  if (S.faucet) items.push([COLORS[S.faucetColor][1], 'Смеситель', `GRANDEX AQUA Handy-P ${COLORS[S.faucetColor][0]}`]);
+  if (S.dispenser) items.push([COLORS[S.dispenserColor][1], 'Дозатор', `Дозатор встраиваемый ${COLORS[S.dispenserColor][0]}`]);
+  if (S.rollmat) items.push([COLORS[S.rollmatColor][1], 'Ролл-мат', `Ролл-мат ${COLORS[S.rollmatColor][0]}`]);
+  if (S.overflow) items.push([COLORS[S.overflowColor][1], 'Перелив', `Перелив GRANDEX AQUA ${COLORS[S.overflowColor][0]}`]);
+  $('set').innerHTML = items.map(([sw, k, v]) => `<li><i style="background:${sw}"></i><div><span>${k}</span><b>${v}</b></div></li>`).join('');
+}
+
+/* ---------- события ---------- */
+function on(id, fn){ $(id).addEventListener('change', e => { fn(e.target.value); render(); }); }
+on('top-brand', v => { S.brand = v; fillDecors(); });
+on('top-decor', v => { S.decor = v; $('sw-top').style.background = `url(${tsrc(v)}) center/cover`; });
+on('sink-color', v => { S.sinkColor = v; swatch($('sw-sink'), v); });
+on('faucet-series', v => { S.faucet = v ? CATALOG.faucet[0].models[0].id : ''; fillFaucet(); });
+on('faucet-model', v => { S.faucet = v; });
+on('faucet-color', v => { S.faucetColor = v; swatch($('sw-faucet'), v); });
+['dispenser','rollmat','overflow'].forEach(t => {
+  const none = {dispenser:'Без дозатора', rollmat:'Без ролл-мата', overflow:'Без перелива'}[t];
+  on(t+'-model', v => { S[t] = v; fillAcc(t, none); });
+  on(t+'-color', v => { S[t+'Color'] = v; swatch($('sw-'+t), v); });
+});
+$('match').addEventListener('click', () => {
+  const c = S.sinkColor;
+  // металлические аксессуары подбираем к тёмным/светлым мойкам по смыслу
+  const metal = ['carbon','black-metallic','montane','urban-grey'].includes(c) ? 'anthracite' : 'sat';
+  if (S.faucet) S.faucetColor = CATALOG.faucet[0].models[0].colors.includes(c) ? c : metal;
+  if (S.dispenser) S.dispenserColor = CATALOG.dispenser[0].colors.includes(c) ? c : metal;
+  if (S.rollmat) S.rollmatColor = metal;
+  if (S.overflow) S.overflowColor = metal;
+  fillAll(); render();
+});
+$('reset').addEventListener('click', () => { Object.assign(S, DEFAULT); fillAll(); render(); });
+$('zoom').addEventListener('click', () => { $('lb-img').src = cv.toDataURL('image/jpeg', .92); $('lb').classList.add('on'); });
+$('lb-x').addEventListener('click', () => $('lb').classList.remove('on'));
+$('lb').addEventListener('click', e => { if (e.target.id === 'lb') $('lb').classList.remove('on'); });
+document.addEventListener('keydown', e => { if (e.key === 'Escape') $('lb').classList.remove('on'); });
+
+DATA.decors.forEach(d => TIDX[d.id] = d.n);
+Object.assign(S, DEFAULT);
+fillAll(); render();
+// фоновая подгрузка слоёв, чтобы переключение цветов было мгновенным
+setTimeout(() => {
+  CATALOG.sink[0].models[0].colors.forEach(c => layer('sink-73u-' + c));
+  CATALOG.faucet[0].models[0].colors.forEach(c => layer('faucet-handy-' + c));
+  CATALOG.dispenser[0].colors.forEach(c => layer('dispenser-' + c));
+  ['sat','anthracite','gold','copper'].forEach(c => { layer('rollmat-' + c); layer('overflow-' + c); });
+}, 600);
+</script>
+</body>
+</html>
