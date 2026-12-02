@@ -236,11 +236,11 @@ const SINKS = [
   { series:'COMFORT', models:[{ id:'comfort-73', name:'COMFORT 73U',
       colors:['carbon','black-metallic','arctic','beige','concrete','urban-grey','montane'],
       rollmat:'Ролл-мат большой', rollmatOver:false,
-      hs:{ sink:[1450,1010], rollmat:[650,1035], drain:[1006,1160] } }]},
+      hs:{ sink:[1335,935], rollmat:[650,1035], drain:[1098,1192] } }]},
   { series:'OPTIMA', models:[{ id:'optima-54', name:'OPTIMA 54',
       colors:['sat','anthracite','gold','copper'],
       rollmat:'Ролл-мат', rollmatOver:true,
-      hs:{ sink:[1330,1010], rollmat:[708,1040], drain:[1008,1160] } }]}
+      hs:{ sink:[1250,935], rollmat:[708,1040], drain:[1100,1192] } }]}
 ];
 const FAUCETS = [{ series:'HANDY', models:[
   { id:'handy', name:'HANDY', colors:PAL11 },
@@ -468,11 +468,11 @@ function renderSet(){
 // Положение точек — в пикселях сцены 2000×1500. Для мойки, ролл-мата и слива точки берутся из SINKS (hs).
 const HS = {
   top:      { x: 170,  y: 1120, label: 'Столешница' },
-  sink:     { x: 1450, y: 1010, label: 'Мойка' },
-  faucet:   { x: 1002, y: 470,  label: 'Смеситель' },
-  dispenser:{ x: 1290, y: 668,  label: 'Дозатор' },
+  sink:     { x: 1335, y: 935,  label: 'Мойка' },
+  faucet:   { x: 999,  y: 668,  label: 'Смеситель' },
+  dispenser:{ x: 1244, y: 714,  label: 'Дозатор' },
   rollmat:  { x: 650,  y: 1035, label: 'Ролл-мат' },
-  drain:    { x: 1006, y: 1160, label: 'Слив-перелив' }
+  drain:    { x: 1098, y: 1192, label: 'Слив-перелив' }
 };
 const PLUS = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>';
 const mobile = window.matchMedia('(max-width:960px)');
@@ -634,9 +634,10 @@ $('top-decor').addEventListener('click', e => {
   $('top-decor').querySelectorAll('.dopt').forEach(x => x.setAttribute('aria-selected', x === b));
   render();
 });
-on('sink-series', v => { S.sink = SINKS.find(s => s.series === v).models[0].id; fillSink(); fillAcc('rollmat'); preload(); });
-on('sink-model', v => { S.sink = v; fillSink(); fillAcc('rollmat'); preload(); });
-on('sink-color', v => { S.sinkColor = v; swatch($('sw-sink'), v); });
+// при смене мойки или её цвета аксессуары сразу подбираются в цвет; потом их можно поменять вручную
+on('sink-series', v => { S.sink = SINKS.find(s => s.series === v).models[0].id; fillSink(); matchAccessories(); fillAll(); preload(); });
+on('sink-model', v => { S.sink = v; fillSink(); matchAccessories(); fillAll(); preload(); });
+on('sink-color', v => { S.sinkColor = v; matchAccessories(); fillAll(); });
 on('faucet-series', v => { S.faucet = v ? FAUCETS.find(s => s.series === v).models[0].id : ''; fillFaucet(); });
 on('faucet-model', v => { S.faucet = v; fillFaucet(); });
 on('faucet-color', v => { S.faucetColor = v; swatch($('sw-faucet'), v); });
@@ -644,7 +645,7 @@ on('faucet-color', v => { S.faucetColor = v; swatch($('sw-faucet'), v); });
   on(t+'-model', v => { S[t] = v; fillAcc(t); });
   on(t+'-color', v => { S[t+'Color'] = v; swatch($('sw-'+t), v); });
 });
-$('match').addEventListener('click', () => {
+function matchAccessories(){
   const c = S.sinkColor;
   // металлические аксессуары: у стальных моек — тот же металл, у тёмных — Anthracite, у светлых — SAT
   const metal = METAL.includes(c) ? c : (['carbon','black-metallic','montane','urban-grey'].includes(c) ? 'anthracite' : 'sat');
@@ -653,8 +654,8 @@ $('match').addEventListener('click', () => {
   if (S.dispenser) S.dispenserColor = ACC.dispenser[0].colors.includes(c) ? c : metal;
   if (S.rollmat) S.rollmatColor = metal;
   if (S.drain) S.drainColor = metal;
-  fillAll(); render();
-});
+}
+$('match').addEventListener('click', () => { matchAccessories(); fillAll(); render(); });
 $('reset').addEventListener('click', () => { Object.assign(S, DEFAULT); fillAll(); render(); });
 $('zoom').addEventListener('click', () => { $('lb-img').src = cv.toDataURL('image/jpeg', .92); $('lb').classList.add('on'); });
 $('lb-x').addEventListener('click', () => $('lb').classList.remove('on'));
