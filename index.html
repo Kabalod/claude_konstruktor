@@ -98,6 +98,10 @@ canvas{display:block;width:100%;height:auto;aspect-ratio:4/3}
 .dopt span{display:block;font-size:11.5px;color:var(--ink-3);line-height:1.3}
 .dgrp{font-size:10.5px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--ink-3);padding:8px 8px 4px}
 .dempty{font-size:13px;color:var(--ink-3);padding:10px}
+.set li a{display:flex;align-items:center;gap:10px;flex:1;color:inherit;text-decoration:none;border-radius:8px;margin:-4px -6px;padding:4px 6px}
+.set li a:hover{background:#F4F5F6}.set li a:hover b{color:var(--accent-2);text-decoration:underline}
+.set li em{display:block;font-style:normal;font-size:12px;color:var(--ink-2);margin-top:1px}
+.set li .go{flex:none;margin-left:auto;color:var(--ink-3)}
 .set li i.th{background-color:#ddd;background-image:url(t/thumbs.webp);background-size:520px auto;border-radius:50%}
 .quick{position:relative}
 .share-wrap{position:relative}
@@ -456,18 +460,29 @@ async function render(){
 }
 
 /* ---------- состав комплекта ---------- */
+// карточки товаров: название, артикул и ссылка берутся из CATALOG.products (заполняются в admin.html);
+// ключ — как имя слоя: sink_<мойка>_<цвет>, faucet_<модель>_<цвет>, dispenser_…, rollmat_<мойка>_<цвет>, drain_<мойка>_<цвет>, decor_<декор>
+const PROD = CAT.products || {};
+const safeUrl = u => /^https?:\/\//i.test(u || '') ? u : '';
 function renderSet(){
   const d = DATA.decors.find(x => x.id === S.decor);
   const sm = sinkM(), fm = faucetM(), col = k => COLORS[k][0], sw = k => COLORS[k][1];
   const items = [
-    [`url(t/thumbs.webp) ${thumbPos(d.n, 26)}/520px auto`, 'Столешница', `${brandName(d.b)} ${d.code} «${d.name}»`],
-    [sw(S.sinkColor), 'Мойка', `GRANDEX AQUA ${sm.name} ${col(S.sinkColor)}`]
+    [`url(t/thumbs.webp) ${thumbPos(d.n, 26)}/520px auto`, 'Столешница', `${brandName(d.b)} ${d.code} «${d.name}»`, `decor_${d.id}`],
+    [sw(S.sinkColor), 'Мойка', `GRANDEX AQUA ${sm.name} ${col(S.sinkColor)}`, `sink_${sm.id}_${S.sinkColor}`]
   ];
-  if (fm) items.push([sw(S.faucetColor), 'Смеситель', `GRANDEX AQUA ${fm.name} ${col(S.faucetColor)}`]);
-  if (dispM()) items.push([sw(S.dispenserColor), 'Дозатор', `GRANDEX AQUA ${dispM().name} ${col(S.dispenserColor)}`]);
-  if (S.rollmat && acc('rollmat').length) items.push([sw(S.rollmatColor), 'Ролл-мат', `${sm.rollmat} для ${sm.name} ${col(S.rollmatColor)}`]);
-  if (S.drain && acc('drain').length) items.push([sw(S.drainColor), 'Слив-перелив', `Слив-перелив GRANDEX AQUA ${col(S.drainColor)}`]);
-  $('set').innerHTML = items.map(([s, k, v]) => `<li><i style="background:${s}"></i><div><span>${k}</span><b>${v}</b></div></li>`).join('');
+  if (fm) items.push([sw(S.faucetColor), 'Смеситель', `GRANDEX AQUA ${fm.name} ${col(S.faucetColor)}`, `faucet_${fm.id}_${S.faucetColor}`]);
+  if (dispM()) items.push([sw(S.dispenserColor), 'Дозатор', `GRANDEX AQUA ${dispM().name} ${col(S.dispenserColor)}`, `dispenser_${dispM().id}_${S.dispenserColor}`]);
+  if (S.rollmat && acc('rollmat').length) items.push([sw(S.rollmatColor), 'Ролл-мат', `${sm.rollmat} для ${sm.name} ${col(S.rollmatColor)}`, `rollmat_${sm.id}_${S.rollmatColor}`]);
+  if (S.drain && acc('drain').length) items.push([sw(S.drainColor), 'Слив-перелив', `Слив-перелив GRANDEX AQUA ${col(S.drainColor)}`, `drain_${sm.id}_${S.drainColor}`]);
+  const e = t => String(t).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+  $('set').innerHTML = items.map(([s, k, v, key]) => {
+    const p = PROD[key] || {}, url = safeUrl(p.url);
+    const body = `<i style="background:${s}"></i><div><span>${k}</span><b>${e(p.name || v)}</b>` +
+      (p.sku ? `<em>Арт. ${e(p.sku)}</em>` : '') + '</div>' +
+      (url ? '<svg class="go" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8 7h9v9"/></svg>' : '');
+    return url ? `<li><a href="${e(url)}" target="_blank" rel="noopener" title="Открыть страницу товара">${body}</a></li>` : `<li>${body}</li>`;
+  }).join('');
 }
 
 /* ---------- точки «+» на объектах ---------- */

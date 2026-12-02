@@ -64,6 +64,12 @@ input[type=color]{padding:0 2px;width:38px;height:30px}
 .note{font-size:12.5px;color:var(--ink-3)}
 .ok{color:var(--ok);font-weight:700}
 .hide{display:none!important}
+.ptbl td{padding:5px 6px}.ptbl input{width:100%}
+.ptbl td.k{min-width:170px;font-size:12.5px}.ptbl td.k .note{font-size:11px}
+.ptbl input.bad{border-color:var(--err);background:#FDECEA}
+.ptbl .dot{display:inline-block;width:14px;height:14px;border-radius:50%;border:1px solid #0002;vertical-align:-2px;margin-right:6px}
+.ptbl a.go{color:var(--ink-3);text-decoration:none;font-size:16px}
+.ptbl th{position:sticky;top:0;background:#fff;z-index:1}
 .prog{font-size:13px;color:var(--ink-2)}
 </style>
 </head>
@@ -115,6 +121,23 @@ input[type=color]{padding:0 2px;width:38px;height:30px}
         <div class="forms" id="forms"></div>
       </section>
 
+      <section class="card" id="prodbox">
+        <h2>Названия, артикулы и ссылки</h2>
+        <p class="note" style="margin:0 0 10px">Показываются в блоке «Ваш комплект»; по ссылке посетитель переходит на страницу товара. Пустое название — подставится автоматически. Можно вставить сразу столбец или несколько столбцов из Excel: встаньте в первую ячейку и нажмите Ctrl+V.</p>
+        <div class="bar" style="margin-bottom:8px">
+          <select id="ptype">
+            <option value="sink">Мойки</option><option value="faucet">Смесители</option><option value="dispenser">Дозаторы</option>
+            <option value="rollmat">Ролл-маты</option><option value="drain">Сливы-переливы</option><option value="decor">Столешницы</option>
+          </select>
+          <input id="pq" placeholder="Поиск по названию или коду" style="width:220px">
+          <span class="note" id="pstat"></span>
+        </div>
+        <div class="tblwrap" style="max-height:520px;overflow:auto"><table class="ptbl">
+          <thead><tr><th></th><th>Товар</th><th>Название на сайте</th><th>Артикул</th><th>Ссылка на товар</th><th></th></tr></thead>
+          <tbody id="prows"></tbody>
+        </table></div>
+      </section>
+
       <section class="card">
         <h2><span class="n">3</span>Скачать архив для хостинга</h2>
         <div class="bar">
@@ -143,6 +166,7 @@ input[type=color]{padding:0 2px;width:38px;height:30px}
 /* ===== состояние ===== */
 const W = 2000, H = 1500;
 const ORIG = window.CATALOG || { colors:{}, sinks:[], faucets:[], dispensers:[], layers:{} };
+ORIG.products = ORIG.products || {};
 const CAT = JSON.parse(JSON.stringify(ORIG));          // черновик каталога
 const ITEMS = [];                                      // загруженные файлы
 const NEWM = {};                                       // новые модели: 'sink:comfort-60' -> поля
@@ -488,6 +512,9 @@ function draft(forPreview){
     });
     c[list] = c[list].filter(m => !m._del);
   });
+  // карточки товаров, у которых больше нет слоя, не нужны
+  c.products = c.products || {};
+  Object.keys(c.products).forEach(k => { if (!k.startsWith('decor_') && !c.layers[k]) delete c.products[k]; });
   return c;
 }
 
@@ -517,8 +544,9 @@ function catalogText(c){
   const L = ['// Каталог товаров конструктора. Этот файл собирает страница admin.html — вручную править не обязательно.',
     '// colors — названия и цвета кружков (порядок = порядок на сайте); sinks/faucets/dispensers — модели;',
     '// layers — слои: имя -> [x, y, файл в папке l]. Цвета модели сайт берёт из слоёв: есть файл sink_<модель>_<цвет> — есть цвет.',
+    '// products — для блока «Ваш комплект»: ключ (как имя слоя или decor_<декор>) -> название, артикул, ссылка.',
     'window.CATALOG = {'];
-  const keys = ['colors','sinks','faucets','dispensers','layers'];
+  const keys = ['colors','sinks','faucets','dispensers','layers','products'];
   keys.forEach((k, i) => {
     const v = c[k], comma = i < keys.length - 1 ? ',' : '';
     if (Array.isArray(v)) L.push(`"${k}": [\n` + v.map(x => '  ' + JSON.stringify(x)).join(',\n') + `\n]${comma}`);
@@ -562,6 +590,89 @@ $('build').addEventListener('click', async () => {
   $('buildnote').innerHTML = `<span class="ok">Архив скачан: ${files.length - 1} слоёв + catalog.js.</span> Распакуйте в папку сайта с заменой.`;
 });
 
+
+/* ===== названия, артикулы, ссылки ===== */
+let DECORS = null, BRANDS = {};
+// список декоров берём из index.html (там он хранится вместе с текстурами)
+fetch('index.html?t=' + Date.now()).then(r => r.text()).then(t => {
+  const m = t.match(/const DATA = (\{.*?\});\n/);
+  if (m){ const D = JSON.parse(m[1]); DECORS = D.decors; D.brands.forEach(b => BRANDS[b.key] = b.name); renderProducts(); }
+}).catch(() => {});
+const KIND_TITLE = { sink:'Мойка', faucet:'Смеситель', dispenser:'Дозатор', rollmat:'Ролл-мат', drain:'Слив-перелив' };
+function productRows(type){
+  const c = draft(true);
+  if (type === 'decor'){
+    if (!DECORS) return null;
+    return DECORS.map(d => ({ key:`decor_${d.id}`, title:`${BRANDS[d.b] || d.b} ${d.code} «${d.name}»`, sub:d.coll, auto:`${BRANDS[d.b] || d.b} ${d.code} «${d.name}»`, dot:null }));
+  }
+  const listName = { sink:'sinks', faucet:'faucets', dispenser:'dispensers', rollmat:'sinks', drain:'sinks' }[type];
+  const rows = [];
+  c[listName].forEach(m => {
+    const pre = `${type}_${m.id}_`;
+    Object.keys(c.layers).filter(k => k.startsWith(pre) && !k.slice(pre.length).includes('_')).forEach(k => {
+      const col = k.slice(pre.length), cc = c.colors[col] || { name:col, hex:'#999' };
+      const auto = type === 'rollmat' ? `${m.rollmat || 'Ролл-мат'} для ${m.name} ${cc.name}` :
+                   type === 'drain' ? `Слив-перелив GRANDEX AQUA ${cc.name}` : `GRANDEX AQUA ${m.name} ${cc.name}`;
+      rows.push({ key:k, title: type === 'rollmat' || type === 'drain' ? `${m.name} · ${cc.name}` : `${m.name} ${cc.name}`, sub:k, auto, dot:cc.hex });
+    });
+  });
+  return rows;
+}
+function renderProducts(){
+  const type = $('ptype').value, q = $('pq').value.trim().toLowerCase();
+  let rows = productRows(type);
+  if (!rows){ $('prows').innerHTML = '<tr><td colspan="6" class="note">Список декоров загружается с сайта — откройте эту страницу с сайта, а не файлом.</td></tr>'; $('pstat').textContent = ''; return; }
+  const P = CAT.products;
+  const filled = rows.filter(r => P[r.key] && (P[r.key].sku || P[r.key].url)).length;
+  if (q) rows = rows.filter(r => (r.title + ' ' + r.sub + ' ' + JSON.stringify(P[r.key] || {})).toLowerCase().includes(q));
+  $('pstat').textContent = `заполнено ${filled} из ${productRows(type).length}`;
+  $('prows').innerHTML = rows.map(r => {
+    const p = P[r.key] || {}, badUrl = p.url && !/^https?:\/\//i.test(p.url);
+    return `<tr data-key="${esc(r.key)}">
+      <td style="width:22px">${r.dot ? `<span class="dot" style="background:${r.dot}"></span>` : ''}</td>
+      <td class="k"><b>${esc(r.title)}</b><div class="note mono" style="background:none;padding:0">${esc(r.sub)}</div></td>
+      <td><input data-f="name" value="${esc(p.name || '')}" placeholder="${esc(r.auto)}"></td>
+      <td style="width:120px"><input data-f="sku" value="${esc(p.sku || '')}" placeholder="артикул"></td>
+      <td style="min-width:200px"><input data-f="url" class="${badUrl ? 'bad' : ''}" value="${esc(p.url || '')}" placeholder="https://…" title="${badUrl ? 'Ссылка должна начинаться с https://' : ''}"></td>
+      <td style="width:24px">${p.url && !badUrl ? `<a class="go" href="${esc(p.url)}" target="_blank" rel="noopener" title="Проверить ссылку">↗</a>` : ''}</td></tr>`;
+  }).join('') || '<tr><td colspan="6" class="note">Ничего не найдено</td></tr>';
+}
+function setProduct(key, f, v){
+  const P = CAT.products, p = Object.assign({}, P[key]);
+  v = v.trim(); if (v) p[f] = v; else delete p[f];
+  if (Object.keys(p).length) P[key] = p; else delete P[key];
+}
+$('prows').addEventListener('change', e => {
+  const el = e.target, tr = el.closest('tr'); if (!tr || !el.dataset.f) return;
+  setProduct(tr.dataset.key, el.dataset.f, el.value);
+  updateProductRow(tr);
+  dirty = true; refreshBuild(); preview();
+});
+// обновить одну строку, не перерисовывая таблицу (иначе теряется курсор при переходе между полями)
+function updateProductRow(tr){
+  const p = CAT.products[tr.dataset.key] || {}, bad = !!p.url && !/^https?:\/\//i.test(p.url);
+  const u = tr.querySelector('input[data-f=url]'); u.classList.toggle('bad', bad); u.title = bad ? 'Ссылка должна начинаться с https://' : '';
+  tr.lastElementChild.innerHTML = p.url && !bad ? `<a class="go" href="${esc(p.url)}" target="_blank" rel="noopener" title="Проверить ссылку">↗</a>` : '';
+  const all = productRows($('ptype').value) || [];
+  $('pstat').textContent = `заполнено ${all.filter(r => CAT.products[r.key] && (CAT.products[r.key].sku || CAT.products[r.key].url)).length} из ${all.length}`;
+}
+// вставка из Excel: строки — вниз по таблице, столбцы (табуляция) — вправо: название → артикул → ссылка
+$('prows').addEventListener('paste', e => {
+  const el = e.target, tr = el.closest('tr'); if (!tr || !el.dataset.f) return;
+  const text = (e.clipboardData || window.clipboardData).getData('text');
+  if (!/[\t\n]/.test(text.trim())) return;
+  e.preventDefault();
+  const fields = ['name','sku','url'], f0 = fields.indexOf(el.dataset.f);
+  const trs = [...$('prows').querySelectorAll('tr[data-key]')], r0 = trs.indexOf(tr);
+  text.replace(/\r/g, '').replace(/\n$/, '').split('\n').forEach((line, i) => {
+    const row = trs[r0 + i]; if (!row) return;
+    line.split('\t').forEach((v, j) => { const f = fields[f0 + j]; if (f) setProduct(row.dataset.key, f, v); });
+  });
+  dirty = true; renderProducts(); refreshBuild(); preview();
+});
+$('ptype').addEventListener('change', renderProducts);
+$('pq').addEventListener('input', renderProducts);
+
 /* ===== общее обновление ===== */
 function refreshBuild(){
   const bad = ITEMS.filter(it => it.on && check(it).st === 'bad').length, good = ITEMS.filter(it => it.on && it.out && check(it).st !== 'bad').length;
@@ -569,7 +680,7 @@ function refreshBuild(){
   $('buildnote').textContent = bad ? `${bad} файл(ов) с ошибкой не попадут в архив — исправьте или уберите их.` : good ? `Готово к сборке: ${good} слоёв.` : dirty ? 'В архив попадут изменения каталога.' : 'Сначала загрузите файлы или измените каталог.';
 }
 const catalogChanged = () => JSON.stringify(draft(false)) !== JSON.stringify(ORIG);
-function refresh(){ collectNew(); renderRows(); renderForms(); renderCatalog(); refreshBuild(); }
+function refresh(){ collectNew(); renderRows(); renderForms(); renderCatalog(); renderProducts(); refreshBuild(); }
 
 /* ===== перетаскивание ===== */
 const drop = $('drop');
