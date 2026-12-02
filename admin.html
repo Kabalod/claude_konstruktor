@@ -472,7 +472,7 @@ function autoHs(id){
   const s = bboxOfModel('sink', id), r = bboxOfModel('rollmat', id), d = bboxOfModel('drain', id), hs = {};
   if (s) hs.sink = [Math.round(s.x + s.w * 0.75), Math.round(s.y + s.h * 0.38)];
   if (r) hs.rollmat = [Math.round(r.x + r.w / 2), Math.round(r.y + r.h / 2)];
-  if (d) hs.drain = [Math.round(d.x + 181), Math.round(d.y + d.h - 10)];
+  if (d) hs.drain = [Math.round(d.x + 90), Math.round(d.y + d.h - 150)];  // над сливным отверстием, на дне чаши
   return hs;
 }
 // ролл-мат поверх столешницы, если заметная его часть лежит на столешнице (а не в проёме)

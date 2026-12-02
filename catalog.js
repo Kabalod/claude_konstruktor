@@ -17,8 +17,8 @@ window.CATALOG = {
   "montane": {"name": "Montane", "hex": "#4A3528"}
 },
 "sinks": [
-  {"id": "comfort-73", "series": "COMFORT", "name": "COMFORT 73U", "rollmat": "Ролл-мат большой", "rollmatOver": false, "hs": {"sink": [1335, 935], "rollmat": [650, 1035], "drain": [1098, 1192]}},
-  {"id": "optima-54", "series": "OPTIMA", "name": "OPTIMA 54", "rollmat": "Ролл-мат", "rollmatOver": true, "hs": {"sink": [1250, 935], "rollmat": [708, 1040], "drain": [1100, 1192]}}
+  {"id": "comfort-73", "series": "COMFORT", "name": "COMFORT 73U", "rollmat": "Ролл-мат большой", "rollmatOver": false, "hs": {"sink": [1335, 935], "rollmat": [650, 1035], "drain": [1004, 1052]}},
+  {"id": "optima-54", "series": "OPTIMA", "name": "OPTIMA 54", "rollmat": "Ролл-мат", "rollmatOver": true, "hs": {"sink": [1250, 935], "rollmat": [708, 1040], "drain": [1006, 1048]}}
 ],
 "faucets": [
   {"id": "handy", "series": "HANDY", "name": "HANDY", "shadow": "handy"},

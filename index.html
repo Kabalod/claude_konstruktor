@@ -61,6 +61,8 @@ select:disabled{opacity:.45;cursor:default}
 .sel.sw i{position:absolute;left:11px;width:20px;height:20px;border-radius:50%;border:1px solid #0002;box-shadow:inset 0 0 0 2px #fff6;pointer-events:none;background-size:cover;background-position:center}
 .hide{display:none!important}
 .stage{display:flex;flex-direction:column;gap:14px;min-width:0}
+.stage > *{width:100%;max-width:max(520px, calc((100vh - 170px) * 4 / 3));margin:0 auto}
+@supports (height:100dvh){.stage > *{max-width:max(520px, calc((100dvh - 170px) * 4 / 3))}}
 .frame{position:relative;background:#DDD9D4;border-radius:18px;overflow:hidden;box-shadow:0 1px 0 #0000000a,0 18px 50px -20px #03182b55}
 canvas{display:block;width:100%;height:auto;aspect-ratio:4/3}
 .loading{position:absolute;right:14px;top:14px;background:#03182BCC;color:#fff;font-size:12px;font-weight:600;border-radius:99px;padding:6px 12px;opacity:0;transition:opacity .2s;pointer-events:none}
@@ -490,10 +492,10 @@ function renderSet(){
 const HS = {
   top:      { x: 170,  y: 1120, label: 'Столешница' },
   sink:     { x: 1335, y: 935,  label: 'Мойка' },
-  faucet:   { x: 999,  y: 668,  label: 'Смеситель' },
-  dispenser:{ x: 1244, y: 714,  label: 'Дозатор' },
+  faucet:   { x: 928,  y: 680,  label: 'Смеситель' },
+  dispenser:{ x: 1222, y: 718,  label: 'Дозатор' },
   rollmat:  { x: 650,  y: 1035, label: 'Ролл-мат' },
-  drain:    { x: 1098, y: 1192, label: 'Слив-перелив' }
+  drain:    { x: 1004, y: 1052, label: 'Слив-перелив' }
 };
 const PLUS = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>';
 const mobile = window.matchMedia('(max-width:960px)');
