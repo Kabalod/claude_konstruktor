@@ -188,11 +188,15 @@ const MODEL_LIST = { sink:'sinks', faucet:'faucets', dispenser:'dispensers', rol
 /* ===== распознавание имени файла ===== */
 function modelId(tokens){
   const parts = tokens.flatMap(x => x.split('-')).filter(Boolean);
-  const words = parts.filter(x => !/^\d+$/.test(x)), nums = parts.filter(x => /^\d+$/.test(x));
+  const isSize = x => /^\d+[a-z]?$/.test(x);   // 54, 51f, 60f
+  const words = parts.filter(x => !isSize(x)), nums = parts.filter(isSize);
   return words.concat(nums).join('-');
 }
-function parseName(fname){
-  const n = fname.replace(/\.[^.]+$/, '').toLowerCase().trim().replace(/\s+/g, '-').replace(/foucet/g, 'faucet').replace(/mixer/g, 'faucet');
+// типичные опечатки в именах файлов
+const fixTypos = s => s.replace(/fou?cet|focet|mixer/g, 'faucet').replace(/bacic/g, 'basic').replace(/conrete/g, 'concrete').replace(/metalic\b/g, 'metallic');
+const SERIES = ['comfort', 'optima', 'proline'];
+function parseName(fname, path){
+  const n = fixTypos(fname.replace(/\.[^.]+$/, '').toLowerCase().trim().replace(/\s+/g, '-'));
   if (/^(back|wall)([-_]|$)/.test(n)) return { kind:'wall' };
   if (/^(front|cabinet)/.test(n)) return { kind:'front' };
   const t = n.split('_').filter(Boolean);
@@ -201,13 +205,18 @@ function parseName(fname){
     const sub = rest.shift();
     return { kind: sub === 'dispenser' ? 'shadow-dispenser' : 'shadow-faucet', model: modelId(rest) };
   }
-  if (t[0] === 'mask') return { kind:'mask', model: modelId(t.slice(1)) };
+  // мойки и всё, что к ним относится: серия — из ближайшей папки, если она её называет (у PROLINE файлы бывают подписаны как OPTIMA)
+  const folders = (path || '').toLowerCase().split('/').slice(0, -1).reverse();
+  const serOf = toks => { for (const f of folders) for (const s of SERIES) if (f.includes(s)) return s; return SERIES.find(s => toks.includes(s)) || ''; };
+  const sizeOf = toks => { const f = folders[0] ? folders[0].split(/[-_\s]/).find(x => /^\d+[a-z]?$/.test(x)) : ''; return f || toks.flatMap(x => x.split('-')).find(x => /^\d+[a-z]?$/.test(x)) || ''; };
+  const sinkModel = toks => { const s = serOf(toks.flatMap(x => x.split('-'))), z = sizeOf(toks); return s && z ? `${s}-${z}` : modelId(toks); };
+  if (t[0] === 'mask') return { kind:'mask', model: sinkModel(t.slice(1)) };
   const k = { sink:'sink', faucet:'faucet', dispenser:'dispenser', rollmat:'rollmat', 'roll-mat':'rollmat', drain:'drain', overflow:'drain' }[t[0]];
   if (!k) return { kind:'' };
   const color = t.length > 2 ? t[t.length - 1] : '';
   let mid = t.slice(1, t.length > 2 ? -1 : undefined);
   if (k === 'rollmat') mid = mid.filter(x => !['big','small','large','mini'].includes(x));
-  return { kind:k, model: modelId(mid), color };
+  return { kind:k, model: ['sink','rollmat','drain'].includes(k) ? sinkModel(mid) : modelId(mid), color };
 }
 function layerName(it){
   const m = it.model, c = it.color;
@@ -295,7 +304,7 @@ async function addFiles(files){
   for (let i = 0; i < files.length; i++){
     const f = files[i];
     $('prog').textContent = `Обрабатываю ${i + 1} из ${files.length}: ${f.name}…`;
-    const p = parseName(f.name);
+    const p = parseName(f.name, f.webkitRelativePath || f.relPath || '');
     const it = { id:Math.random().toString(36).slice(2), file:f, fname:f.name, kind:p.kind || '', model:p.model || '', color:p.color || '', on:true };
     try {
       it.src = await loadFile(f);
@@ -384,7 +393,7 @@ function collectNew(){
   Object.entries(needM).forEach(([k, it]) => {
     if (NEWM[k]) return;
     const m = { kind:it.kind, id:it.model, name:pretty(it.model) };
-    if (it.kind === 'sink'){ m.series = it.model.split('-')[0].toUpperCase(); m.rollmat = 'Ролл-мат'; m.rollmatOver = null; }
+    if (it.kind === 'sink'){ m.series = it.model.split('-')[0].toUpperCase(); m.rollmat = 'Ролл-мат'; m.rollmatOver = null; m.sinkOver = null; }
     if (it.kind === 'faucet'){ m.series = it.model.split('-')[0].toUpperCase(); m.shadow = ''; }
     if (it.kind === 'dispenser') m.shadow = '';
     NEWM[k] = m;
@@ -407,6 +416,7 @@ function renderForms(){
       <label>Название <input data-k="name" value="${esc(m.name)}" style="width:150px"></label>`;
     if ('series' in m) f += `<label>Серия <input data-k="series" value="${esc(m.series)}" style="width:110px"></label>`;
     if (m.kind === 'sink') f += `<label>Ролл-мат <input data-k="rollmat" value="${esc(m.rollmat)}" style="width:140px"></label>
+      <label><input type="checkbox" data-k="sinkOver" ${(m.sinkOver == null ? sinkOver(m.id) : m.sinkOver) ? 'checked' : ''}> врезная (бортик на столешнице)</label>
       <label><input type="checkbox" data-k="rollmatOver" ${(m.rollmatOver == null ? rollOver(m.id) : m.rollmatOver) ? 'checked' : ''}> ролл-мат лежит поверх столешницы${m.rollmatOver == null ? ' <i>(определено по рендерам)</i>' : ''}</label>`;
     if ('shadow' in m){ const ch = shadowChoices(m.kind);
       f += `<label>Тень <select data-k="shadow"><option value="">${ch.includes(m.id) ? 'своя' : 'без тени'}</option>${ch.filter(x => x !== m.id).map(x => `<option value="${x}"${x===m.shadow?' selected':''}>как у ${x}</option>`).join('')}</select></label>`; }
@@ -488,6 +498,19 @@ function rollOver(id){
   let a = 0, b = 0; for (let i = 3; i < all.length; i += 16){ if (all[i] > 128) a++; if (on[i] > 128) b++; }
   return a > 0 && b / a > 0.1;
 }
+// врезная мойка: заметная часть мойки (бортик) лежит на столешнице, а не в проёме
+function sinkOver(id){
+  const s = ITEMS.find(x => x.on && x.kind === 'sink' && x.model === id && x.out);
+  const m = ITEMS.find(x => x.on && x.kind === 'mask' && x.model === id && x.out);
+  if (!s || !m) return false;
+  const c = canvasOf(W, H), x = c.getContext('2d', { willReadFrequently:true });
+  x.drawImage(s.out.canvas, s.out.x, s.out.y);
+  const all = x.getImageData(s.out.x, s.out.y, s.out.w, s.out.h).data;
+  x.globalCompositeOperation = 'destination-in'; x.drawImage(m.out.canvas, m.out.x, m.out.y);
+  const on = x.getImageData(s.out.x, s.out.y, s.out.w, s.out.h).data;
+  let a = 0, b = 0; for (let i = 3; i < all.length; i += 16){ if (all[i] > 128) a++; if (on[i] > 128) b++; }
+  return a > 0 && b / a > 0.15;
+}
 function draft(forPreview){
   const c = JSON.parse(JSON.stringify(CAT));
   const stamp = Date.now().toString(36);
@@ -496,7 +519,7 @@ function draft(forPreview){
     const list = MODEL_LIST[m.kind], e = { id:m.id };
     if ('series' in m) e.series = m.series || pretty(m.id);
     e.name = m.name || pretty(m.id);
-    if (m.kind === 'sink'){ e.rollmat = m.rollmat || 'Ролл-мат'; e.rollmatOver = m.rollmatOver == null ? rollOver(m.id) : !!m.rollmatOver; e.hs = autoHs(m.id); }
+    if (m.kind === 'sink'){ e.rollmat = m.rollmat || 'Ролл-мат'; e.rollmatOver = m.rollmatOver == null ? rollOver(m.id) : !!m.rollmatOver; e.sinkOver = m.sinkOver == null ? sinkOver(m.id) : !!m.sinkOver; e.hs = autoHs(m.id); }
     if ('shadow' in m) e.shadow = m.shadow || m.id;
     c[list].push(e);
   });
@@ -690,7 +713,7 @@ async function filesFromEntries(items){
   const out = [];
   async function walk(en){
     if (!en) return;
-    if (en.isFile) out.push(await new Promise(r => en.file(r)));
+    if (en.isFile){ const f = await new Promise(r => en.file(r)); f.relPath = (en.fullPath || '').replace(/^\//, ''); out.push(f); }
     else if (en.isDirectory){ const rd = en.createReader(); let batch;
       do { batch = await new Promise(r => rd.readEntries(r)); for (const x of batch) await walk(x); } while (batch.length); }
   }

@@ -442,9 +442,9 @@ async function render(){
   ctx.globalCompositeOperation = 'source-over';
   ctx.fillStyle = '#1c1c1c'; ctx.fillRect(0, 0, W, H);
   if (im.t) lit(drawWall, im.t, im.wall);
-  // мойка и всё, что внутри чаши, — под столешницей (проём вырезан в слое столешницы)
-  put(im.sink); put(im.drain);
-  if (!sm.rollmatOver) put(im.rollmat);
+  // подстольная мойка и всё, что внутри чаши, — под столешницей (проём вырезан в слое столешницы);
+  // врезная (sinkOver: бортик лежит на столешнице) — поверх столешницы
+  if (!sm.sinkOver){ put(im.sink); put(im.drain); if (!sm.rollmatOver) put(im.rollmat); }
   if (im.t) lit(drawTop, im.t, im.top);
   else {  // текстура не загрузилась — показываем, какого файла нет, вместо пустого чёрного фона
     ctx.fillStyle = '#3a3633'; ctx.fillRect(0, G.yWall, W, G.yEdge - G.yWall);
@@ -454,7 +454,8 @@ async function render(){
     ctx.font = '500 28px Manrope, sans-serif';
     ctx.fillText('Проверьте, что этот файл есть на сервере в папке t', W/2, 170);
   }
-  if (sm.rollmatOver) put(im.rollmat);
+  if (sm.sinkOver){ put(im.sink); put(im.drain); put(im.rollmat); }
+  else if (sm.rollmatOver) put(im.rollmat);
   put(im.fshadow); put(im.dshadow);
   put(im.faucet); put(im.dispenser);
   put(im.front);
@@ -509,7 +510,8 @@ Object.entries(HS).forEach(([k, h]) => {
   $('hs-layer').appendChild(b); HSB[k] = b;
 });
 function placeHs(){
-  const own = sinkM().hs || {};
+  // свои места точек: у мойки — для мойки, ролл-мата и слива; у смесителя — для смесителя
+  const own = Object.assign({}, sinkM().hs || {}, (faucetM() && faucetM().hs) ? { faucet: faucetM().hs } : {});
   Object.entries(HS).forEach(([k, h]) => {
     const [x, y] = own[k] || [h.x, h.y];
     HSB[k].style.left = (x / W * 100) + '%'; HSB[k].style.top = (y / H * 100) + '%';
