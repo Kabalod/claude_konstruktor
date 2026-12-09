@@ -347,9 +347,9 @@ const CAT = (() => {
   return window.CATALOG || { colors:{}, sinks:[], faucets:[], dispensers:[], layers:{} };
 })();
 const POS = CAT.layers;
-// расширенный срез камня у проёма (v=3): действует, даже если на сервере каталог из админки со старыми позициями
-const EDGE_V3 = {"edge_comfort-46": [587, 744, "edge_comfort-46.webp?v=3"], "edge_comfort-51f": [532, 744, "edge_comfort-51f.webp?v=2"], "edge_comfort-56": [478, 743, "edge_comfort-56.webp?v=3"], "edge_comfort-60f": [409, 743, "edge_comfort-60f.webp?v=2"], "edge_comfort-73": [318, 744, "edge_comfort-73.webp?v=3"], "edge_optima-44": [587, 744, "edge_optima-44.webp?v=3"], "edge_optima-49": [531, 741, "edge_optima-49.webp?v=3"], "edge_optima-54": [475, 741, "edge_optima-54.webp?v=3"], "edge_proline-44": [587, 744, "edge_proline-44.webp?v=3"], "edge_proline-49": [531, 741, "edge_proline-49.webp?v=3"], "edge_proline-54": [475, 741, "edge_proline-54.webp?v=3"], "edge_proline-74": [274, 743, "edge_proline-74.webp?v=3"]};
-Object.entries(EDGE_V3).forEach(([k, v]) => { if (!POS[k] || !/v=3/.test(POS[k][2] || '')) POS[k] = v; });
+// срез камня у проёма (v=4): действует, даже если на сервере каталог из админки со старыми позициями
+const EDGE_V3 = {"edge_comfort-46": [587, 744, "edge_comfort-46.webp?v=4"], "edge_comfort-51f": [532, 744, "edge_comfort-51f.webp?v=2"], "edge_comfort-56": [478, 743, "edge_comfort-56.webp?v=4"], "edge_comfort-60f": [409, 743, "edge_comfort-60f.webp?v=2"], "edge_comfort-73": [318, 744, "edge_comfort-73.webp?v=4"], "edge_optima-44": [587, 744, "edge_optima-44.webp?v=4"], "edge_optima-49": [531, 741, "edge_optima-49.webp?v=4"], "edge_optima-54": [475, 741, "edge_optima-54.webp?v=4"], "edge_proline-44": [587, 744, "edge_proline-44.webp?v=4"], "edge_proline-49": [531, 741, "edge_proline-49.webp?v=4"], "edge_proline-54": [475, 741, "edge_proline-54.webp?v=4"], "edge_proline-74": [274, 743, "edge_proline-74.webp?v=4"]};
+Object.entries(EDGE_V3).forEach(([k, v]) => { if (!POS[k] || !/v=4/.test(POS[k][2] || '')) POS[k] = v; });
 // цвета: из каталога; если у слоя цвет, которого нет в списке, — серый кружок с его кодом
 const COLORS = Object.fromEntries(Object.entries(CAT.colors).map(([k, c]) => [k, [c.name, c.hex]]));
 const ORDER = Object.keys(COLORS);
@@ -545,6 +545,24 @@ function lit(drawFn, t, shadeL){
   ctx.drawImage(off, 0, 0);
 }
 const put = L => { if (L) ctx.drawImage(L.img, L.x, L.y); };
+// грань среза у проёма: ровный цвет камня (без прожилок), освещение — из слоя edge_* (128 = как столешница)
+const BASE = new Map(), ecv = document.createElement('canvas'), ectx = ecv.getContext('2d');
+function baseColor(img){
+  if (BASE.has(img)) return BASE.get(img);
+  const c = document.createElement('canvas'); c.width = c.height = 8; const x = c.getContext('2d');
+  // средний цвет столешницы вокруг мойки (средняя полоса рендера)
+  x.drawImage(img, img.naturalWidth * .2, img.naturalHeight * .45, img.naturalWidth * .6, img.naturalHeight * .4, 0, 0, 8, 8);
+  const d = x.getImageData(0, 0, 8, 8).data; let r = 0, g = 0, b = 0;
+  for (let i = 0; i < d.length; i += 4){ r += d[i]; g += d[i + 1]; b += d[i + 2]; }
+  const col = `rgb(${r / 64 | 0},${g / 64 | 0},${b / 64 | 0})`; BASE.set(img, col); return col;
+}
+function bevel(img, edgeL){
+  const e = edgeL.img; ecv.width = e.naturalWidth; ecv.height = e.naturalHeight;
+  ectx.globalCompositeOperation = 'source-over'; ectx.fillStyle = baseColor(img); ectx.fillRect(0, 0, ecv.width, ecv.height);
+  ectx.globalCompositeOperation = 'hard-light'; ectx.drawImage(e, 0, 0);
+  ectx.globalCompositeOperation = 'destination-in'; ectx.drawImage(e, 0, 0);
+  return ecv;
+}
 // готовый рендер: свет уже в нём, берём только форму (стена или столешница с проёмом под мойку)
 function clipTo(img, shapeL, edgeL){
   octx.globalCompositeOperation = 'source-over';
@@ -552,7 +570,7 @@ function clipTo(img, shapeL, edgeL){
   octx.drawImage(img, 0, 0, W, img.naturalHeight * W / img.naturalWidth);
   if (shapeL){ octx.globalCompositeOperation = 'destination-in'; octx.drawImage(shapeL.img, shapeL.x, shapeL.y); }
   // срез камня у края проёма (в рендере столешница сплошная, без проёма)
-  if (edgeL){ octx.globalCompositeOperation = 'hard-light'; octx.drawImage(edgeL.img, edgeL.x, edgeL.y);
+  if (edgeL){ octx.globalCompositeOperation = 'source-over'; octx.drawImage(bevel(img, edgeL), edgeL.x, edgeL.y);
     if (shapeL){ octx.globalCompositeOperation = 'destination-in'; octx.drawImage(shapeL.img, shapeL.x, shapeL.y); } }
   octx.globalCompositeOperation = 'source-over';
   ctx.drawImage(off, 0, 0);
