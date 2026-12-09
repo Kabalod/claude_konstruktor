@@ -140,6 +140,7 @@ main.app{max-width:1480px;display:grid;grid-template-columns:380px minmax(0,1fr)
 .step.open .sb{display:block}
 .grp.in{border:0;padding:0;background:transparent;border-radius:0}
 .grp.in + .grp.in{border-top:1px dashed var(--line);margin-top:10px;padding-top:10px}
+.grp.in h3.ph,.grp.in h3 .x{display:none}
 .grp.in h3{font-size:12px;text-transform:uppercase;letter-spacing:.08em;color:var(--ink-3);margin:0 0 6px}
 .next{display:flex;justify-content:flex-end;margin-top:12px}
 .next .btn{padding:8px 16px}
@@ -165,6 +166,23 @@ main.app{max-width:1480px;display:grid;grid-template-columns:380px minmax(0,1fr)
 .legend b{width:100%;font-size:12px;text-transform:uppercase;letter-spacing:.08em;color:var(--ink-3)}
 .legend p{margin:4px 0 0;font-size:12px;line-height:1.5;color:var(--ink-3)}
 .hs.cur{box-shadow:0 0 0 3px var(--accent)}
+main.app.nopanel{max-width:1180px;grid-template-columns:minmax(0,1fr)}
+main.app.nopanel .panel{display:none}
+.app:not(.nopanel) .cwrap .hs{display:none}
+.app:not(.nopanel) #toggle-hs{display:none}
+#toggle-panel[aria-pressed="true"]{background:var(--navy);color:#fff;border-color:var(--navy)}
+.srecs{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.srec{display:flex;align-items:center;gap:8px;font:inherit;text-align:left;border:1px solid var(--line);background:#fff;border-radius:10px;padding:5px 6px;cursor:pointer;min-width:0}
+.srec:hover{border-color:var(--ink-3)}
+.srec[aria-pressed="true"]{border-color:var(--navy);box-shadow:inset 0 0 0 1px var(--navy)}
+.srec .th{width:30px;height:30px;border-radius:50%;flex:none;border:1px solid #0002}
+.srec b{display:block;font-size:12px;line-height:1.2;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.srec small{display:flex;align-items:center;gap:4px;font-size:11px;color:var(--ink-3);white-space:nowrap;overflow:hidden}
+.srec small i{flex:none;width:10px;height:10px;border-radius:50%;border:1px solid #0002}
+.srec span.t{min-width:0}
+.more{font:inherit;font-size:12px;font-weight:700;color:var(--accent);background:none;border:0;padding:6px 0 0;cursor:pointer}
+.pop .rate{margin-bottom:8px}
+.pop.wide .srecs,.pop .srecs{grid-template-columns:1fr 1fr}
 @media (max-width:960px){
   main{padding:14px}
   main.app{grid-template-columns:minmax(0,1fr)}
@@ -183,7 +201,7 @@ main.app{max-width:1480px;display:grid;grid-template-columns:380px minmax(0,1fr)
   <div class="badge">Демо-версия</div>
 </div></header>
 
-<main class="app">
+<main class="app nopanel">
   <aside class="panel" id="panel">
     <div class="modes" role="group" aria-label="С чего начать">
       <span>Начать с</span>
@@ -208,14 +226,12 @@ main.app{max-width:1480px;display:grid;grid-template-columns:380px minmax(0,1fr)
         <div class="row"><label for="top-brand">Бренд</label><div class="sel"><select id="top-brand"></select></div></div>
         <div class="row"><label id="top-decor-lab">Декор</label><div class="dlist" id="top-decor" role="listbox" aria-labelledby="top-decor-lab"></div></div>
       </section>
-          <div class="rate" id="rate-top"></div>
           <div class="next"><button type="button" class="btn pri nextbtn">Далее</button></div>
         </div>
       </section>
       <section class="step" id="st-sink" data-step="sink">
         <button type="button" class="sh" aria-expanded="false"><span class="num"></span><span class="tt">Мойка</span><span class="sum" id="sum-sink"></span><svg class="chev" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></button>
         <div class="sb">
-          <div class="rate" id="rate-sink"></div>
       <section class="grp in" id="g-sink" data-hs="sink">
         <div class="row"><label for="sink-series">Серия</label><div class="sel"><select id="sink-series"></select></div></div>
         <div class="row"><label for="sink-model">Модель</label><div class="sel"><select id="sink-model"></select></div></div>
@@ -285,6 +301,7 @@ main.app{max-width:1480px;display:grid;grid-template-columns:380px minmax(0,1fr)
     </div>
 
     <div class="quick">
+      <button class="btn" id="toggle-panel" aria-pressed="false">Пошаговый подбор</button>
       <button class="btn pri" id="match">Аксессуары в цвет мойки</button>
       <button class="btn" id="toggle-hs" aria-pressed="false">Скрыть плюсы</button>
       <button class="btn" id="download">Скачать фото</button>
@@ -312,7 +329,7 @@ main.app{max-width:1480px;display:grid;grid-template-columns:380px minmax(0,1fr)
       <h4>Ваш комплект</h4>
       <ul id="set"></ul>
     </div>
-    <p class="note">Сочетаемость мойки и камня — из рейтинга подбора GRANDEX. Столешница и мойки показаны в одной камере; плюсы на сцене открывают нужный шаг слева.</p>
+    <p class="note" id="note">Сочетаемость мойки и камня — из рейтинга подбора GRANDEX. Столешница и мойки показаны в одной камере; плюсы на сцене открывают нужный шаг слева.</p>
   </div>
 </main>
 
@@ -414,17 +431,17 @@ function fillBrands(){
 function fillDecors(){
   let list = DECORS.filter(d => byShade(d) && byBrand(d));
   // стиль: только декоры, к которым один из цветов стиля входит в тройку лучших
-  if (S.mode === 'style' && S.style){ list = list.filter(d => styleBest(d.id)); list.sort((a, b) => styleBest(a.id).r - styleBest(b.id).r); }
+  if (curMode() === 'style' && S.style){ list = list.filter(d => styleBest(d.id)); list.sort((a, b) => { const x = styleBest(a.id), y = styleBest(b.id); return (y.own ? 1 : 0) - (x.own ? 1 : 0) || x.r - y.r; }); }
   // от мойки: декоры по месту текущего цвета мойки
-  if (S.mode === 'sink' && RATING) list.sort((a, b) => (rankOf(a.id, S.sinkColor) || 99) - (rankOf(b.id, S.sinkColor) || 99));
+  if (curMode() === 'sink' && RATING) list.sort((a, b) => (rankOf(a.id, S.sinkColor) || 99) - (rankOf(b.id, S.sinkColor) || 99));
   // текущий декор не подходит под фильтр — берём первый подходящий
   if (list.length && !list.some(d => d.id === S.decor)) S.decor = list[0].id;
-  const groupOf = S.mode === 'sink' && RATING ? d => levelOf(rankOf(d.id, S.sinkColor)).name + ' с ' + COLORS[S.sinkColor][0]
-    : S.mode === 'style' && S.style ? () => 'Подходят стилю «' + S.style + '»'
+  const groupOf = curMode() === 'sink' && RATING ? d => levelOf(rankOf(d.id, S.sinkColor)).name + ' с ' + COLORS[S.sinkColor][0]
+    : curMode() === 'style' && S.style ? () => 'Подходят стилю «' + S.style + '»'
     : d => S.brand ? d.coll : `${brandName(d.b)} · ${d.coll}`;
   const groups = [...new Set(list.map(groupOf))];
   const badge = d => {
-    if (S.mode === 'style' && S.style){ const b = styleBest(d.id); return `<i class="rd" style="background:${COLORS[b.c][1]}" title="Мойка ${COLORS[b.c][0]}"></i>`; }
+    if (curMode() === 'style' && S.style){ const b = styleBest(d.id); return `<i class="rd" style="background:${COLORS[b.c][1]}" title="Мойка ${COLORS[b.c][0]}"></i>`; }
     const r = rankOf(d.id, S.sinkColor); return r ? `<i class="lv ${levelOf(r).key}" title="Место цвета ${COLORS[S.sinkColor][0]} для этого декора">№${r}</i>` : '';
   };
   $('top-decor').innerHTML = !list.length ? '<div class="dempty">Нет декоров с таким оттенком</div>' :
@@ -650,12 +667,18 @@ document.querySelectorAll('.pop').forEach(p => {
   p.addEventListener('click', e => e.stopPropagation());
 });
 function closePops(){
+  document.querySelectorAll('.pop.on').forEach(p => p.classList.remove('on'));
   Object.values(HSB).forEach(b => { b.classList.remove('open'); b.setAttribute('aria-expanded', 'false'); });
 }
-// плюс на сцене открывает нужный шаг в панели слева
+// плюс на сцене открывает плашку выбора (когда боковая панель выключена)
 function togglePop(k){
-  openStep(STEP_OF[k] || k, true);
-  closePops(); HSB[k].classList.add('open'); HSB[k].setAttribute('aria-expanded', 'true');
+  if (PANEL.on){ openStep(STEP_OF[k] || k, true); return; }
+  const pop = $('g-' + k), was = pop.classList.contains('on');
+  closePops();
+  if (was) return;
+  pop.classList.add('on'); HSB[k].classList.add('open'); HSB[k].setAttribute('aria-expanded', 'true');
+  placePop(k);
+  if (k === 'top') scrollDecor();
 }
 function placePop(k){
   const pop = $('g-' + k), b = HSB[k];
@@ -780,7 +803,7 @@ $('top-decor').addEventListener('click', e => {
   const b = e.target.closest('.dopt'); if (!b) return;
   S.decor = b.dataset.id;
   $('top-decor').querySelectorAll('.dopt').forEach(x => x.setAttribute('aria-selected', x === b));
-  if (S.mode === 'style' && S.style && styleBest(S.decor)){ applyColor(styleBest(S.decor).c); return; }
+  if (curMode() === 'style' && S.style && styleBest(S.decor)){ applyColor(styleBest(S.decor).c); return; }
   render();
 });
 // при смене мойки или её цвета аксессуары сразу подбираются в цвет; потом их можно поменять вручную
@@ -834,16 +857,51 @@ const SINK_INFO = Object.fromEntries((RATING ? RATING.sinks : []).map(x => [x.co
 const STYLES = [...new Set((RATING ? RATING.sinks : []).flatMap(x => x.styles))];
 const SINK_COLORS = [...new Set(allSinks().flatMap(m => m.colors))];          // цвета, в которых есть хоть одна мойка
 const styleColors = st => SINK_COLORS.filter(c => SINK_INFO[c] && (SINK_INFO[c].universal || SINK_INFO[c].styles.includes(st)));
-// лучший цвет мойки стиля для декора, если он в тройке лучших
+// лучший цвет мойки стиля для декора, если он в тройке лучших.
+// Сначала цвета, отмеченные для стиля; универсальный SAT — только если других нет.
 function styleBest(id){
-  let best = null;
-  styleColors(S.style).forEach(c => { const r = rankOf(id, c); if (r && r <= 3 && (!best || r < best.r)) best = { c, r }; });
-  return best;
+  const pick = cs => { let best = null; cs.forEach(c => { const r = rankOf(id, c); if (r && r <= 3 && (!best || r < best.r)) best = { c, r }; }); return best; };
+  const own = styleColors(S.style).filter(c => !SINK_INFO[c].universal);
+  const b = pick(own); if (b) return Object.assign(b, { own:true });
+  return pick(styleColors(S.style).filter(c => SINK_INFO[c].universal));
 }
 const topColors = (id, n) => SINK_COLORS.filter(c => rankOf(id, c)).sort((a, b) => rankOf(id, a) - rankOf(id, b)).slice(0, n);
 const MODES = { stone:['top','sink','faucet','acc'], sink:['sink','top','faucet','acc'], style:['style','top','sink','faucet','acc'] };
 const STEP_OF = { top:'top', sink:'sink', faucet:'faucet', dispenser:'acc', rollmat:'acc', drain:'acc' };
 const stepEl = k => $('st-' + k);
+const curMode = () => PANEL.on ? S.mode : 'stone';
+// Боковая панель включается кнопкой «Пошаговый подбор». Секции выбора одни и те же:
+// при включённой панели они стоят в шагах, при выключенной — переезжают на сцену плашками у плюсов.
+const PANEL = { on:false, home:{} };
+const GROUPS = ['top','sink','faucet','dispenser','rollmat','drain'];
+const LABEL = { top:'Столешница', sink:'Мойка', faucet:'Смеситель', dispenser:'Дозатор', rollmat:'Ролл-мат', drain:'Слив-перелив' };
+GROUPS.forEach(k => {
+  const g = $('g-' + k);
+  if (k === 'top' || k === 'sink'){ const r = document.createElement('div'); r.className = 'rate'; r.id = 'rate-' + k;
+    k === 'top' ? g.appendChild(r) : g.insertBefore(r, g.firstChild); }
+  let h = g.querySelector('h3');
+  if (!h){ h = document.createElement('h3'); h.className = 'ph'; h.textContent = LABEL[k]; g.insertBefore(h, g.firstChild); }
+  const x = document.createElement('button');
+  x.type = 'button'; x.className = 'x'; x.setAttribute('aria-label', 'Закрыть'); x.textContent = '×';
+  x.addEventListener('click', e => { e.stopPropagation(); closePops(); });
+  h.appendChild(x);
+  g.addEventListener('click', e => { if (g.classList.contains('pop')) e.stopPropagation(); });
+  PANEL.home[k] = { parent: g.parentNode, next: g.nextSibling };
+});
+function setPanel(on){
+  PANEL.on = !!on; closePops();
+  document.querySelector('main.app').classList.toggle('nopanel', !PANEL.on);
+  $('toggle-panel').setAttribute('aria-pressed', PANEL.on);
+  $('toggle-panel').textContent = PANEL.on ? 'Скрыть пошаговый подбор' : 'Пошаговый подбор';
+  GROUPS.forEach(k => {
+    const g = $('g-' + k), h = PANEL.home[k];
+    g.classList.remove('on');
+    if (PANEL.on){ g.classList.remove('pop', 'wide'); g.classList.add('in'); h.parent.insertBefore(g, h.next); }
+    else { g.classList.remove('in'); g.classList.add('pop'); if (k === 'top' || k === 'sink') g.classList.add('wide'); $('cwrap').appendChild(g); }
+  });
+  try { localStorage.setItem('gx-panel', PANEL.on ? '1' : '0'); } catch (e) {}
+}
+
 function setMode(m){
   S.mode = MODES[m] ? m : 'stone';
   document.querySelectorAll('.modes button').forEach(b => b.setAttribute('aria-pressed', b.dataset.mode === S.mode));
@@ -869,6 +927,17 @@ function applyColor(c){
   }
   S.sinkColor = c; matchAccessories(); fillAll(); render(); preload();
 }
+// лучшие камни к цвету мойки: сначала №1, учитывая выбранный оттенок и бренд
+const bestDecors = c => DECORS.filter(x => byShade(x) && byBrand(x) && rankOf(x.id, c) && rankOf(x.id, c) <= 3).sort((x, y) => rankOf(x.id, c) - rankOf(y.id, c));
+const MORE = {};
+function stoneList(list, key, info){
+  if (!list.length) return '<div class="ttl2">Нет подходящих камней с выбранным оттенком</div>';
+  const n = MORE[key] ? 40 : 6;
+  return '<div class="srecs">' + list.slice(0, n).map(x => { const i = info(x.id) || {};
+    return `<button type="button" class="srec" data-decor="${x.id}"${i.c ? ` data-color="${i.c}"` : ''} aria-pressed="${x.id === S.decor && (!i.c || i.c === S.sinkColor)}">` +
+      `<i class="th" style="background:${thumbBg(x, 30)}"></i><span class="t"><b>${x.name}</b><small>${i.c ? `<i style="background:${COLORS[i.c][1]}"></i>${COLORS[i.c][0]} · ` : ''}${x.code}${i.r ? ` · <span class="lv ${levelOf(i.r).key}" style="margin:0">№${i.r}</span>` : ''}</small></span></button>`; }).join('') + '</div>' +
+    (list.length > 6 ? `<button type="button" class="more" data-more="${key}">${MORE[key] ? 'Свернуть' : 'Показать ещё'}</button>` : '');
+}
 const recBtn = (c, note) => `<button type="button" class="rec" data-color="${c}" aria-pressed="${c === S.sinkColor}"><i style="background:${COLORS[c][1]}"></i>${COLORS[c][0]}${note ? ' <span class="lv ' + levelOf(note).key + '">№' + note + '</span>' : ''}</button>`;
 function wizSync(){
   const d = decorOf(S.decor), sm = sinkM(), fm = faucetM(), r = rankOf(d.id, S.sinkColor), lv = levelOf(r);
@@ -879,16 +948,19 @@ function wizSync(){
   $('sum-faucet').textContent = fm ? `${fm.name} · ${COLORS[S.faucetColor][0]}` : 'без смесителя';
   $('sum-acc').textContent = ['dispenser','rollmat','drain'].filter(t => S[t]).length + ' из 3';
   if (!RATING){ ['rate-sink','rate-top','style-colors'].forEach(id => $(id).innerHTML = ''); return; }
-  const info = SINK_INFO[S.sinkColor];
-  // шаг «Мойка»: место текущего цвета и лучшие цвета к столешнице
+  const info = SINK_INFO[S.sinkColor], cn = COLORS[S.sinkColor][0];
+  // шаг/плашка «Мойка»: место цвета и лучшие камни к этой мойке
+  const best = bestDecors(S.sinkColor);
   $('rate-sink').innerHTML = (r ? `<div class="rnow"><span class="lv ${lv.key}">№${r}</span><span>${lv.name} с «${d.name}»${info && info.note ? ' · ' + info.note : ''}</span></div>` : '') +
-    `<div class="ttl2">Лучшие цвета мойки к «${d.name}»</div><div class="recs">${topColors(d.id, 3).map(c => recBtn(c, rankOf(d.id, c))).join('')}</div>`;
-  // шаг «Столешница»: то же, коротко — чтобы видеть сразу после выбора камня
-  $('rate-top').innerHTML = `<div class="ttl2">К этому декору лучше всего подходят мойки</div><div class="recs">${topColors(d.id, 3).map(c => recBtn(c, rankOf(d.id, c))).join('')}</div>`;
-  // шаг «Стиль»
+    `<div class="ttl2">Лучшие камни к мойке ${cn}</div>` + stoneList(best, 'sink', id => ({ r: rankOf(id, S.sinkColor) }));
+  // шаг/плашка «Столешница»: лучшие цвета мойки к камню
+  $('rate-top').innerHTML = `<div class="ttl2">К этому камню лучше всего подходят мойки</div><div class="recs">${topColors(d.id, 3).map(c => recBtn(c, rankOf(d.id, c))).join('')}</div>`;
+  // шаг «Стиль»: камни под стиль, к каждому — рекомендованный цвет мойки
   $('style-chips').innerHTML = STYLES.map(st => `<button type="button" class="chip" data-style="${st}" aria-pressed="${st === S.style}">${st}</button>`).join('');
-  $('style-colors').innerHTML = S.style ? `<div class="ttl2">Цвета моек для стиля «${S.style}»</div><div class="recs">${styleColors(S.style).map(c => recBtn(c)).join('')}</div>` +
-    `<div class="ttl2">На следующем шаге — только декоры, к которым один из этих цветов входит в тройку лучших.</div>` : '<div class="ttl2">Выберите стиль — покажем подходящие цвета моек и столешницы к ним.</div>';
+  $('style-colors').innerHTML = S.style
+    ? `<div class="ttl2">Камни для стиля «${S.style}» — с мойкой, которая к ним подходит лучше всего</div>` +
+      stoneList(DECORS.filter(x => byShade(x) && byBrand(x) && styleBest(x.id)).sort((x, y) => { const a = styleBest(x.id), b = styleBest(y.id); return (b.own ? 1 : 0) - (a.own ? 1 : 0) || a.r - b.r; }), 'style', id => styleBest(id))
+    : '<div class="ttl2">Выберите стиль — покажем камни, которые к нему подходят, и мойку к каждому.</div>';
   // места на кружках цвета мойки
   $('sink-color').closest('.row').querySelectorAll('.dot').forEach((dot, i) => {
     const c = $('sink-color').options[i] && $('sink-color').options[i].value, rr = rankOf(d.id, c);
@@ -909,18 +981,26 @@ document.querySelector('.modes').addEventListener('click', e => {
   const b = e.target.closest('button[data-mode]'); if (!b || b.dataset.mode === S.mode) return;
   setMode(b.dataset.mode); openStep(MODES[S.mode][0]); fillAll(); render();
 });
-$('panel').addEventListener('click', e => {
-  const rc = e.target.closest('.rec[data-color]'); if (rc){ applyColor(rc.dataset.color); return; }
+document.addEventListener('click', e => {
+  const sr = e.target.closest('.srec[data-decor]');
+  if (sr){ e.stopPropagation(); S.decor = sr.dataset.decor;
+    if (sr.dataset.color) applyColor(sr.dataset.color); else { fillAll(); render(); } return; }
+  const mo = e.target.closest('.more[data-more]');
+  if (mo){ e.stopPropagation(); MORE[mo.dataset.more] = !MORE[mo.dataset.more]; wizSync(); return; }
+  const rc = e.target.closest('.rec[data-color]'); if (rc){ e.stopPropagation(); applyColor(rc.dataset.color); return; }
   const ch = e.target.closest('.chip[data-style]');
   if (ch){ S.style = ch.dataset.style === S.style ? '' : ch.dataset.style; fillAll(); render(); }
-});
+}, true);   // в фазе перехвата — чтобы срабатывало и внутри плашек
 // в режиме «от мойки» список декоров пересортировывается при смене цвета
-$('sink-color').addEventListener('change', () => { if (S.mode === 'sink') fillDecors(); });
+
 
 DECORS.forEach(d => TIDX[d.id] = d.n);
 Object.assign(S, DEFAULT);
 readLink();
-setMode(S.mode); openStep(MODES[S.mode][0]);
+try { PANEL.on = localStorage.getItem('gx-panel') === '1'; } catch (e) {}
+setPanel(PANEL.on); setMode(S.mode); openStep(MODES[S.mode][0]);
+$('toggle-panel').addEventListener('click', e => { e.stopPropagation(); setPanel(!PANEL.on); fillAll(); render();
+  if (PANEL.on) setTimeout(() => $('panel').scrollIntoView({ behavior:'smooth', block:'start' }), 50); });
 fillAll(); render(); preload();
 
 </script>
