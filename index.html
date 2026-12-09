@@ -162,7 +162,7 @@ main.app{max-width:1480px;display:grid;grid-template-columns:380px minmax(0,1fr)
 .dot .rk{position:absolute;right:-6px;top:-7px;font-size:9.5px;font-weight:800;line-height:1;border-radius:6px;padding:2px 3px;border:1px solid #fff}
 .dopt .lv{margin:0 0 0 auto;flex:none}
 .dopt .rd{width:14px;height:14px;border-radius:50%;border:1px solid #0002;flex:none;margin-left:4px}
-.legend{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:12px 14px;font-size:12.5px;color:var(--ink-2);display:flex;flex-wrap:wrap;gap:6px 14px}
+.legend{margin-top:14px;background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:12px 14px;font-size:12.5px;color:var(--ink-2);display:flex;flex-wrap:wrap;gap:6px 14px}
 .legend b{width:100%;font-size:12px;text-transform:uppercase;letter-spacing:.08em;color:var(--ink-3)}
 .legend p{margin:4px 0 0;font-size:12px;line-height:1.5;color:var(--ink-3)}
 .hs.cur{box-shadow:0 0 0 3px var(--accent)}
@@ -274,11 +274,6 @@ main.app.nopanel .panel{display:none}
         </div>
       </section>
     </div>
-    <div class="legend">
-      <b>Как читать рейтинг</b>
-      <span><i class="lv best">1–3</i>Лучшее сочетание</span><span><i class="lv good">4–7</i>Хорошее</span><span><i class="lv fair">8–9</i>Умеренное</span><span><i class="lv custom">10–11</i>Под индивидуальный проект</span>
-      <p>Место цвета мойки для каждого декора — из рейтинга совместимости GRANDEX: 1 — самое удачное сочетание. Цвет камня и мойки может быть созвучен или работать на контрасте, поэтому любое сочетание может подойти конкретному проекту.</p>
-    </div>
   </aside>
   <div class="stage">
     <div class="cwrap" id="cwrap">
@@ -329,7 +324,12 @@ main.app.nopanel .panel{display:none}
       <h4>Ваш комплект</h4>
       <ul id="set"></ul>
     </div>
-    <p class="note" id="note">Сочетаемость мойки и камня — из рейтинга подбора GRANDEX. Столешница и мойки показаны в одной камере; плюсы на сцене открывают нужный шаг слева.</p>
+    <div class="legend">
+      <b>Как читать рейтинг</b>
+      <span><i class="lv best">1–3</i>Лучшее сочетание</span><span><i class="lv good">4–7</i>Хорошее</span><span><i class="lv fair">8–9</i>Умеренное</span><span><i class="lv custom">10–11</i>Под индивидуальный проект</span>
+      <p>Место цвета мойки для каждого декора — из рейтинга совместимости GRANDEX: 1 — самое удачное сочетание. Цвет камня и мойки может быть созвучен или работать на контрасте, поэтому любое сочетание может подойти конкретному проекту.</p>
+    </div>
+    <p class="note" id="note">Сочетаемость мойки и камня — из рейтинга подбора GRANDEX. Столешница и мойки показаны в одной камере; плюсы на сцене открывают выбор, кнопка «Пошаговый подбор» — панель с шагами.</p>
   </div>
 </main>
 
@@ -561,7 +561,8 @@ async function render(){
   const sm = sinkM(), sk = sm.id;
   const loadingTimer = setTimeout(() => $('loading').classList.add('on'), 150);
   const jobs = {
-    t: decorOf(S.decor).r ? null : tex(S.decor),
+    // нет файла рендера на сервере — подставляем обычную текстуру декора, чтобы сцена не была пустой
+    t: decorOf(S.decor).r ? loadImg(dsrc(decorOf(S.decor).r)).then(() => null, () => tex(S.decor)) : tex(S.decor),
     photo: decorOf(S.decor).r ? loadImg(dsrc(decorOf(S.decor).r)) : null,
     edge: decorOf(S.decor).r ? layer('edge_' + sk) : null,
     wall: layer('shade_wall'),
@@ -594,7 +595,7 @@ async function render(){
     ctx.fillStyle = '#fff'; ctx.font = '600 34px Manrope, sans-serif'; ctx.textAlign = 'center';
     ctx.fillText('Не удалось загрузить декор: ' + (decorOf(S.decor).r ? dsrc(decorOf(S.decor).r) : tsrc(S.decor)), W/2, 120);
     ctx.font = '500 28px Manrope, sans-serif';
-    ctx.fillText('Проверьте, что этот файл есть на сервере в папке t', W/2, 170);
+    ctx.fillText('Проверьте, что этот файл есть на сервере в папке ' + (decorOf(S.decor).r ? 'd' : 't'), W/2, 170);
   }
   if (sm.sinkOver){ put(im.sink); put(im.drain); put(im.rollmat); }
   else if (sm.rollmatOver) put(im.rollmat);
