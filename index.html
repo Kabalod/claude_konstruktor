@@ -287,31 +287,38 @@ function loadImg(src){
 // слой: файл l/<name>.webp, позиция в сцене — POS[name]
 const lsrc = f => /^(blob:|data:|https?:)/.test(f) ? f : 'l/' + f;
 const layer = n => POS[n] ? loadImg(lsrc(POS[n][2] || n + '.webp')).then(img => ({ img, x:POS[n][0], y:POS[n][1] })) : Promise.resolve(null);
+// декоры и бренды: из catalog.js (их правит admin.html), иначе встроенный список
+const DECORS = CAT.decors || DATA.decors, BRANDS = CAT.brands || DATA.brands;
+const decorOf = id => DECORS.find(d => d.id === id) || DECORS[0];
 const TIDX = {};
 const tsrc = id => 't/' + TIDX[id] + '.jpg';
 const tex = id => loadImg(tsrc(id));
+// готовый рендер столешницы (стена + столешница целиком, кадр 2000×1500) — папка d
+const dsrc = f => /^(blob:|data:|https?:)/.test(f) ? f : 'd/' + f;
 
 /* ---------- заполнение фильтров ---------- */
 // миниатюра декора из общего спрайта t/thumbs.webp (20 колонок по 64 px)
 const thumbPos = (n, size) => `${-(n % 20) * size}px ${-Math.floor(n / 20) * size}px`;
-const brandName = k => (DATA.brands.find(b => b.key === k) || {}).name || k;
+// превью декора: своя миниатюра рендера, иначе кадр из общего спрайта текстур
+const thumbBg = (d, size) => d.th ? `url(${dsrc(d.th)}) center/cover` : (d.n != null ? `url(t/thumbs.webp) ${thumbPos(d.n, size)}/${size * 20}px auto` : '#ddd');
+const brandName = k => (BRANDS.find(b => b.key === k) || {}).name || k;
 const byShade = d => !S.shade || d.s === S.shade;
 const byBrand = d => !S.brand || d.b === S.brand;
 function fillShades(){
-  const base = DATA.decors.filter(byBrand);
+  const base = DECORS.filter(byBrand);
   const chip = (key, name, bg, n) => `<button type="button" class="shade" data-shade="${key}" aria-pressed="${S.shade===key}"${n===0?' disabled style="opacity:.4"':''}>` +
     `<i style="background:${bg}"></i>${name}${n!=null?` <small>${n}</small>`:''}</button>`;
   $('top-shade').innerHTML = chip('', 'Все', 'linear-gradient(135deg,#F3F1EC 0 33%,#D9C6A5 33% 66%,#1E1E20 66%)', base.length) +
     DATA.shades.map(x => chip(x.key, x.name, x.c, base.filter(d => d.s === x.key).length)).join('');
 }
 function fillBrands(){
-  const base = DATA.decors.filter(byShade);
+  const base = DECORS.filter(byShade);
   $('top-brand').innerHTML = opt('', `Все бренды (${base.length})`, !S.brand) +
-    DATA.brands.map(b => { const n = base.filter(d => d.b === b.key).length;
+    BRANDS.map(b => { const n = base.filter(d => d.b === b.key).length;
       return `<option value="${b.key}"${b.key===S.brand?' selected':''}${n?'':' disabled'}>${b.name} (${n})</option>`; }).join('');
 }
 function fillDecors(){
-  const list = DATA.decors.filter(d => byShade(d) && byBrand(d));
+  const list = DECORS.filter(d => byShade(d) && byBrand(d));
   // текущий декор не подходит под фильтр — берём первый подходящий
   if (list.length && !list.some(d => d.id === S.decor)) S.decor = list[0].id;
   const groupOf = d => S.brand ? d.coll : `${brandName(d.b)} · ${d.coll}`;
@@ -319,13 +326,13 @@ function fillDecors(){
   $('top-decor').innerHTML = !list.length ? '<div class="dempty">Нет декоров с таким оттенком</div>' :
     groups.map(g => `<div class="dgrp">${g}</div>` + list.filter(d => groupOf(d) === g).map(d =>
       `<button type="button" class="dopt" role="option" data-id="${d.id}" aria-selected="${d.id===S.decor}">` +
-      `<i class="th" style="background-position:${thumbPos(d.n, 32)}"></i><div><b>${d.code} · ${d.name}</b><span>${brandName(d.b)}</span></div></button>`).join('')).join('');
+      `<i class="th" style="background:${thumbBg(d, 32)}"></i><div><b>${d.code} · ${d.name}</b><span>${brandName(d.b)}</span></div></button>`).join('')).join('');
   scrollDecor();
 }
 // прокрутить список к выбранному декору (без прокрутки всей страницы)
 function scrollDecor(){
   const box = $('top-decor'), cur = box.querySelector('[aria-selected="true"]');
-  if (cur) box.scrollTop = cur.offsetTop - box.offsetTop - box.clientHeight / 2 + cur.offsetHeight / 2;
+  if (cur) box.scrollTop = cur.offsetTop - box.clientHeight / 2 + cur.offsetHeight / 2;   // список — offsetParent строк (position:relative)
 }
 function fillTop(){ fillShades(); fillBrands(); fillDecors(); }
 function colorOpts(colors, cur){ return colors.map(c => opt(c, COLORS[c][0], c===cur)).join(''); }
@@ -414,6 +421,18 @@ function lit(drawFn, t, shadeL){
   ctx.drawImage(off, 0, 0);
 }
 const put = L => { if (L) ctx.drawImage(L.img, L.x, L.y); };
+// готовый рендер: свет уже в нём, берём только форму (стена или столешница с проёмом под мойку)
+function clipTo(img, shapeL, edgeL){
+  octx.globalCompositeOperation = 'source-over';
+  octx.clearRect(0, 0, W, H);
+  octx.drawImage(img, 0, 0, W, img.naturalHeight * W / img.naturalWidth);
+  if (shapeL){ octx.globalCompositeOperation = 'destination-in'; octx.drawImage(shapeL.img, shapeL.x, shapeL.y); }
+  // срез камня у края проёма (в рендере столешница сплошная, без проёма)
+  if (edgeL){ octx.globalCompositeOperation = 'hard-light'; octx.drawImage(edgeL.img, edgeL.x, edgeL.y);
+    if (shapeL){ octx.globalCompositeOperation = 'destination-in'; octx.drawImage(shapeL.img, shapeL.x, shapeL.y); } }
+  octx.globalCompositeOperation = 'source-over';
+  ctx.drawImage(off, 0, 0);
+}
 
 let renderId = 0;
 async function render(){
@@ -421,7 +440,9 @@ async function render(){
   const sm = sinkM(), sk = sm.id;
   const loadingTimer = setTimeout(() => $('loading').classList.add('on'), 150);
   const jobs = {
-    t: tex(S.decor),
+    t: decorOf(S.decor).r ? null : tex(S.decor),
+    photo: decorOf(S.decor).r ? loadImg(dsrc(decorOf(S.decor).r)) : null,
+    edge: decorOf(S.decor).r ? layer('edge_' + sk) : null,
     wall: layer('shade_wall'),
     top: layer('shade_top_' + sk),
     sink: layer(`sink_${sk}_${S.sinkColor}`),
@@ -441,16 +462,16 @@ async function render(){
 
   ctx.globalCompositeOperation = 'source-over';
   ctx.fillStyle = '#1c1c1c'; ctx.fillRect(0, 0, W, H);
-  if (im.t) lit(drawWall, im.t, im.wall);
+  if (im.photo) clipTo(im.photo, im.wall); else if (im.t) lit(drawWall, im.t, im.wall);
   // подстольная мойка и всё, что внутри чаши, — под столешницей (проём вырезан в слое столешницы);
   // врезная (sinkOver: бортик лежит на столешнице) — поверх столешницы
   if (!sm.sinkOver){ put(im.sink); put(im.drain); if (!sm.rollmatOver) put(im.rollmat); }
-  if (im.t) lit(drawTop, im.t, im.top);
+  if (im.photo) clipTo(im.photo, im.top, im.edge); else if (im.t) lit(drawTop, im.t, im.top);
   else {  // текстура не загрузилась — показываем, какого файла нет, вместо пустого чёрного фона
     ctx.fillStyle = '#3a3633'; ctx.fillRect(0, G.yWall, W, G.yEdge - G.yWall);
     put(im.sink); put(im.drain); put(im.rollmat);
     ctx.fillStyle = '#fff'; ctx.font = '600 34px Manrope, sans-serif'; ctx.textAlign = 'center';
-    ctx.fillText('Не удалось загрузить текстуру декора: ' + tsrc(S.decor), W/2, 120);
+    ctx.fillText('Не удалось загрузить декор: ' + (decorOf(S.decor).r ? dsrc(decorOf(S.decor).r) : tsrc(S.decor)), W/2, 120);
     ctx.font = '500 28px Manrope, sans-serif';
     ctx.fillText('Проверьте, что этот файл есть на сервере в папке t', W/2, 170);
   }
@@ -468,10 +489,10 @@ async function render(){
 const PROD = CAT.products || {};
 const safeUrl = u => /^https?:\/\//i.test(u || '') ? u : '';
 function renderSet(){
-  const d = DATA.decors.find(x => x.id === S.decor);
+  const d = decorOf(S.decor);
   const sm = sinkM(), fm = faucetM(), col = k => COLORS[k][0], sw = k => COLORS[k][1];
   const items = [
-    [`url(t/thumbs.webp) ${thumbPos(d.n, 26)}/520px auto`, 'Столешница', `${brandName(d.b)} ${d.code} «${d.name}»`, `decor_${d.id}`],
+    [thumbBg(d, 26), 'Столешница', `${brandName(d.b)} ${d.code} «${d.name}»`, `decor_${d.id}`],
     [sw(S.sinkColor), 'Мойка', `GRANDEX AQUA ${sm.name} ${col(S.sinkColor)}`, `sink_${sm.id}_${S.sinkColor}`]
   ];
   if (fm) items.push([sw(S.faucetColor), 'Смеситель', `GRANDEX AQUA ${fm.name} ${col(S.faucetColor)}`, `faucet_${fm.id}_${S.faucetColor}`]);
@@ -603,7 +624,7 @@ function readLink(){
   const p = new URLSearchParams(location.hash.slice(1));
   if (!p.has('d')) return;
   const v = k => { const x = p.get(k); return x === '-' ? '' : x; };
-  if (DATA.decors.some(d => d.id === v('d'))) S.decor = v('d');
+  if (DECORS.some(d => d.id === v('d'))) S.decor = v('d');
   const sm = allSinks().find(m => m.id === v('s'));
   if (sm){ S.sink = sm.id; if (sm.colors.includes(v('sc'))) S.sinkColor = v('sc'); }
   if (p.has('f')){ const fm = allFaucets().find(m => m.id === v('f')); S.faucet = fm ? fm.id : '';
@@ -615,7 +636,7 @@ function readLink(){
   });
 }
 function shareText(){
-  const d = DATA.decors.find(x => x.id === S.decor), sm = sinkM(), fm = faucetM();
+  const d = decorOf(S.decor), sm = sinkM(), fm = faucetM();
   let t = `Мой комплект GRANDEX AQUA: мойка ${sm.name} ${COLORS[S.sinkColor][0]}`;
   if (fm) t += `, смеситель ${fm.name} ${COLORS[S.faucetColor][0]}`;
   return t + `, столешница ${brandName(d.b)} ${d.code} «${d.name}»`;
@@ -700,7 +721,7 @@ function preload(){
   }, 600);
 }
 
-DATA.decors.forEach(d => TIDX[d.id] = d.n);
+DECORS.forEach(d => TIDX[d.id] = d.n);
 Object.assign(S, DEFAULT);
 readLink();
 fillAll(); render(); preload();
