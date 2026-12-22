@@ -161,6 +161,12 @@ main.app{max-width:1480px;display:grid;grid-template-columns:380px minmax(0,1fr)
 .dot{position:relative}
 .dot .rk{position:absolute;right:-6px;top:-7px;font-size:9.5px;font-weight:800;line-height:1;border-radius:6px;padding:2px 3px;border:1px solid #fff}
 .dopt .lv{margin:0 0 0 auto;flex:none}
+.stars{display:inline-block;flex:none;font-size:15px;letter-spacing:1px;line-height:1;background:linear-gradient(90deg,#E3A21A var(--v),#D3D8DE var(--v));-webkit-background-clip:text;background-clip:text;color:transparent}
+.legend .row5{display:flex;align-items:center;gap:8px;width:100%}
+.legend .row5 .stars{font-size:14px;width:84px}
+.legend .row5.off{color:var(--ink-3)}
+.legend .row5.off .stars{opacity:.55}
+
 .dopt .rd{width:14px;height:14px;border-radius:50%;border:1px solid #0002;flex:none;margin-left:4px}
 .legend{margin-top:14px;background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:12px 14px;font-size:12.5px;color:var(--ink-2);display:flex;flex-wrap:wrap;gap:6px 14px}
 .legend b{width:100%;font-size:12px;text-transform:uppercase;letter-spacing:.08em;color:var(--ink-3)}
@@ -325,9 +331,15 @@ main.app.nopanel .panel{display:none}
       <ul id="set"></ul>
     </div>
     <div class="legend">
-      <b>Как читать рейтинг</b>
-      <span><i class="lv best">1–3</i>Лучшее сочетание</span><span><i class="lv good">4–7</i>Хорошее</span><span><i class="lv fair">8–9</i>Умеренное</span><span><i class="lv custom">10–11</i>Под индивидуальный проект</span>
-      <p>Место цвета мойки для каждого декора — из рейтинга совместимости GRANDEX: 1 — самое удачное сочетание. Цвет камня и мойки может быть созвучен или работать на контрасте, поэтому любое сочетание может подойти конкретному проекту.</p>
+      <b>Как читать рейтинг сочетания</b>
+      <span class="row5"><span class="stars" style="--v:100%">★★★★★</span>5 — лучшее сочетание</span>
+      <span class="row5"><span class="stars" style="--v:90%">★★★★★</span>4,5 — хорошее сочетание</span>
+      <span class="row5"><span class="stars" style="--v:80%">★★★★★</span>4 — хорошее сочетание</span>
+      <span class="row5"><span class="stars" style="--v:70%">★★★★★</span>3,5 — умеренное сочетание</span>
+      <span class="row5"><span class="stars" style="--v:60%">★★★★★</span>3 — под индивидуальный проект</span>
+      <span class="row5 off"><span class="stars" style="--v:40%">★★★★★</span>2 — сочетание не рекомендуется</span>
+      <span class="row5 off"><span class="stars" style="--v:20%">★★★★★</span>1 — сочетание не подходит</span>
+      <p>Оценка показывает, насколько цвет мойки подходит к декору столешницы, по шкале от 1 до 5 звёзд — по рейтингу совместимости GRANDEX. Оценок 1 и 2 звезды в подборке нет: любое сочетание мойки GRANDEX с декорами получает не меньше 3 звёзд. Цвет камня и мойки может быть созвучен или работать на контрасте, поэтому и 3 звезды могут отлично подойти конкретному проекту.</p>
     </div>
     <p class="note" id="note">Сочетаемость мойки и камня — из рейтинга подбора GRANDEX. Столешница и мойки показаны в одной камере; плюсы на сцене открывают выбор, кнопка «Пошаговый подбор» — панель с шагами.</p>
   </div>
@@ -439,13 +451,13 @@ function fillDecors(){
   if (curMode() === 'sink' && RATING) list.sort((a, b) => (rankOf(a.id, S.sinkColor) || 99) - (rankOf(b.id, S.sinkColor) || 99));
   // текущий декор не подходит под фильтр — берём первый подходящий
   if (list.length && !list.some(d => d.id === S.decor)) S.decor = list[0].id;
-  const groupOf = curMode() === 'sink' && RATING ? d => levelOf(rankOf(d.id, S.sinkColor)).name + ' с ' + COLORS[S.sinkColor][0]
+  const groupOf = curMode() === 'sink' && RATING ? d => fmtStars(starsOf(rankOf(d.id, S.sinkColor))) + ' ★ · ' + STAR_NAME[starKey(starsOf(rankOf(d.id, S.sinkColor)))] + ' с ' + COLORS[S.sinkColor][0]
     : curMode() === 'style' && S.style ? () => 'Подходят стилю «' + S.style + '»'
     : d => S.brand ? d.coll : `${brandName(d.b)} · ${d.coll}`;
   const groups = [...new Set(list.map(groupOf))];
   const badge = d => {
     if (curMode() === 'style' && S.style){ const b = styleBest(d.id); return `<i class="rd" style="background:${COLORS[b.c][1]}" title="Мойка ${COLORS[b.c][0]}"></i>`; }
-    const r = rankOf(d.id, S.sinkColor); return r ? `<i class="lv ${levelOf(r).key}" title="Место цвета ${COLORS[S.sinkColor][0]} для этого декора">№${r}</i>` : '';
+    const r = rankOf(d.id, S.sinkColor); return starBadge(r, ` title="Сочетание с мойкой ${COLORS[S.sinkColor][0]}"`);
   };
   $('top-decor').innerHTML = !list.length ? '<div class="dempty">Нет декоров с таким оттенком</div>' :
     groups.map(g => `<div class="dgrp">${g}</div>` + list.filter(d => groupOf(d) === g).map(d =>
@@ -875,6 +887,17 @@ function preload(){
 const RATING = window.RATING && window.RATING.ranks ? window.RATING : null;
 const rankOf = (id, c) => RATING && RATING.ranks[id] ? RATING.ranks[id][c] || 0 : 0;
 const levelOf = r => (RATING ? RATING.levels : []).find(l => r >= l.from && r <= l.to) || { key:'custom', name:'—' };
+// Звёзды для покупателя: место 1–11 переводится в оценку от 3 до 5 звёзд с шагом ½ (= 6…10 баллов из 10).
+// 1 и 2 звезды в шкале есть, но реальным сочетаниям не присваиваются — чтобы не принижать декоры.
+const STARS = [[3, 5], [5, 4.5], [7, 4], [9, 3.5], [11, 3]];          // [до места включительно, звёзд]
+const starsOf = r => r ? (STARS.find(([to]) => r <= to) || [0, 3])[1] : 0;
+const fmtStars = v => String(v).replace('.', ',');
+const starKey = v => v >= 5 ? 'best' : v >= 4 ? 'good' : v >= 3.5 ? 'fair' : 'custom';
+const STAR_NAME = { best:'Лучшее сочетание', good:'Хорошее сочетание', fair:'Умеренное сочетание', custom:'Под индивидуальный проект' };
+// строка звёзд: ★★★★½ (заливка по проценту), подпись для экранного диктора
+const starsRow = v => `<span class="stars" style="--v:${v * 20}%" role="img" aria-label="${fmtStars(v)} из 5 звёзд">★★★★★</span>`;
+// компактная плашка: цвет уровня + «4,5 ★»
+const starBadge = (r, extra) => { const v = starsOf(r); return v ? `<span class="lv ${starKey(v)}"${extra || ''}>${fmtStars(v)} ★</span>` : ''; };
 const SINK_INFO = Object.fromEntries((RATING ? RATING.sinks : []).map(x => [x.color, x]));
 const STYLES = [...new Set((RATING ? RATING.sinks : []).flatMap(x => x.styles))];
 const SINK_COLORS = [...new Set(allSinks().flatMap(m => m.colors))];          // цвета, в которых есть хоть одна мойка
@@ -949,7 +972,7 @@ function applyColor(c){
   }
   S.sinkColor = c; matchAccessories(); fillAll(); render(); preload();
 }
-// лучшие камни к цвету мойки: сначала №1, учитывая выбранный оттенок и бренд
+// лучшие камни к цвету мойки: сначала 5 звёзд, учитывая выбранный оттенок и бренд
 const bestDecors = c => DECORS.filter(x => byShade(x) && byBrand(x) && rankOf(x.id, c) && rankOf(x.id, c) <= 3).sort((x, y) => rankOf(x.id, c) - rankOf(y.id, c));
 const MORE = {};
 function stoneList(list, key, info){
@@ -957,10 +980,10 @@ function stoneList(list, key, info){
   const n = MORE[key] ? 40 : 6;
   return '<div class="srecs">' + list.slice(0, n).map(x => { const i = info(x.id) || {};
     return `<button type="button" class="srec" data-decor="${x.id}"${i.c ? ` data-color="${i.c}"` : ''} aria-pressed="${x.id === S.decor && (!i.c || i.c === S.sinkColor)}">` +
-      `<i class="th" style="background:${thumbBg(x, 30)}"></i><span class="t"><b>${x.name}</b><small>${i.c ? `<i style="background:${COLORS[i.c][1]}"></i>${COLORS[i.c][0]} · ` : ''}${x.code}${i.r ? ` · <span class="lv ${levelOf(i.r).key}" style="margin:0">№${i.r}</span>` : ''}</small></span></button>`; }).join('') + '</div>' +
+      `<i class="th" style="background:${thumbBg(x, 30)}"></i><span class="t"><b>${x.name}</b><small>${i.c ? `<i style="background:${COLORS[i.c][1]}"></i>${COLORS[i.c][0]} · ` : ''}${i.r ? starBadge(i.r, ' style="margin:0 2px 0 0"') : ''}${x.code}</small></span></button>`; }).join('') + '</div>' +
     (list.length > 6 ? `<button type="button" class="more" data-more="${key}">${MORE[key] ? 'Свернуть' : 'Показать ещё'}</button>` : '');
 }
-const recBtn = (c, note) => `<button type="button" class="rec" data-color="${c}" aria-pressed="${c === S.sinkColor}"><i style="background:${COLORS[c][1]}"></i>${COLORS[c][0]}${note ? ' <span class="lv ' + levelOf(note).key + '">№' + note + '</span>' : ''}</button>`;
+const recBtn = (c, note) => `<button type="button" class="rec" data-color="${c}" aria-pressed="${c === S.sinkColor}"><i style="background:${COLORS[c][1]}"></i>${COLORS[c][0]}${note ? ' ' + starBadge(note) : ''}</button>`;
 function wizSync(){
   const d = decorOf(S.decor), sm = sinkM(), fm = faucetM(), r = rankOf(d.id, S.sinkColor), lv = levelOf(r);
   // краткие итоги в заголовках шагов
@@ -973,7 +996,7 @@ function wizSync(){
   const info = SINK_INFO[S.sinkColor], cn = COLORS[S.sinkColor][0];
   // шаг/плашка «Мойка»: место цвета и лучшие камни к этой мойке
   const best = bestDecors(S.sinkColor);
-  $('rate-sink').innerHTML = (r ? `<div class="rnow"><span class="lv ${lv.key}">№${r}</span><span>${lv.name} с «${d.name}»${info && info.note ? ' · ' + info.note : ''}</span></div>` : '') +
+  $('rate-sink').innerHTML = (r ? `<div class="rnow">${starsRow(starsOf(r))}<span><b>${fmtStars(starsOf(r))} из 5</b> · ${STAR_NAME[starKey(starsOf(r))]} с «${d.name}»${info && info.note ? ' · ' + info.note : ''}</span></div>` : '') +
     `<div class="ttl2">Лучшие камни к мойке ${cn}</div>` + stoneList(best, 'sink', id => ({ r: rankOf(id, S.sinkColor) }));
   // шаг/плашка «Столешница»: лучшие цвета мойки к камню
   $('rate-top').innerHTML = `<div class="ttl2">К этому камню лучше всего подходят мойки</div><div class="recs">${topColors(d.id, 3).map(c => recBtn(c, rankOf(d.id, c))).join('')}</div>`;
@@ -986,7 +1009,7 @@ function wizSync(){
   // места на кружках цвета мойки
   $('sink-color').closest('.row').querySelectorAll('.dot').forEach((dot, i) => {
     const c = $('sink-color').options[i] && $('sink-color').options[i].value, rr = rankOf(d.id, c);
-    if (rr) dot.insertAdjacentHTML('beforeend', `<span class="rk lv ${levelOf(rr).key}">${rr}</span>`);
+    if (rr) dot.insertAdjacentHTML('beforeend', `<span class="rk lv ${starKey(starsOf(rr))}">${fmtStars(starsOf(rr))}★</span>`);
   });
 }
 document.querySelectorAll('.step').forEach(el => {
