@@ -1,0 +1,901 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Конструктор GRANDEX AQUA — загрузка товаров</title>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<script>document.write('<script src="catalog.js?t=' + Date.now() + '"><\/script>');</script>
+<style>
+:root{--navy:#03182B;--ink:#14212E;--ink-2:#4E5B68;--ink-3:#8A95A0;--line:#E3E7EB;--bg:#F4F5F6;--card:#fff;--accent:#B08D57;--ok:#2E7D4F;--warn:#B26A00;--err:#B3261E;--r:14px}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--ink);font-family:Manrope,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;font-size:14px;-webkit-font-smoothing:antialiased}
+header{background:var(--navy);color:#fff}
+.hdr{max-width:1400px;margin:0 auto;padding:14px 24px;display:flex;align-items:center;gap:16px}
+.logo{font-weight:800;letter-spacing:.14em;font-size:15px}.logo small{display:block;font-weight:600;letter-spacing:.32em;font-size:9px;opacity:.7;margin-top:2px}
+.hdr .ttl{font-size:14px;opacity:.85;border-left:1px solid #ffffff2e;padding-left:16px}
+.hdr a{margin-left:auto;color:#fff;opacity:.85;font-size:13px}
+main{max-width:1400px;margin:0 auto;padding:20px 24px 60px;display:grid;gap:16px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:16px 18px}
+h2{margin:0 0 12px;font-size:13px;font-weight:800;text-transform:uppercase;letter-spacing:.08em;display:flex;align-items:center;gap:8px}
+h2 .n{width:22px;height:22px;border-radius:50%;background:var(--navy);color:#fff;display:grid;place-items:center;font-size:11px}
+.help{color:var(--ink-2);line-height:1.55;margin:0}
+.help code,.mono{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:12.5px;background:#F1F3F5;border-radius:5px;padding:1px 5px}
+details summary{cursor:pointer;font-weight:700;margin-top:8px}
+details ul{margin:8px 0 0;padding-left:20px;line-height:1.7;color:var(--ink-2)}
+.drop{border:2px dashed #C5CDD4;border-radius:12px;padding:26px;text-align:center;color:var(--ink-2);background:#FAFBFC;transition:.15s}
+.drop.on{border-color:var(--navy);background:#EEF3F8}
+.drop b{display:block;font-size:15px;color:var(--ink);margin-bottom:6px}
+.btn{font:inherit;font-size:13px;font-weight:700;border:1px solid var(--line);background:#fff;color:var(--ink);border-radius:99px;padding:8px 14px;cursor:pointer}
+.btn:hover{border-color:var(--ink-3)}.btn.pri{background:var(--navy);color:#fff;border-color:var(--navy)}
+.btn.pri:disabled{opacity:.4;cursor:default}.btn.sm{font-size:12px;padding:5px 10px}
+.btn.del{color:var(--err)}
+table{width:100%;border-collapse:collapse}
+th{font-size:11px;text-transform:uppercase;letter-spacing:.06em;color:var(--ink-3);text-align:left;font-weight:700;padding:6px 8px;border-bottom:1px solid var(--line)}
+td{padding:8px;border-bottom:1px dashed var(--line);vertical-align:middle}
+td.pv{width:96px}
+.thumb{width:88px;height:66px;border-radius:8px;border:1px solid var(--line);background:#fff repeating-conic-gradient(#eceff1 0 25%,#fff 0 50%) 0 0/12px 12px;display:block}
+input,select{font:inherit;font-size:13px;border:1px solid var(--line);border-radius:8px;padding:6px 8px;background:#F7F8F9;color:var(--ink);min-width:0}
+input[type=color]{padding:0 2px;width:38px;height:30px}
+.st{font-size:12px;font-weight:700;border-radius:99px;padding:3px 9px;white-space:nowrap;display:inline-block}
+.st.new{background:#E7F4EC;color:var(--ok)}.st.rep{background:#FFF3E0;color:var(--warn)}.st.mod{background:#E8EEF9;color:#1F4E9C}.st.bad{background:#FDECEA;color:var(--err)}
+.msg{font-size:12px;color:var(--ink-3);margin-top:3px;max-width:220px}.msg.err{color:var(--err)}.msg.warn{color:var(--warn)}
+.grid2{display:grid;grid-template-columns:minmax(0,1fr) minmax(360px,.75fr);gap:16px;align-items:start}
+.card{min-width:0}
+.tblwrap{overflow-x:auto}
+@media (max-width:1100px){.grid2{grid-template-columns:1fr}}
+.prev{position:sticky;top:12px}
+.prev iframe{width:100%;aspect-ratio:4/3.9;border:1px solid var(--line);border-radius:12px;background:#fff}
+.forms{display:grid;gap:10px}
+.frm{display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:#FAFBFC}
+.frm b{min-width:150px}
+.frm label{font-size:12px;color:var(--ink-3);display:flex;align-items:center;gap:6px}
+.cat h3{font-size:12px;text-transform:uppercase;letter-spacing:.08em;color:var(--ink-3);margin:14px 0 6px}
+.mrow{display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:8px 0;border-bottom:1px dashed var(--line)}
+.mrow .nm{min-width:180px;font-weight:700}
+.chips{display:flex;flex-wrap:wrap;gap:5px}
+.chip{display:inline-flex;align-items:center;gap:5px;font-size:12px;border:1px solid var(--line);border-radius:99px;padding:2px 4px 2px 3px;background:#fff}
+.chip i{width:14px;height:14px;border-radius:50%;border:1px solid #0002}
+.chip button{border:0;background:transparent;color:var(--ink-3);cursor:pointer;font-size:14px;line-height:1;padding:0 3px}
+.chip button:hover{color:var(--err)}
+.chip.gone{opacity:.35;text-decoration:line-through}
+.bar{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.note{font-size:12.5px;color:var(--ink-3)}
+.ok{color:var(--ok);font-weight:700}
+.hide{display:none!important}
+.ptbl td{padding:5px 6px}.ptbl input{width:100%}
+.ptbl td.k{min-width:170px;font-size:12.5px}.ptbl td.k .note{font-size:11px}
+.ptbl input.bad{border-color:var(--err);background:#FDECEA}
+.ptbl .dot{display:inline-block;width:14px;height:14px;border-radius:50%;border:1px solid #0002;vertical-align:-2px;margin-right:6px}
+.ptbl a.go{color:var(--ink-3);text-decoration:none;font-size:16px}
+.ptbl th{position:sticky;top:0;background:#fff;z-index:1}
+.dtbl td{padding:4px 5px}.dtbl .th{width:34px;height:34px;border-radius:50%;border:1px solid #0002;display:block;background:#eee center/cover}
+.dtbl tr.del{opacity:.35}.dtbl tr.chg td:first-child{box-shadow:inset 3px 0 0 var(--accent)}
+.dtbl .rnd{font-size:12px;white-space:nowrap}.dtbl label.btn{padding:3px 8px;font-size:11.5px}
+.prog{font-size:13px;color:var(--ink-2)}
+</style>
+</head>
+<body>
+<header><div class="hdr">
+  <div class="logo">GRANDEX<small>AQUA</small></div>
+  <div class="ttl">Конструктор: загрузка и замена товаров</div>
+  <a href="index.html" target="_blank">Открыть конструктор ↗</a>
+</div></header>
+
+<main>
+  <section class="card">
+    <h2>Как это работает</h2>
+    <p class="help">1) Перетащите сюда PNG-рендеры от визуализатора (4000×3000, прозрачный фон, как по ТЗ). 2) Проверьте, что страница правильно поняла, что это за файл; при необходимости исправьте. 3) Для новых моделей и цветов впишите названия. 4) Посмотрите результат на сцене справа. 5) Нажмите «Скачать архив» и распакуйте его в папку сайта на хостинге <b>с заменой файлов</b>. Всё происходит у вас в браузере; на сайт ничего не отправляется, пока вы сами не загрузите архив.</p>
+    <details><summary>Как называть файлы</summary>
+      <ul>
+        <li>Мойка: <code>sink_comfort-73_carbon.png</code> — серия-размер, затем цвет</li>
+        <li>Проём мойки в столешнице: <code>mask_comfort-73.png</code> — <b>обязателен для каждой новой мойки</b>, без него мойку не будет видно</li>
+        <li>Смеситель: <code>faucet_handy_gold.png</code>, <code>faucet_handy_light_sat.png</code> · тень: <code>shadow-faucet_handy.png</code></li>
+        <li>Дозатор: <code>dispenser_joy_sat.png</code> · тень: <code>shadow-dispenser_joy.png</code></li>
+        <li>Ролл-мат: <code>rollmat_comfort-73_big_gold.png</code> · слив-перелив: <code>drain_comfort-73_copper.png</code> — привязаны к мойке</li>
+        <li>Стена и фасады сцены: <code>back.png</code>, <code>front.png</code> (меняются редко)</li>
+        <li>Пробелы в цвете можно: <code>black metallic</code> станет <code>black-metallic</code>. Порядок <code>54_optima</code> тоже поймётся как <code>optima-54</code>.</li>
+        <li>Замена: загрузите файл с тем же именем — старый слой заменится. Удаление — в разделе «Каталог» ниже (крестик у цвета или «Удалить модель»).</li>
+      </ul>
+    </details>
+  </section>
+
+  <div class="grid2">
+    <div style="display:grid;gap:16px;min-width:0">
+      <section class="card">
+        <h2><span class="n">1</span>Загрузить рендеры</h2>
+        <div class="drop" id="drop">
+          <b>Перетащите PNG сюда</b>
+          можно сразу много файлов или целую папку ·
+          <label class="btn sm" style="display:inline-block;margin-top:8px">Выбрать файлы<input type="file" id="pick" accept="image/png,image/webp" multiple hidden></label>
+          <label class="btn sm" style="display:inline-block;margin-top:8px">Выбрать папку<input type="file" id="pickdir" webkitdirectory multiple hidden></label>
+        </div>
+        <div class="prog" id="prog"></div>
+        <div class="tblwrap"><table id="tbl" class="hide">
+          <thead><tr><th></th><th>Файл и что это</th><th>Модель · цвет</th><th>Статус</th><th></th></tr></thead>
+          <tbody id="rows"></tbody>
+        </table></div>
+      </section>
+
+      <section class="card hide" id="newbox">
+        <h2><span class="n">2</span>Новые модели и цвета</h2>
+        <p class="note" style="margin:0 0 10px">Так они будут подписаны на сайте. Цвет кружка подобран по рендеру — можно поправить.</p>
+        <div class="forms" id="forms"></div>
+      </section>
+
+      <section class="card" id="prodbox">
+        <h2>Названия, артикулы и ссылки</h2>
+        <p class="note" style="margin:0 0 10px">Показываются в блоке «Ваш комплект»; по ссылке посетитель переходит на страницу товара. Пустое название — подставится автоматически. Можно вставить сразу столбец или несколько столбцов из Excel: встаньте в первую ячейку и нажмите Ctrl+V.</p>
+        <div class="bar" style="margin-bottom:8px">
+          <select id="ptype">
+            <option value="sink">Мойки</option><option value="faucet">Смесители</option><option value="dispenser">Дозаторы</option>
+            <option value="rollmat">Ролл-маты</option><option value="drain">Сливы-переливы</option><option value="decor">Столешницы</option>
+          </select>
+          <input id="pq" placeholder="Поиск по названию или коду" style="width:220px">
+          <span class="note" id="pstat"></span>
+        </div>
+        <div class="tblwrap" style="max-height:520px;overflow:auto"><table class="ptbl">
+          <thead><tr><th></th><th>Товар</th><th>Название на сайте</th><th>Артикул</th><th>Ссылка на товар</th><th></th></tr></thead>
+          <tbody id="prows"></tbody>
+        </table></div>
+      </section>
+
+      <section class="card">
+        <h2><span class="n">3</span>Скачать архив для хостинга</h2>
+        <div class="bar">
+          <button class="btn pri" id="build" disabled>Скачать архив</button>
+          <span class="note" id="buildnote">Сначала загрузите файлы или измените каталог.</span>
+        </div>
+        <p class="note" style="margin:10px 0 0">В архиве: <code>catalog.js</code> и новые слои в папке <code>l</code>. Распакуйте в папку сайта с заменой файлов, затем обновите конструктор (Ctrl+F5).</p>
+      </section>
+
+      <section class="card" id="decbox">
+        <h2>Столешницы</h2>
+        <p class="note" style="margin:0 0 10px">Рендер столешницы — PNG 4000×3000 со стеной и столешницей целиком, в той же камере, что мойки (без мойки и проёма: проём конструктор вырежет сам). Имя файла — номер декора: <code>18.png</code>. Номера смотрите в таблице декоров или в колонке «№» ниже. Файл с номером, которого нет, создаст новый декор. Группа — это коллекция внутри бренда: по ней декоры сгруппированы в списке на сайте.</p>
+        <div class="drop" id="ddrop" style="padding:16px"><b>Перетащите рендеры столешниц сюда</b>
+          <label class="btn sm" style="display:inline-block;margin-top:6px">Выбрать файлы<input type="file" id="dpick" accept="image/png,image/webp,image/jpeg" multiple hidden></label></div>
+        <div class="prog" id="dprog"></div>
+        <div class="bar" style="margin:10px 0 8px">
+          <select id="dbrand"><option value="">Все бренды</option></select>
+          <select id="dfilter"><option value="">Все декоры</option><option value="r">С рендером</option><option value="nor">Без рендера</option><option value="new">Изменённые</option></select>
+          <input id="dq" placeholder="Поиск: №, код, название, группа" style="width:220px">
+          <button class="btn sm" id="dadd">+ Новый декор</button>
+          <button class="btn sm" id="dbrands">Бренды…</button>
+          <span class="note" id="dstat"></span>
+        </div>
+        <div id="dbrandbox" class="hide" style="margin-bottom:10px"></div>
+        <div class="tblwrap" style="max-height:560px;overflow:auto"><table class="ptbl dtbl">
+          <thead><tr><th></th><th>№</th><th>Бренд</th><th>Группа (коллекция)</th><th>Код</th><th>Название</th><th>Оттенок</th><th>Рендер</th><th></th></tr></thead>
+          <tbody id="drows"></tbody>
+        </table></div>
+        <datalist id="dl-colls"></datalist>
+      </section>
+
+      <section class="card cat">
+        <h2>Каталог на сайте</h2>
+        <p class="note" style="margin:0">Названия можно править прямо здесь. Крестик у цвета убирает его с сайта, «Удалить модель» — модель целиком. Изменения попадут на сайт вместе с архивом.</p>
+        <div id="cat"></div>
+      </section>
+    </div>
+
+    <section class="card prev">
+      <h2>Как это будет выглядеть</h2>
+      <iframe id="pv" title="Предпросмотр конструктора" src="about:blank"></iframe>
+      <p class="note" id="pvnote">Предпросмотр показывает конструктор с вашими изменениями до загрузки на хостинг.</p>
+    </section>
+  </div>
+</main>
+
+<script>
+/* ===== состояние ===== */
+const W = 2000, H = 1500;
+const ORIG = window.CATALOG || { colors:{}, sinks:[], faucets:[], dispensers:[], layers:{} };
+ORIG.products = ORIG.products || {};
+const CAT = JSON.parse(JSON.stringify(ORIG));          // черновик каталога
+const ITEMS = [];                                      // загруженные файлы
+const NEWM = {};                                       // новые модели: 'sink:comfort-60' -> поля
+const NEWC = {};                                       // новые цвета: key -> {name, hex}
+let dirty = false;
+const $ = id => document.getElementById(id);
+const esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+
+const KINDS = {
+  sink:'Мойка', faucet:'Смеситель', dispenser:'Дозатор', rollmat:'Ролл-мат', drain:'Слив-перелив',
+  'shadow-faucet':'Тень смесителя', 'shadow-dispenser':'Тень дозатора', mask:'Проём мойки (столешница)',
+  wall:'Стена (back)', front:'Фасады (front)'
+};
+const HAS_COLOR = ['sink','faucet','dispenser','rollmat','drain'];
+const NO_MODEL = ['wall','front'];
+const MODEL_LIST = { sink:'sinks', faucet:'faucets', dispenser:'dispensers', rollmat:'sinks', drain:'sinks', mask:'sinks',
+  'shadow-faucet':'faucets', 'shadow-dispenser':'dispensers' };
+
+/* ===== распознавание имени файла ===== */
+function modelId(tokens){
+  const parts = tokens.flatMap(x => x.split('-')).filter(Boolean);
+  const isSize = x => /^\d+[a-z]?$/.test(x);   // 54, 51f, 60f
+  const words = parts.filter(x => !isSize(x)), nums = parts.filter(isSize);
+  return words.concat(nums).join('-');
+}
+// типичные опечатки в именах файлов
+const fixTypos = s => s.replace(/fou?cet|focet|mixer/g, 'faucet').replace(/bacic/g, 'basic').replace(/conrete/g, 'concrete').replace(/metalic\b/g, 'metallic');
+const SERIES = ['comfort', 'optima', 'proline'];
+function parseName(fname, path){
+  const n = fixTypos(fname.replace(/\.[^.]+$/, '').toLowerCase().trim().replace(/\s+/g, '-'));
+  if (/^(back|wall)([-_]|$)/.test(n)) return { kind:'wall' };
+  if (/^(front|cabinet)/.test(n)) return { kind:'front' };
+  const t = n.split('_').filter(Boolean);
+  if (t[0].startsWith('shadow')){
+    const rest = t[0].split('-').slice(1).concat(t.slice(1));
+    const sub = rest.shift();
+    return { kind: sub === 'dispenser' ? 'shadow-dispenser' : 'shadow-faucet', model: modelId(rest) };
+  }
+  // мойки и всё, что к ним относится: серия — из ближайшей папки, если она её называет (у PROLINE файлы бывают подписаны как OPTIMA)
+  const folders = (path || '').toLowerCase().split('/').slice(0, -1).reverse();
+  const serOf = toks => { for (const f of folders) for (const s of SERIES) if (f.includes(s)) return s; return SERIES.find(s => toks.includes(s)) || ''; };
+  const sizeOf = toks => { const f = folders[0] ? folders[0].split(/[-_\s]/).find(x => /^\d+[a-z]?$/.test(x)) : ''; return f || toks.flatMap(x => x.split('-')).find(x => /^\d+[a-z]?$/.test(x)) || ''; };
+  const sinkModel = toks => { const s = serOf(toks.flatMap(x => x.split('-'))), z = sizeOf(toks); return s && z ? `${s}-${z}` : modelId(toks); };
+  if (t[0] === 'mask') return { kind:'mask', model: sinkModel(t.slice(1)) };
+  const k = { sink:'sink', faucet:'faucet', dispenser:'dispenser', rollmat:'rollmat', 'roll-mat':'rollmat', drain:'drain', overflow:'drain' }[t[0]];
+  if (!k) return { kind:'' };
+  const color = t.length > 2 ? t[t.length - 1] : '';
+  let mid = t.slice(1, t.length > 2 ? -1 : undefined);
+  if (k === 'rollmat') mid = mid.filter(x => !['big','small','large','mini'].includes(x));
+  return { kind:k, model: ['sink','rollmat','drain'].includes(k) ? sinkModel(mid) : modelId(mid), color };
+}
+function layerName(it){
+  const m = it.model, c = it.color;
+  switch (it.kind){
+    case 'sink': case 'faucet': case 'dispenser': case 'rollmat': case 'drain': return `${it.kind}_${m}_${c}`;
+    case 'shadow-faucet': return `shadow_faucet_${m}`;
+    case 'shadow-dispenser': return `shadow_dispenser_${m}`;
+    case 'mask': return `shade_top_${m}`;
+    case 'wall': return 'shade_wall';
+    case 'front': return 'front';
+  }
+  return '';
+}
+const findModel = (list, id) => (CAT[list] || []).find(m => m.id === id);
+const pretty = id => id.split('-').map(x => /^\d+$/.test(x) ? x : x.toUpperCase()).join(' ');
+const titleColor = k => k.split('-').map(x => x.length <= 3 ? x.toUpperCase() : x[0].toUpperCase() + x.slice(1)).join(' ');
+
+/* ===== обработка картинок ===== */
+function canvasOf(w, h){ const c = document.createElement('canvas'); c.width = w; c.height = h; return c; }
+async function loadFile(file){
+  const bmp = await createImageBitmap(file);
+  const r = { w:bmp.width, h:bmp.height };
+  const c = canvasOf(W, H), x = c.getContext('2d', { willReadFrequently:true });
+  x.imageSmoothingQuality = 'high'; x.drawImage(bmp, 0, 0, W, H);
+  bmp.close && bmp.close();
+  return { canvas:c, ...r };
+}
+// обрезка по предмету; одиночные «пылинки» по краям кадра не учитываются
+function cropObject(src){
+  const d = src.getContext('2d').getImageData(0, 0, W, H).data;
+  const rows = new Uint32Array(H), cols = new Uint32Array(W);
+  let rs = 0, gs = 0, bs = 0, n = 0;
+  for (let y = 0; y < H; y++) for (let x = 0; x < W; x++){
+    const i = (y * W + x) * 4, a = d[i + 3];
+    if (a > 3){ rows[y]++; cols[x]++; }
+    if (a > 200 && ((x + y) & 3) === 0){ rs += d[i]; gs += d[i+1]; bs += d[i+2]; n++; }
+  }
+  const thr = arr => Math.max(3, Math.max(...arr) * 0.01);
+  const tr = thr(rows), tc = thr(cols);
+  let y0 = rows.findIndex(v => v >= tr), x0 = cols.findIndex(v => v >= tc);
+  if (y0 < 0 || x0 < 0) return null;
+  let y1 = H - 1; while (rows[y1] < tr) y1--;
+  let x1 = W - 1; while (cols[x1] < tc) x1--;
+  x0 = Math.max(0, x0 - 2); y0 = Math.max(0, y0 - 2); x1 = Math.min(W, x1 + 3); y1 = Math.min(H, y1 + 3);
+  const c = canvasOf(x1 - x0, y1 - y0); c.getContext('2d').drawImage(src, -x0, -y0);
+  const hex = n ? '#' + [rs, gs, bs].map(v => Math.round(v / n).toString(16).padStart(2, '0')).join('') : '#999999';
+  return { canvas:c, x:x0, y:y0, w:x1 - x0, h:y1 - y0, avg:hex };
+}
+// карта света для стены/столешницы: серый 128 = без изменений (так её читает конструктор)
+function shadeMap(src, kind){
+  const ctx = src.getContext('2d'), img = ctx.getImageData(0, 0, W, H), d = img.data;
+  const hist = new Uint32Array(256); let top = H, bot = -1;
+  for (let y = 0; y < H; y++) for (let x = 0; x < W; x++){
+    const i = (y * W + x) * 4; if (d[i+3] > 0){ if (y < top) top = y; bot = y; }
+    if (d[i+3] > 250 && (kind === 'wall' || (y > 560 && y < 700))) hist[Math.round((d[i] + d[i+1] + d[i+2]) / 3)]++;
+  }
+  if (bot < 0) return null;
+  let tot = hist.reduce((a, b) => a + b, 0);
+  if (!tot) for (let i = 0; i < W * H; i++) if (d[i*4+3] > 250){ hist[Math.round((d[i*4] + d[i*4+1] + d[i*4+2]) / 3)]++; tot++; }
+  let acc = 0, ref = 220; for (let v = 0; v < 256; v++){ acc += hist[v]; if (acc >= tot / 2){ ref = v || 1; break; } }
+  for (let i = 0; i < d.length; i += 4){ const s = Math.min(255, Math.round((d[i] + d[i+1] + d[i+2]) / 3 / ref * 128)); d[i] = d[i+1] = d[i+2] = s; }
+  const out = canvasOf(W, bot - top + 1); out.getContext('2d').putImageData(img, 0, -top);
+  return { canvas:out, x:0, y:top, w:W, h:bot - top + 1, avg:null };
+}
+function encode(c){
+  return new Promise(res => c.toBlob(b => {
+    if (b && b.type === 'image/webp') res({ blob:b, ext:'webp' });
+    else c.toBlob(p => res({ blob:p, ext:'png' }), 'image/png');
+  }, 'image/webp', 0.9));
+}
+async function processItem(it){
+  if (it.out && it.out.kind === it.kind) return it.out;
+  const r = (it.kind === 'mask' || it.kind === 'wall') ? shadeMap(it.src.canvas, it.kind) : cropObject(it.src.canvas);
+  if (!r) throw new Error('пустой слой');
+  const e = await encode(r.canvas);
+  if (it.out && it.out.url) URL.revokeObjectURL(it.out.url);
+  it.out = { kind:it.kind, ...r, ...e, url:URL.createObjectURL(e.blob) };
+  return it.out;
+}
+
+/* ===== загрузка файлов ===== */
+async function addFiles(files){
+  files = [...files].filter(f => /\.(png|webp|jpe?g)$/i.test(f.name));
+  const dec = files.filter(f => /^\d+(\.\w+)$/.test(f.name));
+  if (dec.length){ addDecorFiles(dec); files = files.filter(f => !dec.includes(f)); }
+  if (!files.length) return;
+  for (let i = 0; i < files.length; i++){
+    const f = files[i];
+    $('prog').textContent = `Обрабатываю ${i + 1} из ${files.length}: ${f.name}…`;
+    const p = parseName(f.name, f.webkitRelativePath || f.relPath || '');
+    const it = { id:Math.random().toString(36).slice(2), file:f, fname:f.name, kind:p.kind || '', model:p.model || '', color:p.color || '', on:true };
+    try {
+      it.src = await loadFile(f);
+      if (Math.abs(it.src.w / it.src.h - 4/3) > 0.01) it.fatal = `Размер ${it.src.w}×${it.src.h}: нужен кадр 4:3 (4000×3000)`;
+      else if (it.src.w !== 4000) it.note = `Размер ${it.src.w}×${it.src.h} (по ТЗ 4000×3000) — будет подогнан`;
+      if (!it.fatal && it.kind) await processItem(it);
+    } catch (e){ it.fatal = 'Не удалось прочитать файл: ' + e.message; }
+    // повторная загрузка того же слоя заменяет прошлую строку
+    const same = ITEMS.findIndex(x => x.kind && x.kind === it.kind && layerName(x) === layerName(it));
+    if (same >= 0) ITEMS.splice(same, 1, it); else ITEMS.push(it);
+    await new Promise(r => setTimeout(r));
+  }
+  $('prog').textContent = '';
+  dirty = true; refresh(); preview();
+}
+
+/* ===== проверки и статус ===== */
+function check(it){
+  if (it.fatal) return { st:'bad', text:'Ошибка', msg:it.fatal };
+  if (!it.kind) return { st:'bad', text:'Не распознан', msg:'Выберите, что это за файл' };
+  if (!NO_MODEL.includes(it.kind) && !it.model) return { st:'bad', text:'Нет модели', msg:'Впишите модель' };
+  if (HAS_COLOR.includes(it.kind) && !it.color) return { st:'bad', text:'Нет цвета', msg:'Впишите цвет' };
+  if (HAS_COLOR.includes(it.kind) && !/^[a-z0-9-]+$/.test(it.color)) return { st:'bad', text:'Цвет', msg:'Только латиница, цифры и дефис' };
+  if (it.model && !/^[a-z0-9-]+$/.test(it.model)) return { st:'bad', text:'Модель', msg:'Только латиница, цифры и дефис' };
+  const name = layerName(it), list = MODEL_LIST[it.kind];
+  const warn = [];
+  if (it.note) warn.push(it.note);
+  const isNewModel = list && !findModel(list, it.model) && ['sink','faucet','dispenser'].includes(it.kind);
+  const sinkKnown = id => findModel('sinks', id) || ITEMS.some(x => x.on && x.kind === 'sink' && x.model === id);
+  if (['rollmat','drain','mask'].includes(it.kind) && !sinkKnown(it.model)) warn.push(`Мойки «${it.model}» нет в каталоге — слой появится, когда будет добавлена мойка`);
+  if (it.kind === 'sink' && !CAT.layers[`shade_top_${it.model}`] && !ITEMS.some(x => x.on && x.kind === 'mask' && x.model === it.model))
+    warn.push(`Нужен файл проёма mask_${it.model}.png — без него мойку закроет столешница`);
+  if (it.kind === 'shadow-faucet' && !findModel('faucets', it.model) && !(CAT.faucets || []).some(f => f.shadow === it.model))
+    warn.push('Такого смесителя нет в каталоге — тень можно назначить модели в разделе «Новые модели»');
+  const rep = !!ORIG.layers[name];
+  const st = isNewModel ? { st:'mod', text:'Новая модель' } : rep ? { st:'rep', text:'Замена' } : { st:'new', text: HAS_COLOR.includes(it.kind) ? 'Новый цвет' : 'Новый слой' };
+  return Object.assign(st, { msg: warn.join(' · '), warn: warn.length > 0 });
+}
+
+/* ===== таблица ===== */
+function opts(cur){ return '<option value="">— выберите —</option>' + Object.entries(KINDS).map(([k, v]) => `<option value="${k}"${k===cur?' selected':''}>${v}</option>`).join(''); }
+function modelOptions(kind){
+  const list = MODEL_LIST[kind]; if (!list) return '';
+  const ids = new Set((CAT[list] || []).map(m => m.id));
+  ITEMS.forEach(x => { if (MODEL_LIST[x.kind] === list && x.model) ids.add(x.model); });
+  return [...ids].map(i => `<option value="${esc(i)}">`).join('');
+}
+function renderRows(){
+  $('tbl').classList.toggle('hide', !ITEMS.length);
+  $('rows').innerHTML = ITEMS.map(it => {
+    const c = check(it);
+    const mfield = NO_MODEL.includes(it.kind) ? '<span class="note">—</span>' :
+      `<input data-f="model" data-id="${it.id}" value="${esc(it.model)}" list="dl-${it.id}" placeholder="модель" style="width:112px"><datalist id="dl-${it.id}">${modelOptions(it.kind)}</datalist>`;
+    const cfield = HAS_COLOR.includes(it.kind) ? ` <input data-f="color" data-id="${it.id}" value="${esc(it.color)}" list="dl-colors" placeholder="цвет" style="width:112px">` : '';
+    return `<tr style="${it.on ? '' : 'opacity:.4'}">
+      <td class="pv"><img class="thumb" src="${it.out ? it.out.url : ''}" alt="" style="object-fit:contain"></td>
+      <td><div class="mono" style="background:none;padding:0;word-break:break-all">${esc(it.fname)}</div><select data-f="kind" data-id="${it.id}" style="margin-top:4px;max-width:170px">${opts(it.kind)}</select></td>
+      <td>${mfield}${cfield}<div class="note" style="margin-top:3px">→ <span class="mono">${esc(layerName(it) || '?')}</span></div></td>
+      <td><span class="st ${c.st}">${c.text}</span>${c.msg ? `<div class="msg ${c.st==='bad'?'err':c.warn?'warn':''}">${esc(c.msg)}</div>` : ''}</td>
+      <td style="white-space:nowrap"><button class="btn sm" data-act="show" data-id="${it.id}" ${c.st==='bad'?'disabled':''}>Показать</button>
+        <button class="btn sm del" data-act="rm" data-id="${it.id}" title="Убрать из загрузки">×</button></td></tr>`;
+  }).join('') + `<datalist id="dl-colors">${Object.keys(CAT.colors).concat(Object.keys(NEWC)).map(k => `<option value="${k}">`).join('')}</datalist>`;
+}
+$('rows').addEventListener('change', async e => {
+  const el = e.target, it = ITEMS.find(x => x.id === el.dataset.id); if (!it) return;
+  const v = el.value.trim().toLowerCase().replace(/\s+/g, '-');
+  it[el.dataset.f] = el.dataset.f === 'kind' ? el.value : v;
+  if (el.dataset.f === 'kind' && it.kind && !it.fatal) await processItem(it);
+  dirty = true; refresh(); preview();
+});
+$('rows').addEventListener('click', e => {
+  const b = e.target.closest('button'); if (!b) return;
+  const i = ITEMS.findIndex(x => x.id === b.dataset.id); if (i < 0) return;
+  if (b.dataset.act === 'rm'){ ITEMS.splice(i, 1); refresh(); preview(); }
+  if (b.dataset.act === 'show') preview(ITEMS[i]);
+});
+
+/* ===== формы новых моделей и цветов ===== */
+function collectNew(){
+  const good = ITEMS.filter(it => it.on && check(it).st !== 'bad');
+  const needM = {}, needC = {};
+  good.forEach(it => {
+    if (['sink','faucet','dispenser'].includes(it.kind) && !findModel(MODEL_LIST[it.kind], it.model)) needM[`${it.kind}:${it.model}`] = it;
+    if (HAS_COLOR.includes(it.kind) && !CAT.colors[it.color]) needC[it.color] = needC[it.color] || it;
+  });
+  Object.entries(needM).forEach(([k, it]) => {
+    if (NEWM[k]) return;
+    const m = { kind:it.kind, id:it.model, name:pretty(it.model) };
+    if (it.kind === 'sink'){ m.series = it.model.split('-')[0].toUpperCase(); m.rollmat = 'Ролл-мат'; m.rollmatOver = null; m.sinkOver = null; }
+    if (it.kind === 'faucet'){ m.series = it.model.split('-')[0].toUpperCase(); m.shadow = ''; }
+    if (it.kind === 'dispenser') m.shadow = '';
+    NEWM[k] = m;
+  });
+  Object.keys(NEWM).forEach(k => { if (!needM[k]) delete NEWM[k]; });
+  Object.entries(needC).forEach(([k, it]) => { if (!NEWC[k]) NEWC[k] = { name:titleColor(k), hex:(it.out && it.out.avg) || '#999999' }; });
+  Object.keys(NEWC).forEach(k => { if (!needC[k]) delete NEWC[k]; });
+}
+function shadowChoices(kind){
+  const pre = kind === 'faucet' ? 'shadow_faucet_' : 'shadow_dispenser_', k2 = kind === 'faucet' ? 'shadow-faucet' : 'shadow-dispenser';
+  const ids = new Set(Object.keys(CAT.layers).filter(k => k.startsWith(pre)).map(k => k.slice(pre.length)));
+  ITEMS.forEach(x => { if (x.on && x.kind === k2 && x.model) ids.add(x.model); });
+  return [...ids];
+}
+function renderForms(){
+  const ms = Object.entries(NEWM), cs = Object.entries(NEWC);
+  $('newbox').classList.toggle('hide', !ms.length && !cs.length);
+  $('forms').innerHTML = ms.map(([k, m]) => {
+    let f = `<div class="frm" data-m="${esc(k)}"><b>${KINDS[m.kind]} <span class="mono">${esc(m.id)}</span></b>
+      <label>Название <input data-k="name" value="${esc(m.name)}" style="width:150px"></label>`;
+    if ('series' in m) f += `<label>Серия <input data-k="series" value="${esc(m.series)}" style="width:110px"></label>`;
+    if (m.kind === 'sink') f += `<label>Ролл-мат <input data-k="rollmat" value="${esc(m.rollmat)}" style="width:140px"></label>
+      <label><input type="checkbox" data-k="sinkOver" ${(m.sinkOver == null ? sinkOver(m.id) : m.sinkOver) ? 'checked' : ''}> врезная (бортик на столешнице)</label>
+      <label><input type="checkbox" data-k="rollmatOver" ${(m.rollmatOver == null ? rollOver(m.id) : m.rollmatOver) ? 'checked' : ''}> ролл-мат лежит поверх столешницы${m.rollmatOver == null ? ' <i>(определено по рендерам)</i>' : ''}</label>`;
+    if ('shadow' in m){ const ch = shadowChoices(m.kind);
+      f += `<label>Тень <select data-k="shadow"><option value="">${ch.includes(m.id) ? 'своя' : 'без тени'}</option>${ch.filter(x => x !== m.id).map(x => `<option value="${x}"${x===m.shadow?' selected':''}>как у ${x}</option>`).join('')}</select></label>`; }
+    return f + '</div>';
+  }).join('') + cs.map(([k, c]) => `<div class="frm" data-c="${esc(k)}"><b>Цвет <span class="mono">${esc(k)}</span></b>
+      <label>Название <input data-k="name" value="${esc(c.name)}" style="width:150px"></label>
+      <label>Кружок <input type="color" data-k="hex" value="${esc(c.hex)}"></label></div>`).join('');
+}
+$('forms').addEventListener('change', e => {
+  const el = e.target, box = el.closest('.frm'); if (!box) return;
+  const obj = box.dataset.m ? NEWM[box.dataset.m] : NEWC[box.dataset.c];
+  obj[el.dataset.k] = el.type === 'checkbox' ? el.checked : el.value;
+  dirty = true; refreshBuild(); preview();
+});
+
+/* ===== каталог: правка и удаление ===== */
+const REMOVED = new Set();
+function renderCatalog(){
+  const chips = (pre) => Object.keys(CAT.layers).filter(k => k.startsWith(pre) && !k.slice(pre.length).includes('_')).map(k => {
+    const c = k.slice(pre.length), col = CAT.colors[c] || NEWC[c] || { name:c, hex:'#999' };
+    return `<span class="chip${REMOVED.has(k) ? ' gone' : ''}"><i style="background:${col.hex}"></i>${esc(col.name)}<button data-layer="${k}" title="${REMOVED.has(k)?'Вернуть':'Убрать с сайта'}">${REMOVED.has(k)?'↺':'×'}</button></span>`;
+  }).join('') || '<span class="note">нет слоёв</span>';
+  const block = (title, list, pre, extra) => `<h3>${title}</h3>` + (CAT[list].map(m => `
+    <div class="mrow" data-list="${list}" data-id="${m.id}"${m._del ? ' style="opacity:.4"' : ''}>
+      <span class="nm"><input data-k="name" value="${esc(m.name)}" style="width:150px">${'series' in m ? ` <input data-k="series" value="${esc(m.series)}" style="width:100px" title="Серия">` : ''}<div class="note mono" style="background:none;padding:0">${m.id}</div></span>
+      <div class="chips">${chips(`${pre}_${m.id}_`)}</div>
+      ${extra ? extra(m) : ''}
+      <button class="btn sm del" data-act="delm" style="margin-left:auto">${m._del ? 'Вернуть модель' : 'Удалить модель'}</button>
+    </div>`).join('') || '<p class="note">пусто</p>');
+  $('cat').innerHTML =
+    block('Мойки', 'sinks', 'sink', m => `<div style="width:100%;display:flex;gap:14px;flex-wrap:wrap;font-size:12px;color:var(--ink-3)">
+      <span>Ролл-мат: <span class="chips" style="display:inline-flex">${chips(`rollmat_${m.id}_`)}</span></span>
+      <span>Слив: <span class="chips" style="display:inline-flex">${chips(`drain_${m.id}_`)}</span></span>
+      <span>Проём: ${CAT.layers['shade_top_' + m.id] ? '<span class="ok">есть</span>' : '<b style="color:var(--err)">нет</b>'}</span></div>`) +
+    block('Смесители', 'faucets', 'faucet') + block('Дозаторы', 'dispensers', 'dispenser') +
+    `<h3>Цвета</h3><div class="chips">${Object.entries(CAT.colors).map(([k, c]) => `<span class="chip" data-color="${k}" style="padding:3px 6px"><input type="color" value="${c.hex}" data-k="hex" style="width:22px;height:18px;border:0;padding:0;background:none"><input data-k="name" value="${esc(c.name)}" style="width:110px;padding:2px 5px"></span>`).join('')}</div>`;
+}
+$('cat').addEventListener('click', e => {
+  const b = e.target.closest('button'); if (!b) return;
+  if (b.dataset.layer){ const k = b.dataset.layer; REMOVED.has(k) ? REMOVED.delete(k) : REMOVED.add(k); }
+  if (b.dataset.act === 'delm'){
+    const row = b.closest('.mrow'), m = CAT[row.dataset.list].find(x => x.id === row.dataset.id);
+    if (!m._del && !confirm(`Убрать «${m.name}» с сайта вместе со всеми цветами?`)) return;
+    m._del = !m._del;
+  }
+  dirty = true; renderCatalog(); refreshBuild(); preview();
+});
+$('cat').addEventListener('change', e => {
+  const el = e.target, row = el.closest('.mrow'), chip = el.closest('[data-color]');
+  if (row){ CAT[row.dataset.list].find(x => x.id === row.dataset.id)[el.dataset.k] = el.value.trim(); }
+  else if (chip){ CAT.colors[chip.dataset.color][el.dataset.k] = el.value.trim(); }
+  dirty = true; refreshBuild(); preview();
+});
+
+/* ===== сборка черновика каталога ===== */
+function bboxOfModel(kind, id){
+  const it = ITEMS.find(x => x.on && x.kind === kind && x.model === id && x.out);
+  if (it) return it.out;
+  const k = Object.keys(CAT.layers).find(n => n.startsWith(`${kind}_${id}_`));
+  return k ? null : null;
+}
+function autoHs(id){
+  const s = bboxOfModel('sink', id), r = bboxOfModel('rollmat', id), d = bboxOfModel('drain', id), hs = {};
+  if (s) hs.sink = [Math.round(s.x + s.w * 0.75), Math.round(s.y + s.h * 0.38)];
+  if (r) hs.rollmat = [Math.round(r.x + r.w / 2), Math.round(r.y + r.h / 2)];
+  if (d) hs.drain = [Math.round(d.x + 90), Math.round(d.y + d.h - 150)];  // над сливным отверстием, на дне чаши
+  return hs;
+}
+// ролл-мат поверх столешницы, если заметная его часть лежит на столешнице (а не в проёме)
+function rollOver(id){
+  const r = ITEMS.find(x => x.on && x.kind === 'rollmat' && x.model === id && x.out);
+  const m = ITEMS.find(x => x.on && x.kind === 'mask' && x.model === id && x.out);
+  if (!r || !m) return false;
+  const c = canvasOf(W, H), x = c.getContext('2d', { willReadFrequently:true });
+  x.drawImage(r.out.canvas, r.out.x, r.out.y);
+  const all = x.getImageData(r.out.x, r.out.y, r.out.w, r.out.h).data;
+  x.globalCompositeOperation = 'destination-in'; x.drawImage(m.out.canvas, m.out.x, m.out.y);
+  const on = x.getImageData(r.out.x, r.out.y, r.out.w, r.out.h).data;
+  let a = 0, b = 0; for (let i = 3; i < all.length; i += 16){ if (all[i] > 128) a++; if (on[i] > 128) b++; }
+  return a > 0 && b / a > 0.1;
+}
+// врезная мойка: заметная часть мойки (бортик) лежит на столешнице, а не в проёме
+function sinkOver(id){
+  const s = ITEMS.find(x => x.on && x.kind === 'sink' && x.model === id && x.out);
+  const m = ITEMS.find(x => x.on && x.kind === 'mask' && x.model === id && x.out);
+  if (!s || !m) return false;
+  const c = canvasOf(W, H), x = c.getContext('2d', { willReadFrequently:true });
+  x.drawImage(s.out.canvas, s.out.x, s.out.y);
+  const all = x.getImageData(s.out.x, s.out.y, s.out.w, s.out.h).data;
+  x.globalCompositeOperation = 'destination-in'; x.drawImage(m.out.canvas, m.out.x, m.out.y);
+  const on = x.getImageData(s.out.x, s.out.y, s.out.w, s.out.h).data;
+  let a = 0, b = 0; for (let i = 3; i < all.length; i += 16){ if (all[i] > 128) a++; if (on[i] > 128) b++; }
+  return a > 0 && b / a > 0.15;
+}
+function draft(forPreview){
+  const c = JSON.parse(JSON.stringify(CAT));
+  const stamp = Date.now().toString(36);
+  Object.entries(NEWC).forEach(([k, v]) => { c.colors[k] = { name:v.name, hex:v.hex }; });
+  Object.values(NEWM).forEach(m => {
+    const list = MODEL_LIST[m.kind], e = { id:m.id };
+    if ('series' in m) e.series = m.series || pretty(m.id);
+    e.name = m.name || pretty(m.id);
+    if (m.kind === 'sink'){ e.rollmat = m.rollmat || 'Ролл-мат'; e.rollmatOver = m.rollmatOver == null ? rollOver(m.id) : !!m.rollmatOver; e.sinkOver = m.sinkOver == null ? sinkOver(m.id) : !!m.sinkOver; e.hs = autoHs(m.id); }
+    if ('shadow' in m) e.shadow = m.shadow || m.id;
+    c[list].push(e);
+  });
+  ITEMS.filter(it => it.on && it.out && check(it).st !== 'bad').forEach(it => {
+    const n = layerName(it);
+    c.layers[n] = [it.out.x, it.out.y, forPreview ? it.out.url : `${n}.${it.out.ext}` + (ORIG.layers[n] ? `?v=${stamp}` : '')];
+  });
+  REMOVED.forEach(k => delete c.layers[k]);
+  ['sinks','faucets','dispensers'].forEach(list => {
+    c[list].filter(m => m._del).forEach(m => {
+      const pre = { sinks:['sink','rollmat','drain'], faucets:['faucet'], dispensers:['dispenser'] }[list];
+      Object.keys(c.layers).forEach(k => { if (pre.some(p => k.startsWith(`${p}_${m.id}_`)) || (list === 'sinks' && k === `shade_top_${m.id}`)) delete c.layers[k]; });
+    });
+    c[list] = c[list].filter(m => !m._del);
+  });
+  // карточки товаров, у которых больше нет слоя, не нужны
+  c.products = c.products || {};
+  Object.keys(c.products).forEach(k => { if (!k.startsWith('decor_') && !c.layers[k]) delete c.products[k]; });
+  // столешницы: новые рендеры и удалённые декоры
+  if (c.decors){
+    c.decors = c.decors.filter(d => !d._del).map(d => {
+      const e = Object.assign({}, d); delete e._new; delete e._chg;
+      const R = DREND[d.n];
+      if (R){ e.r = forPreview ? R.url : `${d.n}.${R.ext}?v=${stamp}`; e.th = forPreview ? R.turl : `${d.n}_t.${R.text}?v=${stamp}`; }
+      return e;
+    });
+    Object.keys(c.products || {}).forEach(k => { if (k.startsWith('decor_') && !c.decors.some(d => 'decor_' + d.id === k)) delete c.products[k]; });
+  }
+  return c;
+}
+
+/* ===== предпросмотр ===== */
+let pvTimer = 0;
+function preview(focus){
+  clearTimeout(pvTimer);
+  pvTimer = setTimeout(() => {
+    window.PREVIEW_CATALOG = draft(true);
+    const p = new URLSearchParams({ d: LASTDEC || 'avarus-R444' });
+    const it = focus || [...ITEMS].reverse().find(x => x.on && x.out && check(x).st !== 'bad' && HAS_COLOR.includes(x.kind));
+    if (it){
+      const sinkOf = ['sink','rollmat','drain','mask'].includes(it.kind) ? it.model : null;
+      if (sinkOf) p.set('s', sinkOf);
+      if (it.kind === 'sink') p.set('sc', it.color);
+      if (it.kind === 'faucet'){ p.set('f', it.model); p.set('fc', it.color); }
+      if (it.kind === 'dispenser'){ p.set('j', it.model); p.set('jc', it.color); }
+      if (it.kind === 'rollmat'){ p.set('r', 'roll'); p.set('rc', it.color); }
+      if (it.kind === 'drain'){ p.set('w', 'drain'); p.set('wc', it.color); }
+    }
+    $('pv').src = 'index.html?preview=' + Date.now() + '#' + p.toString();
+  }, focus ? 0 : 300);
+}
+
+/* ===== архив ===== */
+function catalogText(c){
+  const L = ['// Каталог товаров конструктора. Этот файл собирает страница admin.html — вручную править не обязательно.',
+    '// colors — названия и цвета кружков (порядок = порядок на сайте); sinks/faucets/dispensers — модели;',
+    '// layers — слои: имя -> [x, y, файл в папке l]. Цвета модели сайт берёт из слоёв: есть файл sink_<модель>_<цвет> — есть цвет.',
+    '// products — для блока «Ваш комплект»: ключ (как имя слоя или decor_<декор>) -> название, артикул, ссылка.',
+    '// brands/decors — столешницы: бренд, коллекция (группа), код, название, оттенок; n — номер текстуры в папке t, r — готовый рендер в папке d.',
+    'window.CATALOG = {'];
+  const keys = ['colors','sinks','faucets','dispensers','brands','decors','layers','products'].filter(k => c[k]);
+  keys.forEach((k, i) => {
+    const v = c[k], comma = i < keys.length - 1 ? ',' : '';
+    if (Array.isArray(v)) L.push(`"${k}": [\n` + v.map(x => '  ' + JSON.stringify(x)).join(',\n') + `\n]${comma}`);
+    else L.push(`"${k}": {\n` + Object.entries(v).sort((a, b) => k === 'layers' ? a[0].localeCompare(b[0]) : 0).map(([a, b]) => `  ${JSON.stringify(a)}: ${JSON.stringify(b)}`).join(',\n') + `\n}${comma}`);
+  });
+  L.push('};', ''); return L.join('\n');
+}
+const CRC = (() => { const t = new Uint32Array(256); for (let n = 0; n < 256; n++){ let c = n; for (let k = 0; k < 8; k++) c = c & 1 ? 0xEDB88320 ^ (c >>> 1) : c >>> 1; t[n] = c >>> 0; } return t; })();
+const crc32 = u => { let c = 0xFFFFFFFF; for (let i = 0; i < u.length; i++) c = CRC[(c ^ u[i]) & 255] ^ (c >>> 8); return (c ^ 0xFFFFFFFF) >>> 0; };
+// простой zip без сжатия (картинки и так сжаты)
+function makeZip(files){
+  const enc = new TextEncoder(), parts = [], central = []; let off = 0;
+  const d = new Date(), dt = ((d.getFullYear() - 1980) << 25) | ((d.getMonth() + 1) << 21) | (d.getDate() << 16) | (d.getHours() << 11) | (d.getMinutes() << 5) | (d.getSeconds() >> 1);
+  for (const f of files){
+    const name = enc.encode(f.name), data = f.data, crc = crc32(data);
+    const h = new DataView(new ArrayBuffer(30));
+    h.setUint32(0, 0x04034b50, true); h.setUint16(4, 20, true); h.setUint16(6, 0x0800, true); h.setUint16(8, 0, true);
+    h.setUint32(10, dt, true); h.setUint32(14, crc, true); h.setUint32(18, data.length, true); h.setUint32(22, data.length, true);
+    h.setUint16(26, name.length, true); h.setUint16(28, 0, true);
+    parts.push(h.buffer, name, data);
+    const ch = new DataView(new ArrayBuffer(46));
+    ch.setUint32(0, 0x02014b50, true); ch.setUint16(4, 20, true); ch.setUint16(6, 20, true); ch.setUint16(8, 0x0800, true); ch.setUint16(10, 0, true);
+    ch.setUint32(12, dt, true); ch.setUint32(16, crc, true); ch.setUint32(20, data.length, true); ch.setUint32(24, data.length, true);
+    ch.setUint16(28, name.length, true); ch.setUint32(42, off, true);
+    central.push(ch.buffer, name);
+    off += 30 + name.length + data.length;
+  }
+  const cs = central.reduce((a, b) => a + b.byteLength, 0);
+  const e = new DataView(new ArrayBuffer(22));
+  e.setUint32(0, 0x06054b50, true); e.setUint16(8, files.length, true); e.setUint16(10, files.length, true);
+  e.setUint32(12, cs, true); e.setUint32(16, off, true);
+  return new Blob([...parts, ...central, e.buffer], { type:'application/zip' });
+}
+$('build').addEventListener('click', async () => {
+  const c = draft(false), files = [{ name:'catalog.js', data:new TextEncoder().encode(catalogText(c)) }];
+  for (const it of ITEMS.filter(x => x.on && x.out && check(x).st !== 'bad'))
+    files.push({ name:`l/${layerName(it)}.${it.out.ext}`, data:new Uint8Array(await it.out.blob.arrayBuffer()) });
+  for (const d of (c.decors || [])){ const Rr = DREND[d.n]; if (!Rr) continue;
+    files.push({ name:`d/${d.n}.${Rr.ext}`, data:new Uint8Array(await Rr.blob.arrayBuffer()) });
+    files.push({ name:`d/${d.n}_t.${Rr.text}`, data:new Uint8Array(await Rr.tblob.arrayBuffer()) }); }
+  const a = document.createElement('a'); a.href = URL.createObjectURL(makeZip(files));
+  const d = new Date(); a.download = `konstruktor-update-${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}.zip`;
+  document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 2000);
+  $('buildnote').innerHTML = `<span class="ok">Архив скачан: ${files.length - 1} файлов + catalog.js.</span> Распакуйте в папку сайта с заменой.`;
+});
+
+
+/* ===== названия, артикулы, ссылки ===== */
+// декоры и бренды — из каталога (раздел «Столешницы»)
+let DECORS = (CAT.decors || []).filter(d => !d._del), BRANDS = {};
+const syncDecorRefs = () => { DECORS = (CAT.decors || []).filter(d => !d._del); BRANDS = {}; (CAT.brands || []).forEach(b => BRANDS[b.key] = b.name); };
+syncDecorRefs();
+const KIND_TITLE = { sink:'Мойка', faucet:'Смеситель', dispenser:'Дозатор', rollmat:'Ролл-мат', drain:'Слив-перелив' };
+function productRows(type){
+  const c = draft(true);
+  if (type === 'decor'){
+    if (!DECORS) return null;
+    return DECORS.map(d => ({ key:`decor_${d.id}`, title:`${BRANDS[d.b] || d.b} ${d.code} «${d.name}»`, sub:d.coll, auto:`${BRANDS[d.b] || d.b} ${d.code} «${d.name}»`, dot:null }));
+  }
+  const listName = { sink:'sinks', faucet:'faucets', dispenser:'dispensers', rollmat:'sinks', drain:'sinks' }[type];
+  const rows = [];
+  c[listName].forEach(m => {
+    const pre = `${type}_${m.id}_`;
+    Object.keys(c.layers).filter(k => k.startsWith(pre) && !k.slice(pre.length).includes('_')).forEach(k => {
+      const col = k.slice(pre.length), cc = c.colors[col] || { name:col, hex:'#999' };
+      const auto = type === 'rollmat' ? `${m.rollmat || 'Ролл-мат'} для ${m.name} ${cc.name}` :
+                   type === 'drain' ? `Слив-перелив GRANDEX AQUA ${cc.name}` : `GRANDEX AQUA ${m.name} ${cc.name}`;
+      rows.push({ key:k, title: type === 'rollmat' || type === 'drain' ? `${m.name} · ${cc.name}` : `${m.name} ${cc.name}`, sub:k, auto, dot:cc.hex });
+    });
+  });
+  return rows;
+}
+function renderProducts(){
+  const type = $('ptype').value, q = $('pq').value.trim().toLowerCase();
+  let rows = productRows(type);
+  if (!rows){ $('prows').innerHTML = '<tr><td colspan="6" class="note">Список декоров загружается с сайта — откройте эту страницу с сайта, а не файлом.</td></tr>'; $('pstat').textContent = ''; return; }
+  const P = CAT.products;
+  const filled = rows.filter(r => P[r.key] && (P[r.key].sku || P[r.key].url)).length;
+  if (q) rows = rows.filter(r => (r.title + ' ' + r.sub + ' ' + JSON.stringify(P[r.key] || {})).toLowerCase().includes(q));
+  $('pstat').textContent = `заполнено ${filled} из ${productRows(type).length}`;
+  $('prows').innerHTML = rows.map(r => {
+    const p = P[r.key] || {}, badUrl = p.url && !/^https?:\/\//i.test(p.url);
+    return `<tr data-key="${esc(r.key)}">
+      <td style="width:22px">${r.dot ? `<span class="dot" style="background:${r.dot}"></span>` : ''}</td>
+      <td class="k"><b>${esc(r.title)}</b><div class="note mono" style="background:none;padding:0">${esc(r.sub)}</div></td>
+      <td><input data-f="name" value="${esc(p.name || '')}" placeholder="${esc(r.auto)}"></td>
+      <td style="width:120px"><input data-f="sku" value="${esc(p.sku || '')}" placeholder="артикул"></td>
+      <td style="min-width:200px"><input data-f="url" class="${badUrl ? 'bad' : ''}" value="${esc(p.url || '')}" placeholder="https://…" title="${badUrl ? 'Ссылка должна начинаться с https://' : ''}"></td>
+      <td style="width:24px">${p.url && !badUrl ? `<a class="go" href="${esc(p.url)}" target="_blank" rel="noopener" title="Проверить ссылку">↗</a>` : ''}</td></tr>`;
+  }).join('') || '<tr><td colspan="6" class="note">Ничего не найдено</td></tr>';
+}
+function setProduct(key, f, v){
+  const P = CAT.products, p = Object.assign({}, P[key]);
+  v = v.trim(); if (v) p[f] = v; else delete p[f];
+  if (Object.keys(p).length) P[key] = p; else delete P[key];
+}
+$('prows').addEventListener('change', e => {
+  const el = e.target, tr = el.closest('tr'); if (!tr || !el.dataset.f) return;
+  setProduct(tr.dataset.key, el.dataset.f, el.value);
+  updateProductRow(tr);
+  dirty = true; refreshBuild(); preview();
+});
+// обновить одну строку, не перерисовывая таблицу (иначе теряется курсор при переходе между полями)
+function updateProductRow(tr){
+  const p = CAT.products[tr.dataset.key] || {}, bad = !!p.url && !/^https?:\/\//i.test(p.url);
+  const u = tr.querySelector('input[data-f=url]'); u.classList.toggle('bad', bad); u.title = bad ? 'Ссылка должна начинаться с https://' : '';
+  tr.lastElementChild.innerHTML = p.url && !bad ? `<a class="go" href="${esc(p.url)}" target="_blank" rel="noopener" title="Проверить ссылку">↗</a>` : '';
+  const all = productRows($('ptype').value) || [];
+  $('pstat').textContent = `заполнено ${all.filter(r => CAT.products[r.key] && (CAT.products[r.key].sku || CAT.products[r.key].url)).length} из ${all.length}`;
+}
+// вставка из Excel: строки — вниз по таблице, столбцы (табуляция) — вправо: название → артикул → ссылка
+$('prows').addEventListener('paste', e => {
+  const el = e.target, tr = el.closest('tr'); if (!tr || !el.dataset.f) return;
+  const text = (e.clipboardData || window.clipboardData).getData('text');
+  if (!/[\t\n]/.test(text.trim())) return;
+  e.preventDefault();
+  const fields = ['name','sku','url'], f0 = fields.indexOf(el.dataset.f);
+  const trs = [...$('prows').querySelectorAll('tr[data-key]')], r0 = trs.indexOf(tr);
+  text.replace(/\r/g, '').replace(/\n$/, '').split('\n').forEach((line, i) => {
+    const row = trs[r0 + i]; if (!row) return;
+    line.split('\t').forEach((v, j) => { const f = fields[f0 + j]; if (f) setProduct(row.dataset.key, f, v); });
+  });
+  dirty = true; renderProducts(); refreshBuild(); preview();
+});
+$('ptype').addEventListener('change', renderProducts);
+$('pq').addEventListener('input', renderProducts);
+
+
+/* ===== столешницы ===== */
+const DREND = {};          // n -> загруженный рендер {blob,url,ext,tblob,turl,text}
+let LASTDEC = '';
+const SHADES = [['white','Белые'],['beige','Бежевые'],['grey','Серые'],['brown','Коричневые'],['black','Чёрные'],['color','Цветные']];
+CAT.brands = CAT.brands || []; CAT.decors = CAT.decors || [];
+// оттенок по цвету столешницы на рендере — те же правила, что у текстур
+function shadeOf(canvas){
+  const d = canvas.getContext('2d').getImageData(300, 620, 1400, 600).data, Ls = []; let as = 0, bs = 0, n = 0;
+  const lin = v => { v /= 255; return v <= 0.04045 ? v / 12.92 : Math.pow((v + 0.055) / 1.055, 2.4); };
+  const f = t => t > 0.008856 ? Math.cbrt(t) : 7.787 * t + 16 / 116;
+  for (let i = 0; i < d.length; i += 4 * 37){
+    if (d[i+3] < 250) continue;
+    const r = lin(d[i]), g = lin(d[i+1]), b = lin(d[i+2]);
+    const X = (0.4124*r + 0.3576*g + 0.1805*b) / 0.95047, Y = 0.2126*r + 0.7152*g + 0.0722*b, Z = (0.0193*r + 0.1192*g + 0.9505*b) / 1.08883;
+    const L = 116 * f(Y) - 16; Ls.push(L); as += 500 * (f(X) - f(Y)); bs += 200 * (f(Y) - f(Z)); n++;
+  }
+  if (!n) return 'grey';
+  Ls.sort((x, y) => x - y); const L = Ls[n >> 1], a = as / n, b = bs / n, ch = Math.hypot(a, b);
+  if (ch > 22 && (L < 75 || ch > 45)) return 'color';
+  if (L < 30) return (b >= 6 && L >= 17) ? 'brown' : 'black';
+  if (b >= 7.5 || (a >= 3 && b >= 5.5)) return L < 55 ? 'brown' : 'beige';
+  return L >= 80 ? 'white' : 'grey';
+}
+async function encodeQ(c, q){
+  return new Promise(res => c.toBlob(b => {
+    if (b && b.type === 'image/webp') res({ blob:b, ext:'webp' }); else c.toBlob(j => res({ blob:j, ext:'jpg' }), 'image/jpeg', 0.9);
+  }, 'image/webp', q));
+}
+async function addDecorFiles(files){
+  files = [...files];
+  for (let i = 0; i < files.length; i++){
+    const f = files[i], n = parseInt(f.name, 10);
+    $('dprog').textContent = `Обрабатываю ${i + 1} из ${files.length}: ${f.name}…`;
+    try {
+      const src = await loadFile(f);
+      if (Math.abs(src.w / src.h - 4/3) > 0.01){ alert(`${f.name}: размер ${src.w}×${src.h}, нужен кадр 4:3 (4000×3000)`); continue; }
+      const c = canvasOf(W, 1400); c.getContext('2d').drawImage(src.canvas, 0, 0);
+      const t = canvasOf(64, 64), tx = t.getContext('2d'); tx.imageSmoothingQuality = 'high'; tx.drawImage(src.canvas, 800, 700, 400, 400, 0, 0, 64, 64);
+      const big = await encodeQ(c, 0.85), sm = await encodeQ(t, 0.85);
+      const old = DREND[n]; if (old){ URL.revokeObjectURL(old.url); URL.revokeObjectURL(old.turl); }
+      DREND[n] = { blob:big.blob, ext:big.ext, url:URL.createObjectURL(big.blob), tblob:sm.blob, text:sm.ext, turl:URL.createObjectURL(sm.blob) };
+      let d = CAT.decors.find(x => x.n === n);
+      if (!d){   // новый декор
+        const b = CAT.brands[0] ? CAT.brands[0].key : 'brand';
+        d = { id:`${b}-new${n}`, b, coll:'Новые', code:String(n), name:`Декор ${n}`, s:shadeOf(c), n, _new:true };
+        CAT.decors.push(d);
+      } else if (!d.r) d.s = shadeOf(c);
+      d._chg = true; LASTDEC = d.id;
+    } catch (e){ alert(`${f.name}: не удалось прочитать (${e.message})`); }
+  }
+  $('dprog').textContent = '';
+  dirty = true; syncDecorRefs(); refresh(); preview();
+}
+function renderBrandsBox(){
+  $('dbrandbox').innerHTML = '<div class="frm" style="flex-direction:column;align-items:stretch">' +
+    CAT.brands.map((b, i) => `<label>Бренд <span class="mono">${esc(b.key)}</span> <input data-bi="${i}" value="${esc(b.name)}" style="width:180px"></label>`).join('') +
+    '<label>Новый бренд: <input id="dnewbrand" placeholder="название" style="width:180px"> <button class="btn sm" id="dnewbrandbtn">Добавить</button></label></div>';
+}
+function renderDecors(){
+  const sb = $('dbrand'), cur = sb.value;
+  sb.innerHTML = '<option value="">Все бренды</option>' + CAT.brands.map(b => `<option value="${b.key}">${esc(b.name)}</option>`).join(''); sb.value = cur;
+  $('dl-colls').innerHTML = [...new Set(CAT.decors.map(d => d.coll))].sort().map(c => `<option value="${esc(c)}">`).join('');
+  const q = $('dq').value.trim().toLowerCase(), fl = $('dfilter').value;
+  let list = CAT.decors.slice().sort((a, b) => a.n - b.n);
+  if (cur) list = list.filter(d => d.b === cur);
+  if (fl === 'r') list = list.filter(d => d.r || DREND[d.n]);
+  if (fl === 'nor') list = list.filter(d => !d.r && !DREND[d.n]);
+  if (fl === 'new') list = list.filter(d => d._chg || d._new || d._del);
+  if (q) list = list.filter(d => [d.n, d.code, d.name, d.coll].join(' ').toLowerCase().includes(q));
+  const withR = CAT.decors.filter(d => !d._del && (d.r || DREND[d.n])).length;
+  $('dstat').textContent = `показано ${list.length} · всего ${CAT.decors.filter(d => !d._del).length} · с рендером ${withR}`;
+  const th = d => DREND[d.n] ? `url(${DREND[d.n].turl})` : d.th ? `url(d/${d.th})` : d.n != null ? `url(t/${d.n}.jpg)` : 'none';
+  $('drows').innerHTML = list.map(d => `<tr data-id="${esc(d.id)}" class="${d._del ? 'del' : ''}${d._chg ? ' chg' : ''}">
+    <td><i class="th" style="background-image:${th(d)}"></i></td>
+    <td class="mono" style="background:none">${d.n}</td>
+    <td><select data-f="b">${CAT.brands.map(b => `<option value="${b.key}"${b.key===d.b?' selected':''}>${esc(b.name)}</option>`).join('')}</select></td>
+    <td><input data-f="coll" value="${esc(d.coll)}" list="dl-colls" style="min-width:150px"></td>
+    <td><input data-f="code" value="${esc(d.code)}" style="width:90px"></td>
+    <td><input data-f="name" value="${esc(d.name)}" style="min-width:140px"></td>
+    <td><select data-f="s">${SHADES.map(([k, v]) => `<option value="${k}"${k===d.s?' selected':''}>${v}</option>`).join('')}</select></td>
+    <td class="rnd">${DREND[d.n] ? '<span class="ok">новый</span>' : d.r ? 'есть' : '<span class="note">текстура</span>'}
+      <label class="btn">${d.r || DREND[d.n] ? 'Заменить' : 'Загрузить'}<input type="file" data-n="${d.n}" accept="image/png,image/webp,image/jpeg" hidden></label></td>
+    <td style="white-space:nowrap"><button class="btn sm" data-act="dshow">Показать</button> <button class="btn sm del" data-act="ddel" title="${d._del ? 'Вернуть' : 'Удалить'}">${d._del ? '↺' : '×'}</button></td></tr>`).join('') ||
+    '<tr><td colspan="9" class="note">Ничего не найдено</td></tr>';
+}
+$('drows').addEventListener('change', e => {
+  const el = e.target, tr = el.closest('tr'); if (!tr) return;
+  const d = CAT.decors.find(x => x.id === tr.dataset.id); if (!d) return;
+  if (el.type === 'file'){ const f = el.files[0]; if (f){ const g = new File([f], `${d.n}.${f.name.split('.').pop()}`, { type:f.type }); addDecorFiles([g]); } return; }
+  d[el.dataset.f] = el.value.trim(); d._chg = true; LASTDEC = d.id;
+  tr.classList.add('chg'); dirty = true; syncDecorRefs(); refreshBuild(); preview();
+});
+$('drows').addEventListener('click', e => {
+  const b = e.target.closest('button'); if (!b) return;
+  const d = CAT.decors.find(x => x.id === b.closest('tr').dataset.id); if (!d) return;
+  if (b.dataset.act === 'dshow'){ LASTDEC = d.id; preview(); return; }
+  if (b.dataset.act === 'ddel'){
+    if (d._new){ CAT.decors.splice(CAT.decors.indexOf(d), 1); delete DREND[d.n]; }
+    else { if (!d._del && !confirm(`Убрать декор ${d.code} «${d.name}» с сайта?`)) return; d._del = !d._del; }
+    dirty = true; syncDecorRefs(); renderDecors(); refreshBuild(); preview();
+  }
+});
+$('dadd').addEventListener('click', () => {
+  const n = Math.max(0, ...CAT.decors.map(d => d.n || 0)) + 1;
+  alert(`Новый декор получит № ${n}. Перетащите его рендер с именем ${n}.png в поле выше — декор появится в списке, затем впишите бренд, группу, код и название.`);
+});
+$('dbrands').addEventListener('click', () => { $('dbrandbox').classList.toggle('hide'); renderBrandsBox(); });
+$('dbrandbox').addEventListener('change', e => { const i = e.target.dataset.bi; if (i == null) return;
+  CAT.brands[i].name = e.target.value.trim(); dirty = true; syncDecorRefs(); renderDecors(); refreshBuild(); preview(); });
+$('dbrandbox').addEventListener('click', e => { if (e.target.id !== 'dnewbrandbtn') return;
+  const name = $('dnewbrand').value.trim(); if (!name) return;
+  let key = name.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '') || 'brand' + (CAT.brands.length + 1);
+  while (CAT.brands.some(b => b.key === key)) key += '1';
+  CAT.brands.push({ key, name }); dirty = true; syncDecorRefs(); renderBrandsBox(); renderDecors(); refreshBuild(); });
+['dbrand','dfilter'].forEach(id => $(id).addEventListener('change', renderDecors));
+$('dq').addEventListener('input', renderDecors);
+const ddrop = $('ddrop');
+['dragenter','dragover'].forEach(t => ddrop.addEventListener(t, e => { e.preventDefault(); ddrop.classList.add('on'); }));
+['dragleave','drop'].forEach(t => ddrop.addEventListener(t, e => { e.preventDefault(); ddrop.classList.remove('on'); }));
+ddrop.addEventListener('drop', e => { const fs = [...e.dataTransfer.files].filter(f => /^\d+\.(png|webp|jpe?g)$/i.test(f.name));
+  if (!fs.length) alert('Имя файла должно быть номером декора, например 18.png'); else addDecorFiles(fs); });
+$('dpick').addEventListener('change', e => { const fs = [...e.target.files].filter(f => /^\d+\.(png|webp|jpe?g)$/i.test(f.name));
+  if (fs.length < e.target.files.length) alert('Пропущены файлы, имя которых не номер декора (нужно, например, 18.png)');
+  if (fs.length) addDecorFiles(fs); e.target.value = ''; });
+
+/* ===== общее обновление ===== */
+function refreshBuild(){
+  const bad = ITEMS.filter(it => it.on && check(it).st === 'bad').length, good = ITEMS.filter(it => it.on && it.out && check(it).st !== 'bad').length;
+  $('build').disabled = !dirty || (!good && !REMOVED.size && !Object.keys(DREND).length && !['sinks','faucets','dispensers'].some(l => CAT[l].some(m => m._del)) && !catalogChanged());
+  $('buildnote').textContent = bad ? `${bad} файл(ов) с ошибкой не попадут в архив — исправьте или уберите их.` : good ? `Готово к сборке: ${good} слоёв.` : dirty ? 'В архив попадут изменения каталога.' : 'Сначала загрузите файлы или измените каталог.';
+}
+const catalogChanged = () => JSON.stringify(draft(false)) !== JSON.stringify(ORIG);
+function refresh(){ collectNew(); renderRows(); renderForms(); renderCatalog(); renderProducts(); renderDecors(); refreshBuild(); }
+
+/* ===== перетаскивание ===== */
+const drop = $('drop');
+['dragenter','dragover'].forEach(t => drop.addEventListener(t, e => { e.preventDefault(); drop.classList.add('on'); }));
+['dragleave','drop'].forEach(t => drop.addEventListener(t, e => { e.preventDefault(); drop.classList.remove('on'); }));
+async function filesFromEntries(items){
+  const out = [];
+  async function walk(en){
+    if (!en) return;
+    if (en.isFile){ const f = await new Promise(r => en.file(r)); f.relPath = (en.fullPath || '').replace(/^\//, ''); out.push(f); }
+    else if (en.isDirectory){ const rd = en.createReader(); let batch;
+      do { batch = await new Promise(r => rd.readEntries(r)); for (const x of batch) await walk(x); } while (batch.length); }
+  }
+  for (const it of items) await walk(it.webkitGetAsEntry && it.webkitGetAsEntry());
+  return out;
+}
+drop.addEventListener('drop', async e => {
+  const items = [...(e.dataTransfer.items || [])];
+  const files = items.length && items[0].webkitGetAsEntry ? await filesFromEntries(items) : e.dataTransfer.files;
+  addFiles(files);
+});
+$('pick').addEventListener('change', e => { addFiles(e.target.files); e.target.value = ''; });
+$('pickdir').addEventListener('change', e => { addFiles(e.target.files); e.target.value = ''; });
+window.addEventListener('beforeunload', e => { if (dirty && ITEMS.length){ e.preventDefault(); e.returnValue = ''; } });
+
+if (location.protocol === 'file:') $('pvnote').innerHTML = '<b style="color:var(--warn)">Предпросмотр работает, только если страница открыта с сайта (не двойным кликом по файлу).</b> Архив собирается в любом случае.';
+refresh(); preview();
+</script>
+</body>
+</html>
